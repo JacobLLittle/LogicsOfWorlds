@@ -45,6 +45,17 @@ proof. Every result reported below compiles that way. The command
 | 4 | The definition of "real atom" asks for a *single* element, which contradicts P.2. | pp. 250–252 | Inconsistent wording |
 | 5 | Lemma Ψ cites P.5 for a step that needs P.6. | p. 264 | Typo-level |
 | 6 | The onto-logical order `<` is only a preorder on elements. Badiou flags this himself. | pp. 258–259 | Acknowledged by Badiou |
+| 7 | "Every world is measured by an inaccessible cardinal" is false under Badiou's own closure conditions. `V_(ω+ω)` is a counterexample. | pp. 333–335 | Real error in a stated theorem |
+| 8 | The sheaf structure Badiou attributes to objects exists for *every* `T`-set and needs no materialism. The postulate's real content is that every section comes from an element. | pp. 289–295 | Reframes the role of the postulate |
+| 9 | "The" proper inexistent is not unique, and Lemma 4 of the Book IV appendix infers uniqueness from "appear identical". Same element/atom conflation as Finding 1. | pp. 342, 349 | Recurring pattern |
+| 10 | P.8 ("a relation does not create difference") silently uses the postulate of materialism for the source object. | p. 338 | Hidden premise, within his assumptions |
+
+Findings 1, 4, 6 and 9 share one root. Badiou repeatedly treats two
+elements that prescribe the same atom as if they were the same element. He
+names this danger himself (the "ontological amphiboly", p. 258), but he does
+not carry the warning through the scholium or Book IV. Lean refuses to make
+that identification silently, so each instance shows up as either a false
+uniqueness claim or a function that is not well defined.
 
 The rest of the paper goes through the text in order.
 
@@ -76,8 +87,32 @@ propositions Badiou proves along the way, such as P.0 (`p ≤ q ↔ p ∩ q = p`
 p. 162) and the uniqueness of the minimum (p. 160), as a test that the
 translation is faithful.
 
-**Assessment.** No issues. This part is standard lattice theory, presented
-correctly.
+**Reverse and dependence (§§9–11, pp. 167–172).** Badiou defines the
+*reverse* of a degree as an envelope, `¬p = Σ{q | p ∩ q = µ}` (p. 167), and
+the *dependence* of `q` on `p` as `p ⇒ q = Σ{t | p ∩ t ≤ q}` (p. 171). These
+are the Heyting negation and implication. We take his envelope definitions
+literally (`reverse`, `dependence`) and prove they coincide with Mathlib's
+`pᶜ` and `p ⇨ q`. His properties `p ∩ ¬p = µ`, `p ≤ ¬¬p`, `¬¬µ = µ`,
+`¬¬M = M` and `p ⇒ q = M ↔ p ≤ q` all follow.
+
+**Classical worlds (§5 and appendix, pp. 183–190).** Badiou calls a world
+classical when its transcendental satisfies the following three properties,
+which he proves equivalent:
+
+> –the 'law' of double negation, or ¬¬p = p;
+> –the 'principle' of the excluded middle, or p ∪¬p = M;
+> –the equation ¬p = µ has only one solution, which is M. (p. 187)
+
+`classical_tfae` proves the equivalence, following his cycle 1 → 2 → 3 → 1.
+One precision: the equivalence holds only for the properties stated for
+*all* degrees at once. Step 3 of his proof applies the third property to the
+degree `p ∪ ¬p`, not to `p`. For a single degree, double negation does not
+imply excluded middle (a regular open set in a topological space is a
+counterexample). Badiou states the properties globally, so this is a
+clarification, not an error.
+
+**Assessment.** No issues. This part is standard lattice and Heyting-algebra
+theory, presented correctly.
 
 ---
 
@@ -322,17 +357,152 @@ missing quotient, and with it the missing uniqueness.
 
 ---
 
-## 6. Next steps
+## 6. Repairing the scholium: the sheaf of atoms
 
-1. **Build the sheaf properly.** Define the quotient of `A` by
-   same-atom equivalence, make `F_A` a functor `Tᵒᵖ ⥤ Type` in Mathlib's
-   category theory, and prove the sheaf condition for the canonical
+Section 5 showed that `F_A` is not a presheaf on elements. The natural repair
+is to work with atoms instead of elements. `Sheaf.lean` does this, and the
+result changes how the postulate of materialism should be read.
+
+**Construction.** Call the *extent* of an atom `α` the envelope
+`Σ_x α(x)`. For a real atom `Id(a, -)` the extent is exactly `Ea`
+(`extent_atomOf`). Let `Sec(p)` be the atoms of extent `p`, and let
+restriction to `q ≤ p` be localization, `α ↦ α ∩ q`.
+
+**What we proved.**
+
+- Restriction sends `Sec(p)` into `Sec(q)` (`res_mem`), is the identity at
+  `p`, and composes correctly (`res_self`, `res_res`). So `Sec` is a presheaf
+  on `T`.
+- **Sheaf condition** (`sheaf_condition`): for every territory `Θ` of `p`
+  and every matching family of atoms `s_q ∈ Sec(q)`, there is *exactly one*
+  atom over `p` restricting to each `s_q`. Here uniqueness is genuine,
+  because atoms are functions and have no "amphiboly".
+- **No postulate is used.** Every `T`-valued set, materialist or not, carries
+  this sheaf of atoms.
+- **What the postulate adds** (`materialist_iff_sections`): the postulate of
+  materialism holds exactly when every section over every `p` is `Id(a, -)`
+  for some `a` with `Ea = p`.
+
+**Interpretation.** Badiou presents the sheaf structure as a consequence of
+materialism: "Mathematicians, those unconscious ontologists, will say that
+the transcendental functor F_A is a 'sheaf'" (p. 295). The formalization
+says otherwise. The sheaf is there in any case, as the sheaf of atoms of
+appearing. Materialism is the further claim that this sheaf is *exhausted by
+being*: every section of appearing is prescribed by an actual element. In
+the standard theory of `Ω`-sets this is the definition of a *complete*
+`Ω`-set (Fourman–Scott), with atoms in the role of singletons. So the
+postulate of materialism is precisely a completeness axiom, and Badiou's
+"onto-logy of worlds" is the familiar equivalence between complete `Ω`-sets
+and sheaves.
+
+This also locates the philosophical weight of the postulate. It does no
+work in atomic logic (P.1–P.6), and it does no work in producing the sheaf.
+It does exactly one thing: it guarantees that the sheaf has enough elements.
+
+---
+
+## 7. Relations and the ontology of worlds (Book IV)
+
+### 7.1 Every world is infinite, but not "inaccessible"
+
+**What Badiou claims.** Ontologically a world `m` is a set. Badiou requires
+it to be transitive, closed under *dissemination* (`A ∈ m → ⋃A ∈ m`, p. 332)
+and closed under *totalization* (`A ∈ m → P(A) ∈ m`, p. 333). From these he
+argues that no element is as large as the world, that every world is
+infinite, and finally that
+
+> "the magnitude of any world whatever is only measurable by an inaccessible
+> infinite cardinal." (p. 334)
+
+**What we proved** (`Worlds.lean`, using Mathlib's ZFC sets).
+
+- `card_lt_of_mem`: every element of a closed world is strictly smaller than
+  the world. Badiou's Cantor argument (p. 333) is correct.
+- `two_pow_card_lt`: even `2^|A|` stays below `|m|`.
+- `aleph0_le_card`: a nonempty closed world is infinite. Correct.
+- `not_inaccessible_vonNeumann` (**Finding 7**): the set `V_(ω+ω)` is
+  transitive and closed under `⋃` and `P`, but its cardinality `ℶ_ω` is not
+  inaccessible.
+
+**Why the claim fails.** An inaccessible cardinal must be a strong limit
+(closed under `2^x`) *and* regular (not a limit of fewer smaller cardinals).
+Badiou's argument gives something like the first property. Nothing in his
+closure conditions gives the second. `ℶ_ω` is the limit of the countable
+sequence `ℶ_0, ℶ_1, ℶ_2, …`, so it is singular. Regularity would need an
+extra closure condition, such as the axiom of replacement holding inside the
+world, which Badiou does not impose. His informal gloss, that one cannot
+"construct" the world's size from below or above (p. 334), is a description
+of strong-limit cardinals, not of inaccessible ones.
+
+Badiou also calls `ℵ0` inaccessible (p. 335). That is a matter of
+convention (most authors require inaccessibles to be uncountable), so we do
+not count it as an error.
+
+### 7.2 Relations
+
+**What Badiou means.** A relation from `(A, α)` to `(B, β)` is a function
+`ρ : A → B` that conserves existence and localization (p. 337):
+
+> Eρ(a) = Ea,   ρ(a ⌠ p) = ρ(a) ⌠ p
+
+Because `a ⌠ p` names an atom, we read the second condition as: whenever
+`b` realizes `a ⌠ p`, `ρ(b)` realizes `ρ(a) ⌠ p` (`Relation` in
+`Relation.lean`).
+
+**What we proved.**
+
+- **P.8** (p. 338), "a relation does not create difference":
+  `α(a, b) ≤ β(ρ(a), ρ(b))`. **Finding 10:** the proof needs an element
+  realizing `a ⌠ α(a, b)`, which only the postulate of materialism supplies.
+  Badiou's derivation applies `ρ` to "`a ⌠ α(a, b)`" as if it were an
+  element, which hides this dependence. Since relations are always between
+  objects, the theorem stands, but the postulate is doing silent work.
+- **P.9** and **P.10** (p. 339): relations conserve compatibility and order.
+- Every relation sends inexistent elements to inexistent elements.
+
+### 7.3 The proper inexistent
+
+Badiou shows that every object has an element of existence `µ`, which he
+calls *the* proper inexistent `∅_A` (pp. 341–343). We prove existence under
+the postulate (`exists_inexistent`) and that all inexistents prescribe the
+same null atom (`inexistent_atom`). But the definite article is not
+justified: `twoInexistents_spec` gives a materialist object with two
+distinct inexistent elements (**Finding 9**).
+
+### 7.4 The second constitutive thesis of materialism
+
+**What Badiou claims.** Every relation is *universally exposed*: its graph
+`F_ρ = {(a, ρ(a))}` is itself an object, with relations `f` and `g` to `A`
+and `B`, through which every other such diagram factors uniquely
+(pp. 340–341, proved in the appendix, pp. 345–352). He calls a world with
+this property *logically complete* and the theorem the "second constitutive
+thesis of materialism".
+
+**What we proved.** The graph with identity `υ = α ∩ β` (`graphApp`) is an
+object (`graph_materialist`, Lemma 4). The projections are relations (`fst`,
+`snd`, Lemma 5). The universal property holds with a unique factorization
+(`universal`, Lemma 6). The theorem is correct.
+
+**Finding 9 again.** In Lemma 4, after showing the graph's atoms are real,
+Badiou adds that the prescribing element must be unique, and argues as
+follows. If another element `(d, ρ(d))` prescribed the same atom, then
+`c` and `d` would agree on every degree of identity, and so "within the
+world, c and d appear identical. Uniqueness is thereby demonstrated"
+(p. 349). Appearing identical is not being identical. Uniqueness is not
+needed for the theorem, and the step is invalid. It is the clearest single
+instance of the element/atom conflation.
+
+---
+
+## 8. Next steps
+
+1. **Express the sheaf in Mathlib's category theory.** Make `Sec` a functor
+   `Tᵒᵖ ⥤ Type` and prove it is a sheaf for the canonical Grothendieck
    topology on the frame `T`.
-2. **Test the topos claim.** Badiou's final sentence asserts that a world
-   *is* a Grothendieck topos. The plausible precise version is that the
-   category of objects is equivalent to sheaves on `T`. Stating that
-   correctly needs a notion of morphism between objects, which Book IV
-   supplies.
+2. **Test "a world is a Grothendieck topos."** With relations as morphisms,
+   the plausible precise claim is that the category of objects is equivalent
+   to sheaves on `T`. `materialist_iff_sections` and the universal-exposure
+   theorem are the main ingredients.
 3. **Split the postulate.** Veilahti argues the postulate bundles two
    assumptions. We can now state each half separately and see which results
    need which.
@@ -363,3 +533,11 @@ missing quotient, and with it the missing uniqueness.
 | Lemmas D and B | 290, 293 | `lemmaD`, `lemmaB` |
 | Complete form of the onto-logy of worlds | 294 | `complete_form` |
 | Counterexample to uniqueness | — | `Counterexample.not_unique` |
+| Reverse, dependence | 167–172 | `reverse`, `dependence` |
+| Classical worlds | 183–190 | `classical_tfae` |
+| Sheaf of atoms (repair) | — | `Sec`, `sheaf_condition`, `materialist_iff_sections` |
+| Closure of worlds | 331–335 | `IsClosedWorld`, `card_lt_of_mem`, `aleph0_le_card` |
+| Counterexample to inaccessibility | — | `not_inaccessible_vonNeumann` |
+| Relation, P.8–P.10 | 336–339 | `Relation`, `P8`, `P9`, `P10` |
+| Proper inexistent | 341–343 | `exists_inexistent`, `twoInexistents_spec` |
+| Universal exposure | 345–352 | `graphApp`, `graph_materialist`, `universal` |

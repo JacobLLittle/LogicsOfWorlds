@@ -19,9 +19,17 @@
 - [x] Complete form of the onto-logy of worlds: existence, envelope, uniqueness up to atoms
 - [x] Counterexample: literal uniqueness ("only one element ε") is false
 
-## Milestone 5: The sheaf, done properly
-- [ ] Quotient `A` by same-atom equivalence
-- [ ] `F_A` as a functor `Tᵒᵖ ⥤ Type`, sheaf for the canonical topology on `T`
+## Milestone 5: The sheaf, done properly (done, elementary form)
+- [x] Atoms of extent p form a presheaf; sheaf condition with unique gluing; no postulate needed
+- [x] Postulate ⇔ every section comes from an element
+- [ ] Restate with Mathlib `CategoryTheory.Sites` (functor `Tᵒᵖ ⥤ Type`, canonical topology)
+
+## Milestone 6: Book IV (done)
+- [x] Ontology of worlds: elements smaller than the world, worlds infinite, `V_(ω+ω)` counterexample to inaccessibility
+- [x] Relations, P.8–P.10, proper inexistent, universal exposure (second thesis of materialism)
+- [ ] Category of objects ≃ sheaves on T ("a world is a Grothendieck topos")
+
+Book V (change, events) is being handled on a separate branch.
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)

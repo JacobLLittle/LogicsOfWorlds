@@ -2,3 +2,5 @@ import LogicsOfWorlds.Transcendental
 import LogicsOfWorlds.Object
 import LogicsOfWorlds.Functor
 import LogicsOfWorlds.Sheaf
+import LogicsOfWorlds.Relation
+import LogicsOfWorlds.Worlds
