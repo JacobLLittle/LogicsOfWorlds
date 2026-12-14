@@ -1,0 +1,4 @@
+/.lake
+# Source texts are copyrighted; keep them out of version control
+*.pdf
+sources/

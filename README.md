@@ -1,0 +1,37 @@
+# Logics of Worlds in Lean
+
+A Lean 4 + Mathlib formalization of the mathematical core of Alain Badiou's
+*Logics of Worlds* (Being and Event II), starting with the Greater Logic
+(Books II and III).
+
+The aim is to check Badiou's own statements and proofs as he writes them,
+and to test published critiques (Veilahti, "Alain Badiou's Mistake",
+arXiv:1301.1203) mechanically.
+
+## Layout
+
+| File | Covers |
+|------|--------|
+| `LogicsOfWorlds/Transcendental.lean` | Book II §3, the transcendental as a frame (complete Heyting algebra) |
+| `LogicsOfWorlds/Object.lean` | Book III §3, atomic logic: appearing, existence, atoms, postulate of materialism, P.1–P.7 |
+| `ROADMAP.md` | Milestones and findings so far |
+
+Every definition cites the page of the English translation (Continuum, 2009)
+it comes from. Places where the translation needed a judgment call are marked
+**NOTE** in the source.
+
+## Building
+
+```sh
+lake build
+```
+
+The Mathlib binary cache (`lake exe cache get`) is optional; without it
+`lake build` compiles only the Mathlib modules this project imports.
+
+A file that compiles with no `sorry` is a machine-checked proof. To audit
+which axioms a theorem relies on:
+
+```lean
+#print axioms LogicsOfWorlds.Appearing.P7
+```
