@@ -13,16 +13,23 @@
 ## Milestone 3: Real synthesis (done)
 - [x] P.6, lemma Ψ, lemma e(Ψ), P.7 (fundamental theorem of atomic logic)
 
-## Milestone 4: The transcendental functor (Scholium, pp. 277–296)
-- [ ] Read the scholium's formal section (p. 289 ff.) and formalize its statement
-- [ ] Build the presheaf `p ↦ {x | Ex = p}` with restriction `x ↦ x ⌠ p`
-- [ ] Prove gluing (this is where Veilahti locates the gap)
+## Milestone 4: The transcendental functor (Scholium, pp. 277–296) (done)
+- [x] `F_A(p) = {x | Ex = p}`, lemmas D and B, restriction
+- [x] Coherence `‡` = sheaf matching condition
+- [x] Complete form of the onto-logy of worlds: existence, envelope, uniqueness up to atoms
+- [x] Counterexample: literal uniqueness ("only one element ε") is false
+
+## Milestone 5: The sheaf, done properly
+- [ ] Quotient `A` by same-atom equivalence
+- [ ] `F_A` as a functor `Tᵒᵖ ⥤ Type`, sheaf for the canonical topology on `T`
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
+(See `paper/paper.md` for the full write-up.)
+0. **Uniqueness in the complete form of the onto-logy of worlds is false** (p. 294). Machine-checked counterexample in `Functor.lean`. Relatedly, `F_A` is not a presheaf on elements until one quotients by same atom.
 1. **"Real atom" wording.** Badiou defines a real atom via a *single*
    prescribing element (p. 250), but P.2 (p. 252) shows several elements can
    prescribe the same atom. Formalized as existence.

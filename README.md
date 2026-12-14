@@ -14,6 +14,8 @@ arXiv:1301.1203) mechanically.
 |------|--------|
 | `LogicsOfWorlds/Transcendental.lean` | Book II §3, the transcendental as a frame (complete Heyting algebra) |
 | `LogicsOfWorlds/Object.lean` | Book III §3, atomic logic: appearing, existence, atoms, postulate of materialism, P.1–P.7 |
+| `LogicsOfWorlds/Functor.lean` | Scholium: the transcendental functor, complete form of the onto-logy of worlds, counterexample |
+| `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 
 Every definition cites the page of the English translation (Continuum, 2009)
