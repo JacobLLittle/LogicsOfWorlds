@@ -52,6 +52,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |
 | `LogicsOfWorlds/BookI/Traces.lean` | Traces of the truth procedures (art, science, love) |
 | `LogicsOfWorlds/BookI/Conditions.lean` | The five conditions for a truth (p. 490), independence, p. 491, "What is it to live?" |
+| `LogicsOfWorlds/BookI/TruthWorlds.lean` | Which worlds admit a truth: a point is treatable iff its non-maximal affirmations lie under one affirmed coatom; no truth without a coatom or with three coatoms; a finite world admits a truth iff it has an intermediate degree and at most two coatoms; a T₁ space's topology admits one iff the space has exactly two points; the grid `Fin 3 × Fin 3` admits one |
 | `BeingAndEvent/Void.lean` | *Being and Event* Med. 3–5: the void, separation, no set of all sets |
 | `BeingAndEvent/Excess.lean` | Med. 7–8, 26: belonging/inclusion, point of excess, Cantor, König, Easton's constraints |
 | `BeingAndEvent/Nature.lean` | Med. 11–15: natural multiples are ordinals; "Nature does not exist"; limit ordinals |
