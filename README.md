@@ -15,6 +15,9 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/Transcendental.lean` | Book II §3, the transcendental as a frame (complete Heyting algebra) |
 | `LogicsOfWorlds/Object.lean` | Book III §3, atomic logic: appearing, existence, atoms, postulate of materialism, P.1–P.7 |
 | `LogicsOfWorlds/Functor.lean` | Scholium: the transcendental functor, complete form of the onto-logy of worlds, counterexample |
+| `LogicsOfWorlds/Sheaf.lean` | Repair of the scholium: atoms form a sheaf on T; the postulate = every section comes from an element |
+| `LogicsOfWorlds/Relation.lean` | Book IV relations, P.8–P.10, the inexistent, universal exposure (second thesis of materialism) |
+| `LogicsOfWorlds/Worlds.lean` | Book IV ontology of worlds; counterexample to "inaccessible closure" |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 

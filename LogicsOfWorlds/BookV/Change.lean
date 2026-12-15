@@ -1,4 +1,4 @@
-import LogicsOfWorlds.Object
+import LogicsOfWorlds.Relation
 
 /-!
 # Book V: The four forms of change, inside one world (LoW pp. 357–396)
@@ -36,21 +36,15 @@ namespace BookV
 
 variable {T : Type*} [Order.Frame T]
 
-/-! ## Dependence (Book II §3, recalled p. 369) -/
+/-! ## Dependence (Book II §3, recalled p. 369)
 
-/-- **Dependence** (p. 369): "the dependence of a degree `q` with regard to a
-degree `p` is the envelope of all the degrees `t` whose conjunction with `p`
-remains lesser than or equal to `q`". This is Mathlib's Heyting implication
-`p ⇨ q`, so we may use `⇨` for Badiou's `p ⇒ q`. -/
-theorem dependence_eq_envelope (p q : T) : p ⇨ q = sSup {t | p ⊓ t ≤ q} := by
-  rw [himp_eq_sSup]
-  congr 1
-  ext t
-  simp only [Set.mem_ofPred_eq, inf_comm]
-
-/-- "Under these regular conditions we have `(p ⇒ q) = M` if and only if
-`p ≤ q`" (p. 392). -/
-theorem dependence_eq_top_iff (p q : T) : (p ⇨ q) = ⊤ ↔ p ≤ q := himp_eq_top_iff
+"The dependence of a degree `q` with regard to a degree `p` is the envelope
+of all the degrees `t` whose conjunction with `p` remains lesser than or
+equal to `q`" (p. 369). `Transcendental.lean` proves that this envelope,
+`dependence p q`, is Mathlib's Heyting implication `p ⇨ q`
+(`dependence_eq_himp`), and that `p ⇒ q = M ↔ p ≤ q`
+(`dependence_eq_top_iff`; Badiou recalls this on p. 392). So below we write
+`⇨` for Badiou's `⇒`. -/
 
 /-- The reverse is dependence on the minimum: `p ⇒ µ = ¬p`
 (footnote * to the table, p. 395). -/
@@ -114,17 +108,13 @@ theorem Id_inexistent {o : A} (ho : IsInexistent W o) (x : A) : W.Id o x = ⊥ :
 
 /-- Under the postulate of materialism every object has a proper inexistent
 (p. 341–342): the constant atom `µ` must be real. -/
-theorem exists_inexistent (hM : W.Materialist) : ∃ o, IsInexistent W o := by
-  obtain ⟨o, ho⟩ := hM (fun _ => (⊥ : T))
-    ⟨fun _ _ => inf_le_left, fun _ _ => by simp⟩
-  refine ⟨o, ?_⟩
-  have := congrFun ho o
-  exact this.symm
+theorem exists_inexistent (hM : W.Materialist) : ∃ o, IsInexistent W o :=
+  W.exists_inexistent hM
 
 /-- Uniqueness of the proper inexistent (p. 323, p. 342), in the form in
 which it holds: any two inexistents prescribe the same atom ("our element
 `a` and `ØA` are transcendentally identical"). They need not be equal as
-elements; see `BookV.Event.Counterexample`. -/
+elements: see `twoInexistents` in `Relation.lean` and `BookV.NoDeath`. -/
 theorem inexistent_unique {o o' : A} (ho : IsInexistent W o) (ho' : IsInexistent W o') :
     W.atomOf o = W.atomOf o' := by
   funext x
