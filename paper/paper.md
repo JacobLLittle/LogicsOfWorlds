@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–47; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–48; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -250,6 +250,7 @@ following his own proof.
 | Book III | P.1–P.7, including the fundamental theorem of atomic logic (P.7, real synthesis) | pp. 243–276 |
 | Scholium | Existence of the gluing element in the "complete form of the onto-logy of worlds"; Badiou's coherence condition is exactly the sheaf matching condition | pp. 289–295 |
 | Scholium | "A world … is a Grothendieck topos": the sheaves of atoms of a world's objects are all the sheaves on `T`, whose canonical topology has Badiou's territories as covers; objects and relations form a topos up to atoms, or literally under the strict postulate (the Fourman–Scott theorem) | pp. 294–295, 538, 548 |
+| Book III, Scholium | `Id(a, b)` is the truth value of `a = b` in the world's topos, for every `T`-set; `a = a` is `Ea`, existence is definable as `∃y (y = a)`, the law of identity `∀x (x = x)` is `M` though reflexivity fails, and Ax. α.1 holds for every formula (Section 11.8) | pp. 243–259 |
 | Notes | Badiou's "isomorphism" between the universes of sets indexed with and without the postulate of materialism holds, as an equivalence of categories; his Kronecker tactic is an isomorphism in that topos | pp. 546–548 |
 | Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism") | pp. 331–352 |
 | Book V | Every line of the Table of the forms of change; the absolutization of the inexistent; destruction under a unique inexistent | pp. 390–396 |
@@ -292,6 +293,7 @@ analysed in Section 16.
 | 20 | Points are said to "conserve the reverse"; they do not in any non-classical world. Harmless. | 439–440 | False remark | — |
 | 26 | The operations are counted as four, with negation named twice; the fifth is extinction. | 49 | Wording slip | — |
 | 31 | The amorous trace is `u ≤ m, f` in the text and `m, f ≤ u` in Table 1.1; these are not equivalent. | 74, 77 | Inconsistent wording | — |
+| 48 | Of the inexistent, "from the point of view of appearing x is absolutely non-identical to itself": under the literal clause for negation this makes "something is not identical to itself" `M` and the law of identity `µ` in every world. In the topos both are reversed; Badiou's self-correction in the same sentence ("it does not let any identity to another appear") matches the topos. | 247 | Inconsistent wording (self-corrected) | Elements vs. degrees of existence |
 | 4 | "Real atom" is defined by a *single* prescribing element, contradicting P.2 on the next page. | 250–252 | Inconsistent wording | Amphiboly |
 | 5 | Lemma Ψ cites P.5 for a step that needs P.6. | 264 | Citation slip | — |
 | 19 | `Id(x, ε) ≤ Eε` is credited to P.2; it is P.1. | 484 | Citation slip | — |
@@ -1762,6 +1764,152 @@ On this point the topos is more faithful to Badiou than his own clauses.
 And "everything exists" is maximally true, as it should be in a logic of
 appearing, where to be counted at all is to exist to some degree.
 
+### 11.8 Equality (Finding 48)
+
+**What Badiou says.** The whole Greater Logic starts from a degree of
+identity. The function of appearing is "a function Id(x, y)—to be read as
+'degree of identity of x and y'—which to every pair {x, y} of elements of A
+makes correspond an element p of T" (p. 243). If `Id(x, y) = M` the two are
+"absolutely identical"; if it is `µ` they are "absolutely non-identical, or
+absolutely different" (p. 244). He refuses reflexivity on purpose: "The
+axiom of rigid (or reflexive) identity would be written as follows:
+Id (x, x) = M", and this "is certainly true if one wishes to speak of the
+identity 'in itself' of the pure multiple x. But we are concerned with the
+appearing of x in the world m" (pp. 244–245). Self-identity becomes
+existence: "existence is the degree according to which it is identical to
+itself to the extent that it appears in the world" (p. 246; also p. 208).
+
+Three further passages matter here. Components must respect identity:
+"Ax. α.1: α(x) ∩ Id(x, y) ≤ α(y)" (p. 248). Of an inexistent (`Ex = µ`) he
+writes that "from the point of view of appearing x is absolutely
+non-identical to itself", and corrects himself in the same sentence: it "is
+not identical in it to anything (or rather, it does not let any identity to
+another appear)" (p. 247). And the equality he works with is not identity
+in being: "The equality a = b that we're dealing with is not the
+ontological identity of the elements a and b considered in their pure
+multiple-being. It is the identity in appearing, or the purely logical
+identity, of the atoms a(x) and b(x) prescribed by the elements a and b"
+(p. 259).
+
+So Badiou calls `Id` a degree of identity and calls the equality of
+appearing a "logical identity". The question the formalization can answer
+is whether these are just names, or whether `Id` really is the equality of
+the world's logic.
+
+**What the formalization shows** (`WorldEquality.lean`). A topos has its own
+equality, which owes nothing to Badiou: the diagonal `G → G × G`,
+`x ↦ (x, x)`, read as a subobject of `G × G` (`eqSubobject`). Its meaning
+is "agree": a pair of sections over `p` is equal after restriction to `r`
+exactly when the two sections restrict to the same section over `r`
+(`le_chiMap_eq_iff`). The main theorem (`chiMap_eq_eltTuple`) is that, for
+any two elements `a, b` of any `T`-set,
+
+> the truth value of `a = b` in the topos of the world is `Id(a, b)`.
+
+No postulate is needed. So when a relation symbol of the formulas of
+Section 11.7 is interpreted as equality, it takes the value `Id`
+(`relVal_of_eq`), and every statement about equality in the world's logic
+becomes a statement about `Id`. The consequences:
+
+| Statement | Value, or when it holds | Lean |
+|---|---|---|
+| `a = a` | `Ea` | `eval_selfEq` |
+| `∃y (y = a)` | `Ea` | `eval_existsEq` |
+| `a = b` has its largest possible value `Ea ∩ Eb` | iff `a ‡ b`, compatibility (p. 255) | `compat_iff_chiMap_eq` |
+| `a = b` has both values `Ea` and `Eb` | iff `a` and `b` prescribe the same atom (P.2, p. 252) | `atomOf_eq_iff_chiMap_eq` |
+| any formula `φ`: `φ(w) ∩ Id(w, w') = φ(w') ∩ Id(w, w')` | graded Leibniz law | `eval_inf_IdTuple` |
+| any `φ(x)`: `φ(x) ∩ Id(x, y) ≤ φ(y)` | Ax. α.1 (p. 248) for every formula | `eval_isComponent` |
+| `Id(w, w') = M` | then `φ(w) = φ(w')` for every formula `φ` | `eval_eq_of_IdTuple_eq_top` |
+
+Here `Id(w, w')` for tuples is the conjunction `Π_i Id(w_i, w'_i)`. The
+first four rows hold for every `T`-set; the last three are stated for the
+protocol values of Section 11.7 and use the postulate of materialism to
+identify those with the topos values (`force_eltTuple`).
+
+The same file closes a loose end of Section 11.5. The bijection between
+the subobjects of `1` (the global truth values) and the degrees of `T` is
+an order isomorphism (`subobjectTerminalOrderIso`): one global truth value
+entails another exactly when its degree is smaller.
+
+**What checks out.** `Id` is the degree of identity in the strongest sense
+available: it is the truth value of `a = b` in the world's own logic, the
+logic the topos fixes without any input from Badiou. His p. 259 contrast
+between "the ontological identity of the elements" and "the purely logical
+identity" is exactly the contrast between equality of elements in the set
+`A` and equality in the topos. Two elements distinct in being can be equal
+in the world's logic with value `M`.
+
+Existence as self-identity checks out (pp. 208, 246): `a = a` has the value
+`Ea`. Existence is not even a primitive of the world's logic; it is
+definable as `∃y (y = a)`.
+
+Refusing reflexivity is consistent with a law of identity. `Id(a, a) = M`
+fails for any element that does not exist absolutely, as Badiou wants
+(p. 244), but the sentence `∀x (x = x)` has the value `M`
+(`eval_lawOfIdentity`), because the world's "for all" counts each element
+only as far as it exists (Section 11.6). The law holds of what appears,
+and each instance `a = a` holds exactly as far as `a` appears.
+
+Ax. α.1 extends to the whole logic. Badiou imposes
+`α(x) ∩ Id(x, y) ≤ α(y)` on components by hand (p. 248). In the topos it is
+a theorem for every formula, in any number of variables: whatever the
+world's logic can say about `w`, it says about `w'` to the extent that the
+two are identical. So every formula with one free variable defines a
+phenomenal component, and elements that are absolutely identical in the
+world cannot be told apart by anything the world's logic can express. This
+is Badiou's indiscernibility "from the standpoint of appearing" (p. 224),
+now for the whole logic rather than for one degree at a time.
+
+Compatibility and P.2 get logical readings: `a ‡ b` says that `a = b` holds
+wherever both exist, and `a` and `b` prescribe the same atom exactly when
+`a = b` holds wherever either exists.
+
+**What fails, and why (Finding 48).** The gloss on p. 247 does not check out
+as first written. If "absolutely non-identical to itself" means that
+`¬(x = x)` has the value `M`, as Badiou's clause for negation gives it (the
+reverse of `µ` is `M`), then his clauses, read literally as in Section
+11.7, make every world assert the opposite of the law of identity:
+
+| Sentence | In the topos | Read literally |
+|---|---|---|
+| "Everything is identical to itself", `∀x (x = x)` | `M` (`eval_lawOfIdentity`) | `µ` (`evalLiteral_lawOfIdentity`) |
+| "Something is not identical to itself", `∃x ¬(x = x)` | `µ` (`eval_someNonSelfIdentical`) | `M` (`evalLiteral_someNonSelfIdentical`) |
+
+The literal values hold in every object that obeys the postulate, because
+every such object has an inexistent (p. 323), and the inexistent is the
+counterexample to the first sentence and the witness of the second. In the
+topos both come out the other way. At an inexistent `z`, both `z = z` and
+`¬(z = z)` have the value `µ`, because negation is cut down to existence
+(Section 11.5). Badiou's self-correction in the same sentence, "(or rather,
+it does not let any identity to another appear)", is exactly what the topos
+says: nothing about the inexistent appears, neither its identity nor its
+non-identity. This is the same mechanism as Finding 40 and the reversal
+table of Section 11.7: an element that does not exist is treated by the
+literal clauses as a full participant in the logic, and by the topos as
+counting for nothing. The finding is a wording slip that Badiou corrects in
+the same breath, but the first wording is the one his formal clauses
+support.
+
+**What it means.** The logic of a world is a logic with graded equality, of
+the kind studied by Fourman and Scott and in Scott's work on identity and
+existence in intuitionistic logic:
+equality is a truth value, `a = a` measures existence, and symmetry,
+transitivity and substitution of equals hold without reflexivity. Badiou's
+two axioms for `Id` (p. 244) are exactly the laws of such an equality, and
+his definition of existence is its existence predicate. He arrived at the
+standard notion from the philosophical side, by asking what identity can
+mean for something that appears to a degree.
+
+The sharpest consequence is the separation of being and appearing Badiou
+insists on. Identity in being is extensional: a single element in one multiple
+and not the other makes them "absolutely distinct" (p. 155). The world's logic does not
+see that identity at all. It sees only `Id`, and what has `Id = M` is, for
+that logic, one and the same thing. This is also why the amphiboly of
+Section 16 is so easy to commit and so consequential: the logic of a world
+cannot distinguish "appear identical" from "are identical", so every slide
+from one to the other is a step outside that logic, into the set theory
+underneath.
+
 ---
 
 ## 12. The four forms of change (Book V)
@@ -3224,9 +3372,10 @@ and repaired, in that light.
    VI's points (Section 13.5), and the subobject classifier is the
    transcendental, with conjunction, union, dependence and reverse as the
    connectives (Section 11.5), the quantifiers as adjoints (Section 11.6),
-   and every first-order formula by Kripke–Joyal forcing (Section 11.7).
-   What remains is the order isomorphism between subobjects of `1` and
-   `T`, equality as `Id`, and relations between different objects.
+   every first-order formula by Kripke–Joyal forcing (Section 11.7), and
+   equality as `Id` (Section 11.8); global truth values and degrees are
+   isomorphic as orders. What remains is relations between different
+   objects.
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -4109,6 +4258,7 @@ appear in the worlds of the second (Section 19.1).
 | Enough points; classical point spaces | 414–415, 441 | `enoughPoints_iff`, `enoughPoints_iff_atomic`, `classical_Int_eq`, `classicalRepr`, `Tree.not_discrete` | `BookVI/Spatial.lean` |
 | The connectives are conjunction, union, dependence and reverse; classical worlds are Boolean toposes; nothing can be said of an inexistent | 175–178 | `TruthMap`, `subobjectOrderIso`, `himp_val`, `compl_val`, `chiMap_inf`, `chiMap_sup`, `chiMap_subobjectHImp`, `chiMap_subobjectCompl`, `connectives_val`, `chiMap_val_of_bot`, `excludedMiddle_iff`, `excludedMiddle_val` | `WorldLogic.lean` |
 | Formulas: Kripke–Joyal forcing; the protocol for `(∀x)(∃y)(∀z) ℜ`; the literal clauses reverse "everything exists" and "something does not exist" | 181–182, 208, 343 | `Formula`, `tupleSheafIsLimit`, `sem`, `force`, `chiMap_sem_val`, `eval`, `force_eltTuple`, `sentence_val`, `eval_example`, `evalLiteral`, `eval_everythingExists`, `evalLiteral_everythingExists`, `eval_somethingInexists`, `evalLiteral_somethingInexists` | `WorldFormulas.lean` |
+| Equality: `Id` is the truth value of `a = b`; existence as self-identity; graded Leibniz law and Ax. α.1 for every formula; the law of identity in the topos and read literally; global truth values ordered as `T` | 243–259 | `eqSubobject`, `le_chiMap_eq_iff`, `chiMap_eq_eltTuple`, `relVal_of_eq`, `eval_selfEq`, `eval_existsEq`, `compat_iff_chiMap_eq`, `atomOf_eq_iff_chiMap_eq`, `eval_inf_IdTuple`, `eval_isComponent`, `eval_eq_of_IdTuple_eq_top`, `eval_lawOfIdentity`, `evalLiteral_lawOfIdentity`, `eval_someNonSelfIdentical`, `evalLiteral_someNonSelfIdentical`, `subobjectTerminalOrderIso` | `WorldEquality.lean` |
 | Quantifiers: "there exists" is the envelope; "for all" is `Π_a (Ea ⇒ P(a))`, not `ΠA_P` | 175, 178–181 | `existsMap_le_iff`, `le_forallMap_iff`, `chiMap_exists`, `le_subobjectForall_iff`, `existsGlobal`, `forallGlobal`, `propertyEquiv`, `existsGlobal_property`, `forallGlobal_property`, `iInf_property_eq_bot`, `forallGlobal_existence` | `WorldQuantifiers.lean` |
 | The world's object of truth values is its transcendental | 171–176, 537 | `transcendentalSheaf`, `closedSieveEquiv`, `transcendentalIso`, `omegaIso`, `truth_comp_omegaIso`, `transcendentalClassifier`, `le_χ_iff`, `χ_eq_top_iff`, `χ_inter`, `globalTruthValues`, `World.truthValues`, `transcendentalSheaf_Id`, `dependenceAppearing_not_materialist` | `TruthValues.lean` |
 | Points of the topos are Book VI's points; enough points | 416, 438–439, 444 | `SitePoint.toPoint`, `SitePoint.ofPoint`, `SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`, `SitePoint.isEmpty_iff`, `SitePoint.hasEnoughPoints_iff`, `Tree.site_isEmpty_point`, `Tree.world_not_hasEnoughPoints`, `chain_hasEnoughPoints`, `classical_hasEnoughPoints_iff` | `ToposPoints.lean` |
