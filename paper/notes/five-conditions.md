@@ -1,3 +1,5 @@
+*Folded into paper.md, Sections 14.5 and 14.6 (Findings 32–34) (2026-12-15).*
+
 # The five conditions for a truth, and "What is it to live?"
 
 *Notes for the paper editor. Lean file: `LogicsOfWorlds/BookI/Conditions.lean`

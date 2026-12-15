@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 13.3 (Finding 25) and 13.4 (2026-12-15).*
+
 # Note for the editor: do the points summarize a world? (Book VI)
 
 File: `LogicsOfWorlds/BookVI/Spatial.lean`. It compiles with no `sorry`.
