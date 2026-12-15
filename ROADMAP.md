@@ -59,6 +59,7 @@
 - [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
 - [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
 - [x] An explicit atonic classical world: regular degrees of the binary tree (`BookVI/Atonic.lean`); classicization kills the tree's points
+- [x] Enough points: atonic worlds never; chains and the tree do; a classical world does iff atomic, and then it is `P(points)` with discrete point space (`BookVI/Spatial.lean`)
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
@@ -101,3 +102,8 @@
     own lower-set transcendental has a point per history
     (`Tree.classicization_kills_points`): atony is produced by passing to the
     classical (double-negation) shadow of a world.
+13. **Book VI: points "summarize" a world only if it has enough points**
+    (pp. 414–415). A classical world is faithfully summarized by its points
+    iff it is atomic, and then it is just `P(points)`; its point space is
+    discrete (`classical_Int_eq`), so the distinction between "being in" and
+    "being an element of" (p. 441) collapses in every classical world.
