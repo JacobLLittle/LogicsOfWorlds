@@ -61,7 +61,11 @@ spatial frame). Badiou never asks whether his worlds have enough points.
    appearing has content only in non-classical worlds. This fits Badiou's
    own remark (Book II, on classical worlds) that ontology, the
    mathematics of pure being, is itself a classical world: where logic is
-   classical, being-there adds no topological depth to being.
+   classical, being-there adds no topological depth to being. By contrast,
+   in the intuitionistic tree world the distinction is real
+   (`Tree.Int_singleton_root`, `Tree.not_discrete`). A single history is
+   never an interior point of its own singleton, because any degree that
+   holds at a history also holds at all of its continuations.
 
 2. **The only classical worlds that points summarize are power sets.** So
    Badiou's choice of `P(E)` as his example is no accident. It is the
