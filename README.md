@@ -34,12 +34,15 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
 | `LogicsOfWorlds/Body.lean` | Book VII bodies and organs; formula 8 and organ counterexamples; repaired organ |
 | `LogicsOfWorlds/Completion.lean` | Every sheaf on T comes from a materialist object (Fourman–Scott completion) |
+| `LogicsOfWorlds/FrameSite.lean` | The transcendental as a site: territories are the canonical Grothendieck topology on T |
+| `LogicsOfWorlds/WorldTopos.lean` | "A world is a Grothendieck topos": `World T ≌ Sheaf(T)`; the literal category is a topos under the strict postulate, not under the existence reading |
 | `LogicsOfWorlds/BookI/Matheme.lean` | Book I mathemes as a formal language: the three figures, unconscious, bars, destinations |
 | `LogicsOfWorlds/BookI/Semantics.lean` | Book I in the Greater Logic: trace, body, present as predicate, negation of the trace |
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |
 | `LogicsOfWorlds/BookI/Traces.lean` | Traces of the truth procedures (art, science, love) |
 | `LogicsOfWorlds/BookI/Conditions.lean` | The five conditions for a truth (p. 490), independence, p. 491, "What is it to live?" |
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
+| `paper/notes/topos.md` | Topos write-up for the paper: the four readings of p. 295 |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 
