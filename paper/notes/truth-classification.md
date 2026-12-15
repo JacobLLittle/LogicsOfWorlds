@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 14.5 (Findings 71–74), with edits to Sections 2.2, 13.2, 14.6, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: which worlds admit a truth, the complete classification
 
 File: `LogicsOfWorlds/BookI/TruthClassification.lean` (about 640 lines). It

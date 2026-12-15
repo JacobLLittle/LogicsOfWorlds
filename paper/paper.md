@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–70; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–74; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -276,6 +276,10 @@ analysed in Section 16.
 | 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. (Refined by Finding 61: under existence alone the body contributes one bit, whether the trace has a clone, which can only remove points.) | 52, 490–491 | False statement | Postulate saturates the body |
 | 34 | "Some truths are … always possible" is false. A classical world admits a treatable point only if it is the four-element algebra; a linear world only if its maximum is isolated from below. | 491, 513–514 | False statement | Postulate saturates the body |
 | 51 | Which worlds admit a truth: a point is treatable iff its non-maximal affirmations lie under one affirmed coatom, so the organ sits just below `M`. No coatom or three coatoms means no truth in any world; a finite world admits one iff it has an intermediate degree and at most two coatoms; the open regions of a `T₁` space iff it has exactly two points, so the line and the plane admit none. | 433, 488–491, 513–514 | Observation (generalizes 34) | Postulate saturates the body |
+| 71 | The points of Book VI are exactly the prime degrees (`ΣE₀` of a point is prime, and every prime gives a point); every coatom is prime; atonic worlds are the frames without primes. | 438–445 | Observation | — |
+| 72 | The complete classification: a world admits a truth iff it has an isolated maximum over a point, or two coatoms that cover everything below the maximum. No hypothesis on the frame; completes 34 and 51. | 433, 491, 508 | Observation (refines Finding 34's "always possible") | Postulate saturates the body |
+| 73 | Three degrees that pairwise join to `M` forbid a truth; a product of two non-trivial worlds admits one iff both factors have an isolated maximum, and a product with three non-trivial coordinates never does. | 491 | Observation | — |
+| 74 | A new maximum on top of a world `L` admits a truth iff `L` has a point (the real line gains one; the atonic world does not); both side conditions of the exact answer for coatomic worlds with enough points are needed (`2 × 2 × B`, atonic with a new top). | 491 | Observation | — |
 | 50 | Lemma 1 of the Book IV appendix, "if A and B appear in a world, their product also appears within it", is false for worlds closed under Badiou's conditions: for every strong limit `κ > ℵ₀`, inaccessible ones included, there is a closed world of size `κ` with two sets whose product, and the graph of every function between them, is missing. The lemma slides from dissemination `∪A` to binary union; pairing must be added. The derivation of logical completeness from the size of worlds (p. 341) fails with it, though its conclusion holds trivially in every world. | 320, 341, 345–346 | False statement | Closure conditions omit pairing |
 | 33 | The argument for the possibility of an organ fails at both steps: its first step is formula 8 again, and a supremum of non-maximal degrees can be maximal. | 491 | Invalid argument | Amphiboly; order theory |
 | 2 | The transcendental functor is not a presheaf on elements, because restriction is not a function, yet Badiou calls it a sheaf. | 290, 295 | Ill-defined | Amphiboly |
@@ -2586,6 +2590,9 @@ conjunction and `∃` as envelope.
   of a locale.
 - The atonic-world theorem, by Badiou's own route through his Lemmas 2–4
   (`lemma2`, `lemma3`, `lemma4`, `isolate_of_point`, `atonic_of_no_isolate`).
+- Points are exactly the prime degrees (`pointEquivPrime`, Finding 71): the
+  point of a prime `z` affirms a degree iff it is not below `z`, and `ΣE₀` of
+  a point is prime; atonic worlds are the frames without primes.
 - The converse, in *every* transcendental: an isolate `i` gives the point
   "`p` is above `i`" (`ofIsolate`). In a classical transcendental, points and
   isolates correspond exactly (`ofIsolate_zeroEnv`).
@@ -3116,10 +3123,8 @@ form "at least `j`" for a minimal `j` (`exists_point_of_not_le`,
 postulate, someone lives if and only if the transcendental has an
 intermediate degree and at most two coatoms** (`finite_truth_iff`,
 `finite_life_possible_iff`). Both assumptions are needed for infinite
-worlds (argued in the note, not formalized): `2 × 2 × B`, with `B` an
-atomless complete Boolean algebra, has two coatoms and no truth, and an
-atomless Boolean algebra with a new maximum on top has one coatom and no
-truth.
+worlds, as the complete answer below proves (`atonic_two_two`,
+`atonic_newTop`).
 
 *Topological worlds.* The standard frame is the set of open regions of a
 space, and each place `y` gives a point, "the region contains `y`"
@@ -3138,15 +3143,127 @@ and its maximum is not isolated: it is the union of the coatoms `(1, 2)`
 and `(2, 1)`. But these two cover everything below `(2, 2)`, so the point
 "the second scale is at its maximum" is treatable, with an organ of degree
 `(1, 2)` (`Grid.treatable`). The cube `P({0, 1, 2})`, three two-step
-scales, has three coatoms and no truth (`Powerset3.not_treatable`). In
-general (argued, not formalized) a world measured on finitely many
-independent finite scales admits a truth if and only if it uses one scale
-with at least three steps, or exactly two scales.
+scales, has three coatoms and no truth (`Powerset3.not_treatable`). The
+general statement about independent scales is Finding 73 below.
+
+**The complete answer (Findings 71–74).** (`BookI/TruthClassification.lean`.)
+Finding 51 needed two side conditions to be exact. With no hypothesis on the
+frame the answer is the following, and it turns the two sentences once marked
+"argued, not formalized" into theorems.
+
+*Finding 71: the points of Book VI are exactly the prime degrees.* A point
+`φ` is determined by the envelope `ΣE₀` of the degrees it sends to `0`
+(p. 445; `Point.zeroEnv`, `Point.φ_iff`: `φ p = 1` iff `p ≰ ΣE₀`). The new
+fact is that `ΣE₀` is a **prime degree**: a degree `z ≠ M` such that
+`p ∩ q ≤ z` only if `p ≤ z` or `q ≤ z` (`infPrime_zeroEnv`; if `p ∩ q ≤ ΣE₀`
+but neither is, the point affirms both, hence their intersection, which is
+below `ΣE₀`). Conversely every prime degree `z` gives a point, "a degree is
+affirmed iff it is not below `z`" (`pointOfPrime`), and the two constructions
+are inverse (`pointEquivPrime : Point T ≃ {z // InfPrime z}`). Every coatom is
+prime (`infPrime_of_isCoatom`: if `p`, `q` are not below the coatom `s`, then
+`s ∪ p = M = s ∪ q`, so `M = s ∪ (p ∩ q)`, and `p ∩ q ≤ s` would give `s = M`).
+This is the usual identification, in locale theory, of points with prime
+elements, proved directly for Badiou's definition; he does not state it.
+Atonic worlds are the frames without primes. A truth is then a pair of a
+coatom and a prime degree.
+
+*Finding 72: the classification.* **A world admits a truth if and only if there
+are a coatom `s` and a prime degree `z` with `s ≰ z` such that every degree
+other than `M` lies under `z` or under `s`** (`admitsTruth_iff_pair`). If a
+point is treatable, take the coatom `s` of Finding 51 and `z = ΣE₀`: `s ≰ z`
+because the point affirms `s`, and a degree other than `M` is affirmed, hence
+under `s`, or not, hence under `z`. Conversely the point attached to `z`
+affirms `s`, and any affirmed degree other than `M` is under `s`. This
+splits into two cases (`admitsTruth_iff`):
+
+- **(A) An isolated maximum over a point** (`IsolatedTopOverPoint`). The
+  degrees other than `M` have a greatest element `s` (the maximum is
+  *isolated*; `s` is then a coatom), and some prime degree lies strictly
+  below `s`: the world of degrees under `s` has a point of its own. Put
+  differently, the world is a world with a point and a new maximum on top.
+- **(B) Two coatoms that cover** (`CoveredByTwoCoatoms`). There are two
+  distinct coatoms such that every degree other than `M` lies under one of
+  them.
+
+If `z` is itself a coatom, `z ≠ s` and `(s, z)` is (B). Otherwise some `q` lies
+strictly between `z` and `M`, `q ≰ z` so `q ≤ s`, so `z < s`, and every degree
+other than `M` is under `s`: that is (A). The theorems of Findings 34 and 51
+(`finite_truth_iff`, `t1_truth_iff`, the Boolean and chain theorems) are special
+cases. Under the strict postulate, someone lives after an event iff the
+transcendental satisfies (A) or (B) (`life_possible_iff_classification`).
+
+*Finding 73: three degrees that exhaust the world; two scales yes, three never.*
+If three degrees other than `M` join pairwise to `M`, the world admits no truth
+(`not_admitsTruth_of_three`): in (A) any two lie under `s`, in (B) two of the
+three lie under the same coatom. Three distinct coatoms are the special case
+(Finding 51). For worlds measured on independent scales, a product of
+transcendentals with the coordinatewise order, say a world has an *isolated
+maximum* if the degrees other than `M` have a greatest element
+(`HasIsolatedTop`). A product of two non-trivial worlds never does
+(`not_hasIsolatedTop_prod`), so (A) fails, and **a product of two non-trivial
+worlds admits a truth iff both factors have an isolated maximum**
+(`admitsTruth_prod_iff`): if `c`, `d` are the greatest degrees below `M` in the
+factors, `(c, M)` and `(M, d)` are coatoms covering everything below `(M, M)`;
+conversely in (B) the two coatoms must lie in different factors, which forces
+exactly that (`isolated_of_cover`). And **if three coordinates of a product are
+non-trivial the product admits no truth**, whatever the other factors are
+(`not_admitsTruth_pi`): the three degrees "everything at its maximum except
+coordinate `i`, at `µ`" join pairwise to `M`. Checks: the grid `Fin 3 × Fin 3`
+(`admitsTruth_grid`), the four-element algebra (`admitsTruth_bool_prod`), the
+cube (`not_admitsTruth_cube`). So the earlier claim about finitely many finite
+scales is proved for two scales and for three or more non-trivial scales, with
+one scale of at least three steps being `linear_treatable_iff`. Not formalized:
+the bookkeeping that reduces "exactly two non-trivial scales among many trivial
+ones" to the binary product, and a single theorem about `Π i, Fin (n i)`.
+
+*Finding 74: a new maximum on top, and why both side conditions are needed.*
+Add a new element above the maximum of a world `L` (`NewTop L`; Mathlib has the
+complete lattice `WithTop L` but not the frame, `withTop_inf_sSup_le` proves
+distributivity). **The enlarged world admits a truth iff `L` has a point**
+(`admitsTruth_newTop_iff`): its maximum is isolated, its only coatom is the old
+maximum, so (B) is impossible, and a prime below the old maximum is exactly a
+prime of `L` (`NewTop.infPrime_of_iff`). So a single new summit can rescue a
+world that admitted no truth: the open regions of the real line admit none, and
+with a new top a truth is possible, because the line has points. The answer is
+about the top of the world and little about its richness. And the atonic world
+of `BookVI/Atonic.lean`, which has no points, with a new maximum admits no truth
+(`not_admitsTruth_newTop_atonic`) although it has an intermediate degree and one
+coatom. The old exact answer (`truth_iff_of_enoughPoints`) says that, for a
+coatomic world with enough points, a truth is possible iff there is an
+intermediate degree and at most two coatoms; the two conditions on the right are
+always necessary (`exists_intermediate_of_treatable`,
+`atMostTwoCoatoms_of_treatable`), and one example for each side condition shows
+they are not sufficient without them. `2 × 2 × B`, with `B` the atonic complete
+Boolean algebra (no coatom, since it is Boolean and has no isolate), has exactly
+two coatoms `(1, 0, M)` and `(0, 1, M)` (`isCoatom_two_two`) and an intermediate
+degree, but `(1, 1, µ)` lies under neither, so it is not coatomic
+(`not_isCoatomic_two_two`) and admits no truth (`not_admitsTruth_two_two`, by
+three scales; packaged as `atonic_two_two`). The atonic world with a new
+maximum is coatomic (`NewTop.isCoatomic`), but its only prime degree is the old
+maximum (`newTop_atonic_prime`), so the points do not separate the degrees
+(`not_enoughPoints_newTop_atonic`; packaged as `atonic_newTop`).
 
 Read together, these results say that **the summit of a world is at most a
-Two**. A truth needs the region just below `M` to be a single degree, or
-two degrees whose union is `M`. With three or more ways of being almost
-maximal, or with none, truths are impossible. Badiou introduces the point
+Two, and the Two has two forms**. A truth needs the region just below `M` to be
+one last degree with a point under it (A), or two degrees that between them
+cover everything below `M` (B). Excluded are no last degree (dense worlds, the
+real interval, atomless Boolean algebras), three or more rival last degrees,
+a last degree with nothing but emptiness beneath it (the atonic world with a new
+top), and two last degrees that do not exhaust the world (the third scale of
+`2 × 2 × B`). Our gloss: (A) is a world one-dimensional near the top, (B) a
+world with exactly two independent dimensions near the top, each with a last
+step; independence beyond two dimensions and continuity near the top both
+destroy truths. The gloss is ours. What a prime degree is philosophically: a
+point is a "yes or no" on the degrees of appearing, and the prime-degree form
+says what the decision *is*, a threshold `z` such that a degree is affirmed iff
+it is not below `z`, and the threshold must be unsplittable. A truth needs a
+second ingredient, a coatom `s`, the highest degree short of full existence,
+that the decision affirms and that bounds everything it affirms short of full
+existence. The two are independent: pointless worlds have coatoms but no
+threshold, and worlds with many thresholds can have too many coatoms. Not
+formalized: the topological reading (in `Opens X`, coatoms are complements of
+minimal non-empty closed sets and primes are complements of irreducible closed
+sets). Badiou introduces the point
 "in the form of an alternative" (p. 399); on this result a world can host a
 truth only if its maximum is itself at most two-sided. The parallel is our
 gloss, not his. The results concern Book VI points, which conserve
@@ -3185,6 +3302,9 @@ treats. The results are about this paraphrase.
   treatable point (`life_possible_iff`). Nobody lives in any classical
   world other than the four-element one (`classical_nobody_lives`). In the
   chain `0 < 1 < 2`, the element of degree 1 lives (`chain_one_lives`).
+- Someone lives in a strict post-evental world iff the transcendental has an
+  isolated maximum over a point, or two coatoms that cover everything below
+  the maximum (`life_possible_iff_classification`, Findings 71–72).
 
 **What it means.** The promise of pp. 513–514 is a claim about which
 transcendentals the worlds we pass through have. Nothing in the theory
@@ -4389,8 +4509,10 @@ and repaired, in that light.
    14.5): a point is treatable iff its non-maximal affirmations lie under
    one affirmed coatom; no coatom or three coatoms rule out a truth in every
    world; finite worlds admit one iff they have an intermediate degree and
-   at most two coatoms; `T₁` spaces iff they have two points. Open: infinite
-   worlds that lack coatoms above every degree or enough points.
+   at most two coatoms; `T₁` spaces iff they have two points. Completed by
+   Findings 71–74: with no hypothesis on the frame, a world admits a truth
+   iff it has an isolated maximum over a point or two coatoms that cover.
+   Open: the single theorem for `Π i, Fin (n i)` and the topological reading.
 
 ### 19.2 Conclusion
 
@@ -5579,6 +5701,7 @@ appear in the worlds of the second (Section 19.1).
 | The counterexamples: "not", "not not", infinite "for all" | 107, 168, 181 | `chainHom`, `neg_not_kept`, `double_neg_truth_lost`, `finiteHom`, `forall_not_kept` | `WorldTranslationExamples.lean` |
 | The stalk of a translated object; carried truths decide geometric statements; invariants travel, the present does not | 65–67, 76, 520–521 | `Stalk`, `stalk_translate`, `identified_iff`, `stalk_geom`, `stalk_pos`, `invariants_travel_but_not_the_present` | `BookI/TranslationPoints.lean` |
 | Which worlds admit a truth: the coatom criterion, the two obstructions, finite worlds, `T₁` spaces, the grid | 433, 488–491, 513–514 | `treatable_iff_coatom`, `not_treatable_of_no_coatom`, `not_treatable_of_three_coatoms`, `coatom_sup_eq_top`, `coatom_eq_of_affirmed`, `nobody_lives_of_three_coatoms`, `nobody_lives_of_no_coatom`, `treatable_of_isolated`, `treatable_of_two_coatoms`, `truth_iff_of_enoughPoints`, `exists_point_of_not_le`, `enoughPoints_of_wellFoundedLT`, `finite_truth_iff`, `finite_life_possible_iff`, `placePoint`, `isCoatom_coPlace`, `coPlace_injective`, `t1_no_truth`, `t1_truth_iff`, `Grid.treatable` | `BookI/TruthWorlds.lean` |
+| Which worlds admit a truth, completely: points are prime degrees, the classification, three degrees, products, a new maximum, the two infinite counterexamples | 438–445, 491, 508 | `infPrime_zeroEnv`, `pointOfPrime`, `pointEquivPrime`, `infPrime_of_isCoatom`, `admitsTruth_iff_pair`, `admitsTruth_iff`, `IsolatedTopOverPoint`, `CoveredByTwoCoatoms`, `life_possible_iff_classification`, `not_admitsTruth_of_three`, `not_hasIsolatedTop_prod`, `admitsTruth_prod_iff`, `not_admitsTruth_pi`, `admitsTruth_grid`, `admitsTruth_bool_prod`, `not_admitsTruth_cube`, `admitsTruth_newTop_iff`, `not_admitsTruth_newTop_atonic`, `exists_intermediate_of_treatable`, `atMostTwoCoatoms_of_treatable`, `not_isCoatomic_two_two`, `not_admitsTruth_two_two`, `atonic_two_two`, `newTop_atonic_prime`, `not_enoughPoints_newTop_atonic`, `atonic_newTop` | `BookI/TruthClassification.lean` |
 
 **Being and Event** (pages of the Feltham translation; files in
 `BeingAndEvent/`).
