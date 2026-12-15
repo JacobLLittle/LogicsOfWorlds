@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–50; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–51; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -275,6 +275,7 @@ analysed in Section 16.
 | 23 | Badiou's example of a tensed world, `P(E)`, has fewer points than degrees; no transcendental has as many isolates as degrees. Every infinite complete chain, such as `[0, 1]`, is tensed. | 422, 446–447 | False example | Cantor's theorem |
 | 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. | 52, 490–491 | False statement | Postulate saturates the body |
 | 34 | "Some truths are … always possible" is false. A classical world admits a treatable point only if it is the four-element algebra; a linear world only if its maximum is isolated from below. | 491, 513–514 | False statement | Postulate saturates the body |
+| 51 | Which worlds admit a truth: a point is treatable iff its non-maximal affirmations lie under one affirmed coatom, so the organ sits just below `M`. No coatom or three coatoms means no truth in any world; a finite world admits one iff it has an intermediate degree and at most two coatoms; the open regions of a `T₁` space iff it has exactly two points, so the line and the plane admit none. | 433, 488–491, 513–514 | Observation (generalizes 34) | Postulate saturates the body |
 | 50 | Lemma 1 of the Book IV appendix, "if A and B appear in a world, their product also appears within it", is false for worlds closed under Badiou's conditions: for every strong limit `κ > ℵ₀`, inaccessible ones included, there is a closed world of size `κ` with two sets whose product, and the graph of every function between them, is missing. The lemma slides from dissemination `∪A` to binary union; pairing must be added. The derivation of logical completeness from the size of worlds (p. 341) fails with it, though its conclusion holds trivially in every world. | 320, 341, 345–346 | False statement | Closure conditions omit pairing |
 | 33 | The argument for the possibility of an organ fails at both steps: its first step is formula 8 again, and a supremum of non-maximal degrees can be maximal. | 491 | Invalid argument | Amphiboly; order theory |
 | 2 | The transcendental functor is not a presheaf on elements, because restriction is not a function, yet Badiou calls it a sheaf. | 290, 295 | Ill-defined | Amphiboly |
@@ -3042,7 +3043,102 @@ happens.
 There are therefore whole classes of worlds, with points, events and bodies
 as large as one likes, in which no truth can be created. What survives is
 the weaker statement that truths are possible *in some worlds*
-(`all_hold`).
+(`all_hold`), and Finding 51 below says exactly which.
+
+**All worlds: which transcendentals admit a truth (Finding 51).** Finding
+34 settles two families. The general question, in which worlds a truth is
+possible at all, has an exact answer for every frame, and complete answers
+for finite worlds and for the worlds of open regions of familiar spaces
+(`BookI/TruthWorlds.lean`). Book VI had put the weight on this capacity:
+"it is the capacity to treat the point that matters, what I have called the
+existence of an organ for the point" (p. 433), and Badiou names its
+failure: "there are worlds in which the point is not treated. These are
+inorganic worlds" (p. 491).
+
+*The criterion.* A point `φ`, in Book VI's sense, is treatable if and only
+if there is a degree `s` that is a **coatom** (`s ≠ M`, and nothing lies
+strictly between `s` and `M`), that `φ` affirms, and under which every
+non-maximal degree affirming `φ` lies (`treatable_iff_coatom`). The proof
+is the first half of the Boolean argument above, now for every frame: the
+supremum `s` of the non-maximal affirmations is affirmed, because points
+conserve envelopes, and anything strictly above it is affirmed, because
+points are monotone, so it is `M`. Under the strict postulate `s` is the
+degree of the organ. So **the organ of any body that treats a point sits
+immediately under the maximum**: Badiou's room below `M`, the envelope that
+"is not forced to have the maximum value M" (p. 491), must be exactly one
+step deep, and every non-maximal degree that affirms the point must already
+be gathered under that one degree.
+
+*Two obstructions, in every world.* If there is no coatom, as in `ℕ ∪ {∞}`,
+`[0, 1]`, every atomless Boolean algebra and every world dense below its
+maximum, no point is treatable (`not_treatable_of_no_coatom`). And if there
+are three distinct coatoms, no point is treatable
+(`not_treatable_of_three_coatoms`). The argument is five lines. Let `s` be
+the coatom of a treatable point and `d`, `e` two other distinct coatoms.
+Then `d ∪ e = M` (`coatom_sup_eq_top`), so by distributivity
+`s = (s ∩ d) ∪ (s ∩ e)`; the point affirms `s` and conserves unions, so it
+affirms `d` or `e`; and an affirmed coatom lies under `s`, so it is `s`
+(`coatom_eq_of_affirmed`). Of any two coatoms other than `s` one would have
+to be `s`, which is absurd. Both obstructions need only the plain postulate
+of materialism, not the strict one: in such worlds nobody lives
+(`nobody_lives_of_three_coatoms`, `nobody_lives_of_no_coatom`).
+
+*Two sources of truth.* If the non-maximal degrees have a supremum below
+`M` (the maximum is isolated), every point affirming some non-maximal
+degree is treatable (`treatable_of_isolated`), the general form of the
+chain case. And if two coatoms `s`, `t` cover everything below `M`, every
+point that affirms `s` and denies `t` is treatable
+(`treatable_of_two_coatoms`).
+
+*Finite worlds.* Suppose every degree below `M` lies under some coatom, and
+the world has enough points in Book VI's sense (Section 13.3). Then a point
+is treatable if and only if the world has a degree strictly between `µ` and
+`M` and at most two coatoms (`truth_iff_of_enoughPoints`). Every finite
+world meets both assumptions; the new ingredient is that every world
+without infinite descending chains has enough points, through points of the
+form "at least `j`" for a minimal `j` (`exists_point_of_not_le`,
+`enoughPoints_of_wellFoundedLT`). So **in a finite world under the strict
+postulate, someone lives if and only if the transcendental has an
+intermediate degree and at most two coatoms** (`finite_truth_iff`,
+`finite_life_possible_iff`). Both assumptions are needed for infinite
+worlds (argued in the note, not formalized): `2 × 2 × B`, with `B` an
+atomless complete Boolean algebra, has two coatoms and no truth, and an
+atomless Boolean algebra with a new maximum on top has one coatom and no
+truth.
+
+*Topological worlds.* The standard frame is the set of open regions of a
+space, and each place `y` gives a point, "the region contains `y`"
+(`placePoint`). If the space is `T₁` (single places are closed, as in every
+metric space), the complement of a place is a coatom (`isCoatom_coPlace`),
+and different places give different coatoms (`coPlace_injective`). Hence
+**the world of open regions of a `T₁` space admits a truth if and only if
+the space has exactly two places** (`t1_truth_iff`, `t1_no_truth`), and then
+it is the four-element algebra of Finding 34. The line, the plane, Cantor
+space and every metric space with three points admit none, although every
+place in them is a point of the world.
+
+*A world beyond Finding 34.* The grid `Fin 3 × Fin 3`, two independent
+three-step scales ordered coordinatewise, is neither Boolean nor a chain,
+and its maximum is not isolated: it is the union of the coatoms `(1, 2)`
+and `(2, 1)`. But these two cover everything below `(2, 2)`, so the point
+"the second scale is at its maximum" is treatable, with an organ of degree
+`(1, 2)` (`Grid.treatable`). The cube `P({0, 1, 2})`, three two-step
+scales, has three coatoms and no truth (`Powerset3.not_treatable`). In
+general (argued, not formalized) a world measured on finitely many
+independent finite scales admits a truth if and only if it uses one scale
+with at least three steps, or exactly two scales.
+
+Read together, these results say that **the summit of a world is at most a
+Two**. A truth needs the region just below `M` to be a single degree, or
+two degrees whose union is `M`. With three or more ways of being almost
+maximal, or with none, truths are impossible. Badiou introduces the point
+"in the form of an alternative" (p. 399); on this result a world can host a
+truth only if its maximum is itself at most two-sided. The parallel is our
+gloss, not his. The results concern Book VI points, which conserve
+envelopes; for Book VII's weaker point-like maps the three-coatom
+obstruction fails, but Badiou's points are the Book VI ones. And the
+positive results, like Finding 34, are about treatability, which equals
+treatment under the strict postulate.
 
 ### 14.6 What is it to live?
 
@@ -3080,8 +3176,12 @@ transcendentals the worlds we pass through have. Nothing in the theory
 supports it. On the contrary, the "dearth of organs" is the normal case for
 classical worlds and for any world whose maximum is approached by smaller
 degrees. For the promise to hold, some of the worlds a human animal
-inhabits would have to be non-classical, with a maximum isolated from
-below, and Badiou gives no argument that they are. Two further
+inhabits would have to be worlds whose maximum has at most two immediate
+predecessors, gathering the relevant degrees beneath them (Finding 51);
+classical worlds qualify only in the four-element case, and the worlds of
+regions of the line or the plane never. Badiou gives no argument that the
+worlds we inhabit are of this kind. For finite worlds under the strict
+postulate, "can anyone live here?" is decided by counting coatoms. Two further
 consequences sit badly with the Conclusion. First, under the postulate,
 whether a given person "lives" depends only on how intensely they appear,
 not on anything they do in the body, while the Conclusion presents
@@ -3670,7 +3770,9 @@ given element "lives", in the sense of the Conclusion, depends only on how
 intensely it appears (Section 14.6). The Conclusion's promise that "To live
 is possible" (p. 514) becomes a claim about which transcendentals our worlds
 have, and it fails for every classical world but one and for every linear
-world whose maximum is a limit (Finding 34). Badiou's theory of
+world whose maximum is a limit (Finding 34). In general it fails wherever
+the maximum has no immediate predecessor or three of them, which includes
+the regions of the line and the plane (Finding 51). Badiou's theory of
 organization, the claim that "the incorporation into the True is a question
 of organization" (p. 40), has as yet no formal counterpart. This is the
 most serious open problem the formalization raises for the book's
@@ -3721,9 +3823,12 @@ and repaired, in that light.
 6. **Resurrection and truths across worlds.** Book I's fourth destination
    needs truths as generic subsets (*Being and Event*) and maps between
    worlds with different transcendentals (Section 15.4).
-7. **Which transcendentals admit a truth?** Finding 34 answers this for
-   Boolean algebras and chains. A characterization for arbitrary frames
-   would say exactly in which worlds anyone can "live".
+7. **Which transcendentals admit a truth?** Done (Finding 51, Section
+   14.5): a point is treatable iff its non-maximal affirmations lie under
+   one affirmed coatom; no coatom or three coatoms rule out a truth in every
+   world; finite worlds admit one iff they have an intermediate degree and
+   at most two coatoms; `T₁` spaces iff they have two points. Open: infinite
+   worlds that lack coatoms above every degree or enough points.
 
 ### 19.2 Conclusion
 
@@ -4612,6 +4717,7 @@ appear in the worlds of the second (Section 19.1).
 | Conditions under the strict postulate | 491 | `consequential_iff_of_strict`, `active_iff_of_strict`, `organic_iff_of_strict` | `BookI/Conditions.lean` |
 | The argument for organs; "some truths are always possible" | 491 | `p491_first_step_false`, `p491_second_step_false`, `boolean_treatable_iff`, `linear_treatable_iff`, `ENat_no_truth` | `BookI/Conditions.lean` |
 | "What is it to live?" | 507–514 | `Lives`, `Lives.mem_body`, `Lives.ne_trace`, `Lives.exists`, `lives_iff_of_strict`, `life_possible_iff`, `classical_nobody_lives`, `chain_one_lives` | `BookI/Conditions.lean` |
+| Which worlds admit a truth: the coatom criterion, the two obstructions, finite worlds, `T₁` spaces, the grid | 433, 488–491, 513–514 | `treatable_iff_coatom`, `not_treatable_of_no_coatom`, `not_treatable_of_three_coatoms`, `coatom_sup_eq_top`, `coatom_eq_of_affirmed`, `nobody_lives_of_three_coatoms`, `nobody_lives_of_no_coatom`, `treatable_of_isolated`, `treatable_of_two_coatoms`, `truth_iff_of_enoughPoints`, `exists_point_of_not_le`, `enoughPoints_of_wellFoundedLT`, `finite_truth_iff`, `finite_life_possible_iff`, `placePoint`, `isCoatom_coPlace`, `coPlace_injective`, `t1_no_truth`, `t1_truth_iff`, `Grid.treatable` | `BookI/TruthWorlds.lean` |
 
 **Being and Event** (pages of the Feltham translation; files in
 `BeingAndEvent/`).
