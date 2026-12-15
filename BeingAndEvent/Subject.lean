@@ -1,6 +1,6 @@
 /-
 Being and Event, Meditations 35–36: forcing, "the fundamental law of the
-subject" (p. 411), checked over a model of ZFC with the forcing library
+subject" (p. 410), checked over a model of ZFC with the forcing library
 `ZFCForcing` (vendored, see `ZFCForcing/README.md`).
 
 Dictionary:
@@ -138,6 +138,25 @@ statement and its negation. -/
 theorem not_forces_and_forces_not {n : ℕ} {p : M} {φ : L_ZFC.BoundedFormula Empty n}
     {xs : Fin n → M} : ¬ (Forces ℙ p φ xs ∧ Forces ℙ p (∼φ) xs) := fun ⟨h, hn⟩ =>
   not_forces_not_of_forces ℙ (ple_refl ℙ (forces_mem_P ℙ h)) h hn
+
+/-- **Negation is modal, double negation is not.** Badiou: "it is possible to deny
+once one is not constrained to affirm" (p. 415). For Kunen's forcing, which is
+closed under density, a condition forces `¬¬A` exactly when it forces `A`.
+(Badiou's own atomic forcing in Appendix 7 is not closed under density: `∅`
+does not force `μ = μ`, although it holds in every extension; see
+`BeingAndEvent.Series.bot_not_forces_self`.) -/
+theorem forces_not_not_iff {n : ℕ} {p : M} {φ : L_ZFC.BoundedFormula Empty n} {xs : Fin n → M}
+    (hp : p ∈ₘ ℙ.P) (hxs : ∀ i, IsPName ℙ (xs i)) :
+    Forces ℙ p (∼∼φ) xs ↔ Forces ℙ p φ xs := by
+  constructor
+  · intro h
+    refine forces_dense ℙ hp hxs fun q hqp => ?_
+    have hq : ¬ Forces ℙ q (∼φ) xs := ((forces_not_iff ℙ).1 h).2 q hqp
+    rw [forces_not_iff] at hq
+    push Not at hq
+    exact hq (ple_mem_left ℙ hqp)
+  · intro h
+    exact (forces_not_iff ℙ).2 ⟨hp, fun q hqp => not_forces_not_of_forces ℙ hqp h⟩
 
 /-! ### The three cases (pp. 414, 416) -/
 
