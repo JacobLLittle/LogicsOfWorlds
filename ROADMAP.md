@@ -120,6 +120,7 @@
 - [x] The connectives of a world's topos are Badiou's operations: "or" = union, "implies" = dependence, "not" = reverse; classical worlds = Boolean toposes (`WorldLogic.lean`)
 - [x] The quantifiers of a world's topos: "there exists" = Badiou's envelope `Σ_a P(a)`; "for all" = `Π_a (Ea ⇒ P(a))`, not his counter-envelope, which is `µ` at the inexistent; properties = degrees `≤ Ea` that respect identity (`WorldQuantifiers.lean`)
 - [x] First-order formulas in a world: their topos meaning is computed by forcing, and for Badiou's objects by his operations with existence written in; `(∀x)(∃y)(∀z)ℜ` evaluated (p. 182); read literally, his clauses invert "everything exists" and "something does not exist" (`WorldFormulas.lean`)
+- [x] Equality in a world: the truth value of `a = b` is Badiou's `Id(a, b)`; existence is self-identity and is definable; Leibniz's law holds, graded, for every formula; the subobjects of `1` are `T` as orders (`WorldEquality.lean`)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -341,3 +342,19 @@
     (`eval_everythingExists`, `eval_somethingInexists`, `evalLiteral_*`).
     The world's logic cannot assert that there is an inexistent, which fits
     Badiou's "existence is … a category of appearing (of logic)" (p. 208).
+41. **Badiou's degree of identity is the equality of the world's logic**
+    (pp. 243–248, 259). In the topos of a world the diagonal `A ⟶ A × A`
+    has, at a pair of elements, the truth value `Id(a, b)`, for every
+    `T`-set (`chiMap_eq_eltTuple`). So `a = a` has the value `Ea`, Badiou's
+    definition of existence (`eval_selfEq`); existence is definable as
+    `∃y (y = a)` (`eval_existsEq`); and `a ‡ b` says that `a = b` holds
+    wherever both exist (`compat_iff_chiMap_eq`). Every formula respects
+    identity, `φ(w) ∩ Id(w, w') = φ(w') ∩ Id(w, w')` (`eval_inf_IdTuple`):
+    Badiou's Ax. α.1 (p. 248) holds for the whole logic, and absolutely
+    identical elements are indiscernible even when distinct in being. The
+    law of identity `∀x (x = x)` is `M` in the topos, though reflexivity
+    fails for elements (p. 244). Read literally, Badiou's clauses give it
+    `µ` and make "something is not identical to itself" `M`, as his gloss
+    "absolutely non-identical to itself" (p. 247) suggests; his correction
+    in the same sentence matches the topos. The subobjects of `1` are `T`
+    as orders (`subobjectTerminalOrderIso`).
