@@ -5,3 +5,4 @@ import LogicsOfWorlds.Sheaf
 import LogicsOfWorlds.Relation
 import LogicsOfWorlds.Worlds
 import LogicsOfWorlds.Topos
+import LogicsOfWorlds.Strict

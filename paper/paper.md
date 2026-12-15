@@ -549,12 +549,39 @@ which findings survive each.
 Findings 2, 3, 5, 6 and 7 do not depend on any choice in this table. The
 rest depend only on taking Badiou's word "element" to mean an element.
 
+### 9.1 Testing the literal reading of "real atom"
+
+The most consequential choice is the second row. `Strict.lean` formalizes
+the literal reading, the **strict postulate**: every atom is prescribed by
+*exactly one* element. Under it:
+
+- elements that appear identical are equal (`strict_injective`,
+  `strict_eq_iff`);
+- the gluing element in the complete form of the onto-logy of worlds is
+  unique (`strict_complete_form_unique`), so Finding 1 disappears;
+- the proper inexistent is unique (`strict_inexistent_unique`), so
+  Finding 9 disappears;
+- the one-point inexistent object is initial among strict objects
+  (`strict_initial`), so the obstruction behind Finding 11 disappears.
+
+So there is a consistent reading under which Badiou's later uniqueness
+claims are true. Its price is exactly the denial of his own remark on
+p. 251: under the strict postulate, no two distinct elements can ever
+appear absolutely identical in any world. His example of two "typical"
+anarchists who prescribe the same atom becomes impossible.
+
+The precise verdict, then, is that Badiou's text is **inconsistent between
+p. 251 and pp. 294, 342 and 349**. Either reading of the postulate makes one
+half of the book wrong. The existence reading keeps Book III intact and
+makes the uniqueness claims false. The strict reading makes the uniqueness
+claims true and contradicts p. 251. Lean now checks both branches.
+
 ---
 
 ## 10. Next steps
 
-1. **Formalize the alternative readings** in the table above, so that Lean
-   checks both sides of each interpretive choice.
+1. **Formalize the remaining alternative readings** in the table above
+   (the strict postulate is done; see §9.1).
 2. **Prove the repaired topos claim.** Quotient by same atom and prove that
    the resulting category is equivalent to sheaves on `T`, using Mathlib's
    `CategoryTheory.Sites`.
@@ -596,3 +623,4 @@ rest depend only on taking Badiou's word "element" to mean an element.
 | Proper inexistent | 341–343 | `exists_inexistent`, `twoInexistents_spec` |
 | Universal exposure | 345–352 | `graphApp`, `graph_materialist`, `universal` |
 | World as topos | 295 | `no_initial_object` |
+| Strict reading of the postulate | 250–251 | `StrictMaterialist`, `strict_initial` |
