@@ -121,6 +121,7 @@
 - [x] The quantifiers of a world's topos: "there exists" = Badiou's envelope `Σ_a P(a)`; "for all" = `Π_a (Ea ⇒ P(a))`, not his counter-envelope, which is `µ` at the inexistent; properties = degrees `≤ Ea` that respect identity (`WorldQuantifiers.lean`)
 - [x] First-order formulas in a world: their topos meaning is computed by forcing, and for Badiou's objects by his operations with existence written in; `(∀x)(∃y)(∀z)ℜ` evaluated (p. 182); read literally, his clauses invert "everything exists" and "something does not exist" (`WorldFormulas.lean`)
 - [x] Equality in a world: the truth value of `a = b` is Badiou's `Id(a, b)`; existence is self-identity and is definable; Leibniz's law holds, graded, for every formula; the subobjects of `1` are `T` as orders (`WorldEquality.lean`)
+- [x] Relations between different objects: many-sorted formulas over several objects, computed by forcing and by Badiou's operations (`WorldSorts.lean`); Badiou's relations (p. 337) are exactly the predicates the world's logic counts as total and functional, up to atoms, when the target obeys the postulate (`WorldRelations.lean`)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -358,3 +359,30 @@
     "absolutely non-identical to itself" (p. 247) suggests; his correction
     in the same sentence matches the topos. The subobjects of `1` are `T`
     as orders (`subobjectTerminalOrderIso`).
+42. **Badiou's relations between objects are the functional relations of
+    the world's logic** (pp. 336–337, 339, 342). With formulas over several
+    objects (`WorldSorts.lean`), a world can state of a two-place predicate
+    `R ⊆ A × B` that it is total, `(∀x : A)(∃y : B) R(x, y)`, and functional,
+    `(∀x)(∀y)(∀y') (R(x, y) ∧ R(x, y') ⇒ y = y')`, with `=` the diagonal.
+    The graph of every relation `ρ` (degree `β(ρ(a), b)`) is both, with the
+    value `M` (`graph_total`, `graph_functional`; the graph is a predicate
+    by P.8, so the postulate on `A` is used). Conversely, when `B` obeys the
+    postulate, every predicate that is total and functional to degree `M`
+    is the graph of a relation (`exists_relation_of_functional`):
+    functionality is Ax. α.2 for the degrees `R(a, -)`, the postulate turns
+    that atom into an element `ρ(a)`, totality is `Eρ(a) = Ea`, and the
+    conservation of localization comes for free because every predicate
+    respects identity. Relations taken up to atoms (`Relation.Equiv`)
+    correspond one to one with the total functional subobjects of `A × B`
+    (`functional_iff_graph`, `graphSubobject_eq_iff`), also stated in the
+    topos (`functional_iff_graph_sem`). So the set-theoretic function in
+    Badiou's definition ("the old concept of function", p. 337) is only
+    seen by the world up to atoms. The postulate on `B` is needed: from the
+    point whose element inexists to a point that exists absolutely, every
+    predicate is total and functional but no relation exists, since a
+    relation must send the inexistent to an inexistent (p. 342)
+    (`materialism_needed`). The degree of functionality is
+    `Π_{a,b,b'} (R(a, b) ∩ R(a, b') ⇒ β(b, b'))` (`eval_functionality`).
+    Read with Badiou's literal clause for `∀` (p. 181), "every `x` has an
+    image" would be `µ` for every predicate, because of the inexistent of
+    `A` (`literal_totality`).

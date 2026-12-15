@@ -35,3 +35,5 @@ import LogicsOfWorlds.WorldLogic
 import LogicsOfWorlds.WorldQuantifiers
 import LogicsOfWorlds.WorldFormulas
 import LogicsOfWorlds.WorldEquality
+import LogicsOfWorlds.WorldSorts
+import LogicsOfWorlds.WorldRelations

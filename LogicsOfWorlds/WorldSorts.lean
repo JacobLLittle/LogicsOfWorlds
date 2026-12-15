@@ -22,9 +22,14 @@ object, and relation symbols relate elements of different objects.
   value at a tuple of elements is Badiou's protocol with existence written
   in (`force_eltTuple`, `sentence_val`), as for one object, with each
   quantifier ranging over the elements of its own object.
-* Example (`eval_example`): for a relation `ℜ` between two objects `A` and
+* Atomic formulas apply a relation symbol to any variables of the right
+  sorts (`Formula.rel R t h`: the proof `h` checks the sorts), so one symbol
+  can be used at several places of a formula.
+* Example (`eval_totality`): for a relation `ℜ` between two objects `A` and
   `B`, "every `x` in `A` is related to some `y` in `B`" has the value
-  `Π_a (Ea ⇒ Σ_b ℜ(a, b))`.
+  `Π_a (Ea ⇒ Σ_b ℜ(a, b))`. `WorldRelations.lean` uses this sentence to show
+  that Badiou's relations between objects are the functional relations of the
+  world's logic.
 -/
 
 universe u
@@ -500,7 +505,7 @@ theorem relVal_le
     relVal W I R w ≤ Etuple W w :=
   TruthMap.val_le _ _
 
-/-! ## Example: a relation between two objects -/
+/-! ## Totality: a relation between two objects -/
 
 /-- The pair `(a, b)` of an element of `A s₁` and an element of `A s₂`. -/
 def pair {s₁ s₂ : S} (a : A s₁) (b : A s₂) : ∀ i, A (![s₁, s₂] i) :=
@@ -509,15 +514,15 @@ def pair {s₁ s₂ : S} (a : A s₁) (b : A s₂) : ∀ i, A (![s₁, s₂] i) 
 /-- "Every `x` of sort `s₁` is related by `ℜ` to some `y` of sort `s₂`":
 `(∀x : s₁)(∃y : s₂) ℜ(x, y)`. In the context `y, x` the variables are
 `x = 1` and `y = 0`, so the arguments of `ℜ` are `![1, 0]`. -/
-def exampleFormula {s₁ s₂ : S} (R : Rel 2 ![s₁, s₂]) : Formula Rel (![] : Fin 0 → S) :=
+def totality {s₁ s₂ : S} (R : Rel 2 ![s₁, s₂]) : Formula Rel (![] : Fin 0 → S) :=
   .all s₁ (.ex s₂ (.rel R ![1, 0] (Fin.forall_fin_two.mpr ⟨rfl, rfl⟩)))
 
-/-- **A relation between two objects, evaluated**: "every `x` in `A` is
-related to some `y` in `B`" has the value `Π_a (Ea ⇒ Σ_b ℜ(a, b))`. -/
-theorem eval_example
+/-- **Totality, evaluated**: "every `x` in `A` is related to some `y` in `B`"
+has the value `Π_a (Ea ⇒ Σ_b ℜ(a, b))`. -/
+theorem eval_totality
     (I : ∀ m (Δ : Fin m → S), Rel m Δ → Subobject (ctxSheaf (atomSheaves W) Δ))
     {s₁ s₂ : S} (R : Rel 2 ![s₁, s₂]) (w : ∀ i, A ((![] : Fin 0 → S) i)) :
-    eval W I (exampleFormula R) w =
+    eval W I (totality R) w =
       ⨅ a : A s₁, ((W s₁).E a ⇨ ⨆ b : A s₂, relVal W I R (pair a b)) := by
   have hle : ∀ (a : A s₁) (b : A s₂),
       relVal W I R (pair a b) ≤ (W s₂).E b ⊓ ((W s₁).E a ⊓ ⊤) := fun a b => by
@@ -525,7 +530,7 @@ theorem eval_example
     have h0 : relVal W I R (pair a b) ≤ (W s₁).E a := h.trans (Etuple_le W (pair a b) 0)
     have h1 : relVal W I R (pair a b) ≤ (W s₂).E b := h.trans (Etuple_le W (pair a b) 1)
     exact le_inf h1 (le_inf h0 le_top)
-  rw [exampleFormula, eval, Etuple_zero, top_inf_eq]
+  rw [totality, eval, Etuple_zero, top_inf_eq]
   refine iInf_congr fun a => congrArg ((W s₁).E a ⇨ ·) ?_
   rw [eval]
   refine iSup_congr fun b => ?_
