@@ -41,6 +41,15 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |
 | `LogicsOfWorlds/BookI/Traces.lean` | Traces of the truth procedures (art, science, love) |
 | `LogicsOfWorlds/BookI/Conditions.lean` | The five conditions for a truth (p. 490), independence, p. 491, "What is it to live?" |
+| `BeingAndEvent/Void.lean` | *Being and Event* Med. 3–5: the void, separation, no set of all sets |
+| `BeingAndEvent/Excess.lean` | Med. 7–8, 26: belonging/inclusion, point of excess, Cantor, König, Easton's constraints |
+| `BeingAndEvent/Nature.lean` | Med. 11–15: natural multiples are ordinals; "Nature does not exist"; limit ordinals |
+| `BeingAndEvent/Infinity.lean` | Med. 13–15: infinity as a second existential decision (hereditarily finite sets) |
+| `BeingAndEvent/Site.lean` | Med. 16–18: evental sites, historical situations, foundation, the forbidden event |
+| `BeingAndEvent/Generic.lean` | Med. 33–34: conditions, dominations, generic parts, indiscernibility, existence |
+| `BeingAndEvent/Series.lean` | Med. 33: Badiou's 0/1 series, his examples of dominations, Cohen's new real |
+| `BeingAndEvent/Names.lean` | Med. 34: names, referents, canonical names, the name of the indiscernible |
+| `paper/notes/being-and-event.md` | *Being and Event* write-up for the paper |
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
 | `paper/notes/topos.md` | Topos write-up for the paper: the four readings of p. 295 |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
