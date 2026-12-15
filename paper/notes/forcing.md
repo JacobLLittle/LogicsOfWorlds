@@ -255,10 +255,12 @@ Gödel's `L` for one direction and Cohen's extension for the other
 model `ZFSet`), because Lean's type theory is stronger than ZFC. So the
 independence is an outright theorem here, not a relative consistency result.
 
-The library does Cohen's theorem for `δ = ω₂`, while Badiou takes "an
+The library as vendored does Cohen's theorem for `δ = ω₂`, while Badiou takes "an
 indeterminate cardinal of S, such that it is superior to ω₀" (p. 420). The
 combinatorial core for arbitrary `δ` is checked in `CohenConditions.lean`
-(Section 9); the statement inside `S(♀)` for arbitrary `δ` is left open.
+(Section 9). The statement inside `S(♀)` for arbitrary `δ` was first left open
+and is now done: see `paper/notes/forcing-cohen-any-cardinal.md` (the Cohen file
+of the library is parametrized by `δ`, `Subject.errancy_of_excess_any`).
 
 ## 6. Meditation 35: deciding the undecidable (pp. 406–409)
 
@@ -552,8 +554,9 @@ With fresh triplets the construction works (`TCond.exists_infinite_antichain`).
 
 ## Open
 
-* Cohen's theorem for an arbitrary cardinal `δ` of `S` inside the library
-  (the library has `δ = ω₂`).
+* Cohen's theorem for an arbitrary cardinal `δ` of `S` inside the library: done,
+  see `paper/notes/forcing-cohen-any-cardinal.md` (the library has `δ = ω₂` as
+  the special case).
 * "The ordinals of S(♀) are the same as those of S" (p. 475): done, see
   `paper/notes/forcing-ordinals.md` (`Ordinals.lean`). The library had only that
   ordinals of `S` stay ordinals; the converse needed a rank argument.

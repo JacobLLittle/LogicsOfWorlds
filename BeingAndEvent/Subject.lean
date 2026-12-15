@@ -46,8 +46,20 @@ Findings:
    cardinal of `S(♀)` that belongs to `S` is a cardinal of `S`), and the
    maintenance of cardinals by Cohen's conditions (p. 426) check out
    (`principle_of_inexistents`, `cohen_maintains_cardinals`).
+6. Cohen's theorem holds for every cardinal `δ` of `S` above `ω₁`, not only
+   `ω₂`: there is a generic extension in which `δ` is still a cardinal and the
+   set of parts of `ω₀` has at least `δ` elements (`errancy_of_excess_any`;
+   "sets of conditions exist which force ... the set of parts of ω₀ to surpass
+   any given cardinal", p. 428). Together with `Ordinals.lean` (the extension
+   has no new ordinal), the cardinals of such an extension are exactly those of
+   `S` (`cardinals_of_extension`, `cohenAt_maintains_cardinals`); the set of parts of
+   `ω₀` can be made to have strictly more than `δ` elements
+   (`errancy_of_excess_surpass`). The summary's wording "any given cardinal of that
+   extension" has to be read as "for each cardinal of `S`, some extension": no single
+   extension exceeds all of its own cardinals (`no_extension_surpasses_every_cardinal`).
 -/
 import BeingAndEvent.CohenConditions
+import BeingAndEvent.Ordinals
 import ZFCForcing.Cohen.CohenForcing
 import ZFCForcing.Constructible.CH
 
@@ -394,6 +406,15 @@ theorem principle_of_inexistents {G : Set M} (hG : IsGenericFilter ℙ G) {κ : 
     (hκ : IsCardinalM (embedG ℙ hG κ)) : IsCardinalM κ :=
   embedG_isCardinalM_down ℙ hG hκ
 
+/-- **Every cardinal of `S(♀)` was already a cardinal of `S`**: the principle of
+inexistents (`principle_of_inexistents`) together with the fact that the
+extension has no new ordinal (`BeingAndEvent.Subject.exists_ordinal_embed`,
+Meditation 34 §6). -/
+theorem cardinals_of_extension {G : Set M} (hG : IsGenericFilter ℙ G) (x : ForcingExt ℙ hG)
+    (hx : IsCardinalM x) : ∃ κ : M, IsCardinalM κ ∧ x = embedG ℙ hG κ := by
+  obtain ⟨β, -, rfl⟩ := exists_ordinal_embed hG x hx.1
+  exact ⟨β, embedG_isCardinalM_down ℙ hG hx, rfl⟩
+
 /-- Ordinals of `S` remain ordinals in `S(♀)`, and conversely for the multiples
 of `S`. (That *every* ordinal of `S(♀)` comes from `S` is `ordinals_exactly`, in
 `BeingAndEvent/Ordinals.lean`.) -/
@@ -458,6 +479,73 @@ is erroneous. -/
 theorem errancy_of_excess [Countable M] {G : Set M} (hG : IsGenericFilter (cohenPoset M) G) :
     ForcingExt (cohenPoset M) hG ⊨ ∼CH_sentence :=
   cohen_models_not_CH hG
+
+/-- **"With such a set of conditions, the cardinals are all maintained"**
+(p. 426), for conditions over any `δ`: every cardinal of `S` from `ω₁` on is
+still a cardinal in `S(♀)`. -/
+theorem cohenAt_maintains_cardinals [Countable M] {δ : M} {G : Set M}
+    (hG : IsGenericFilter (cohenPosetAt δ) G) {lam : M} (hlam : IsCardinalM lam)
+    (hle : succCardM (omegaM M) ⊆ₘ lam) : IsCardinalM (embedG (cohenPosetAt δ) hG lam) :=
+  kappaCC_preserves_cardinals_ge (cohenPosetAt δ) hG (cohenPosetAt_ccc δ)
+    (succCardM_isRegular ⟨omegaM_isCardinal (M := M), subM_refl _⟩) hlam hle
+
+/-- **The excess of the state can be made to surpass any cardinal of `S`**
+(Meditation 36, pp. 419–428). For every cardinal `δ` of a denumerable situation
+`S` with `ω₁ < δ`, there is a generic part for Cohen's conditions over `δ` such
+that, in `S(♀)`, `δ` is still a cardinal, the set of parts of `ω₀` has at least
+`δ` elements, and the continuum hypothesis is erroneous. This is Badiou's "sets
+of conditions exist which force, in a generic extension, the set of parts of ω₀
+to surpass any given cardinal of that extension" (p. 428). -/
+theorem errancy_of_excess_any [Countable M] {δ : M} (hδ : IsCardinalM δ)
+    (hω₁δ : succCardM (omegaM M) ∈ₘ δ) :
+    ∃ (G : Set M) (hG : IsGenericFilter (cohenPosetAt δ) G),
+      IsCardinalM (embedG (cohenPosetAt δ) hG δ) ∧
+      CardLeM (embedG (cohenPosetAt δ) hG δ)
+        (powersetM (omegaM (ForcingExt (cohenPosetAt δ) hG))) ∧
+      ForcingExt (cohenPosetAt δ) hG ⊨ ∼CH_sentence := by
+  obtain ⟨G, -, hG⟩ := exists_generic_filter (cohenPosetAt δ) (cohenPosetAt δ).one_mem
+  exact ⟨G, hG, cohenAt_models_not_CH hδ hω₁δ hG⟩
+
+/-- **"Surpass", strictly**: for every cardinal `δ ≥ ω₁` of a denumerable
+situation `S` there is a generic extension (Cohen's conditions over the next
+cardinal) in which `δ` is still a cardinal and the set of parts of `ω₀` has
+*more* than `δ` elements (p. 428). -/
+theorem errancy_of_excess_surpass [Countable M] {δ : M} (hδ : IsCardinalM δ)
+    (hω₁δ : succCardM (omegaM M) ⊆ₘ δ) :
+    ∃ (G : Set M) (hG : IsGenericFilter (cohenPosetAt (succCardM δ)) G),
+      IsCardinalM (embedG (cohenPosetAt (succCardM δ)) hG δ) ∧
+      ¬ CardLeM (powersetM (omegaM (ForcingExt (cohenPosetAt (succCardM δ)) hG)))
+          (embedG (cohenPosetAt (succCardM δ)) hG δ) := by
+  have hspec := succCardM_spec hδ
+  have hδmem : δ ∈ₘ succCardM δ := hspec.2.2.1
+  have hω₁mem : succCardM (omegaM M) ∈ₘ succCardM δ := by
+    rcases (ord_sub_iff (succCardM_spec (omegaM_isCardinal (M := M))).1.1 hδ.1).mp hω₁δ with h | h
+    · exact ord_mem_trans hspec.1.1 h hδmem
+    · rw [h]; exact hδmem
+  obtain ⟨G, hG, hcard, hle, -⟩ := errancy_of_excess_any hspec.1 hω₁mem
+  refine ⟨G, hG, cohenAt_maintains_cardinals hG hδ hω₁δ, fun h => ?_⟩
+  exact not_cardLeM_of_ord_lt hcard ((embedG_mem_iff _ hG).mpr hδmem) (cardLeM_trans hle h)
+
+/-- In any situation (model of ZFC) some cardinal has no one-to-one map into the set of parts of
+`ω₀`: the set of parts of `ω₀` has a cardinality `c`, and the next cardinal `c⁺` does not
+inject into it. -/
+theorem exists_cardinal_not_le_parts {N : Type*} [L_ZFC.Structure N] [N ⊨ ZFC] :
+    ∃ κ : N, IsCardinalM κ ∧ ¬ CardLeM κ (powersetM (omegaM N)) := by
+  have hc := cardM_isCardinal (powersetM (omegaM N))
+  have hs := succCardM_spec hc
+  refine ⟨succCardM (cardM (powersetM (omegaM N))), hs.1, fun h => ?_⟩
+  exact not_cardLeM_of_ord_lt hs.1 hs.2.2.1
+    (cardLeM_trans h (cardLeM_of_cardEqM (cardEqM_symm (cardM_cardEq _))))
+
+/-- **The literal reading of "any given cardinal of that extension" is false** (p. 428, item k).
+No generic extension has its set of parts of `ω₀` surpassing *all* of its own cardinals; the
+quantifiers must run as in `errancy_of_excess_any`: for each cardinal of `S`, some extension.
+The set of parts of `ω₀` always has a cardinality, and the next cardinal is out of its reach. -/
+theorem no_extension_surpasses_every_cardinal {ℙ : ForcingPoset M} {G : Set M}
+    (hG : IsGenericFilter ℙ G) :
+    ∃ κ : ForcingExt ℙ hG, IsCardinalM κ ∧
+      ¬ CardLeM κ (powersetM (omegaM (ForcingExt ℙ hG))) :=
+  exists_cardinal_not_le_parts
 
 end Cohen
 

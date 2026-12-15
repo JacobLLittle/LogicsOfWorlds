@@ -31,7 +31,19 @@ Changes made when vendoring (2026-12-15):
    bridge), its `Geometry` import was removed, `ContinuumHypothesis` was
    moved into it from `Geometry.lean`, and
    `Mathlib.SetTheory.Cardinal.Continuum` was imported explicitly.
-4. Nothing else was changed; it builds unchanged on our toolchain
+4. `Cohen/CohenForcing.lean` was parametrized by the cardinal `δ` (added
+   2026-12-15 for Being and Event, Meditation 36 / Appendices 9–10, which
+   speak of an arbitrary cardinal, not only `ω₂`). Added: `cohenPosetAt δ`
+   (the poset of finite partial functions `δ × ω ⇀ 2`), `cohenPosetAt_ccc`,
+   and `cohenAt_models_not_CH`, which says that for every cardinal `δ` of `M`
+   above `ω₁` and every generic `G`, `embedG δ` is a cardinal of `M[G]`, is
+   at most `𝒫(ω)^{M[G]}`, and `M[G] ⊨ ¬CH`. The proof body is the original
+   one with `ω₂` replaced by `δ`. The old names `cohenPoset`, `cohenPoset_ccc`
+   and `cohen_models_not_CH` are kept as the special case `δ = ω₂`; the old
+   internal helpers `cohenIdx`, `cohenP`, `mem_cohenP`, `ple_cohen_iff` and
+   `compat_cohen_iff` were renamed with an `At` suffix. The mathematics is
+   unchanged; `not_CH_consistent` is untouched.
+5. Nothing else was changed. It builds on our toolchain
    (`leanprover/lean4:v4.37.0-rc2`, Mathlib `v4.37.0-rc2`), sorry-free, and
    the main theorems depend only on `propext`, `Classical.choice`,
    `Quot.sound`.

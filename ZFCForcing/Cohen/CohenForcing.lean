@@ -7,17 +7,20 @@ import ZFCForcing.Cohen.DeltaSystem
 import ZFCForcing.Forcing.Cardinals
 
 /-!
-# Cohen Forcing `Add(ω, ω₂)` and `M[G] ⊨ ¬CH`
+# Cohen Forcing `Add(ω, δ)` and `M[G] ⊨ ¬CH`
 
-Inside a countable model `M ⊨ ZFC`, we construct Cohen forcing `cohenPoset M = Add(ω, ω₂)`
-consisting of finite partial functions `ω₂ × ω ⇀ 2` ordered by reverse inclusion:
+Inside a countable model `M ⊨ ZFC`, we construct Cohen forcing `cohenPosetAt δ = Add(ω, δ)`
+for any `δ ∈ M`, consisting of finite partial functions `δ × ω ⇀ 2` ordered by reverse
+inclusion. (Upstream fixed `δ = ω₂`; `cohenPoset M := cohenPosetAt ω₂` is kept below. The
+parametrization by `δ` is the only change made to this file when vendoring it: see
+`ZFCForcing/README.md`.)
 
-1. `cohenPoset_ccc`: `IsKappaCCM (cohenPoset M) (succCardM (omegaM M))`, proved directly
+1. `cohenPosetAt_ccc`: `IsKappaCCM (cohenPosetAt δ) (succCardM (omegaM M))`, proved directly
    from the internal Δ-system lemma (`delta_system_lemma`) and `isFiniteM_powersetM`.
-2. `cohen_preserves_omega1_omega2`: `embedG ω₁` and `embedG ω₂` remain cardinals in
-   `ForcingExt (cohenPoset M) hG` via `kappaCC_preserves_cardinals_ge`.
-3. `cohen_models_not_CH`: `ForcingExt (cohenPoset M) hG ⊨ ∼ CH_sentence`, by injecting
-   `embedG ω₂` into `powersetM (omegaM (ForcingExt ...))` directly from `Gdot`.
+2. `cohenAt_models_not_CH`: for a cardinal `δ > ω₁`, `embedG δ` remains a cardinal in
+   `ForcingExt (cohenPosetAt δ) hG` via `kappaCC_preserves_cardinals_ge`, injects into
+   `powersetM (omegaM (ForcingExt ...))` directly from `Gdot`, and `CH` fails there.
+3. `cohen_models_not_CH`: the case `δ = ω₂`, `ForcingExt (cohenPoset M) hG ⊨ ∼ CH_sentence`.
 4. `not_CH_consistent : Consistent ZFC → Consistent (insert (∼ CH_sentence) ZFC)`.
 -/
 
@@ -63,18 +66,19 @@ lemma def1_isPartialFuncM : Def1 M (IsPartialFuncM (M := M)) := by
       constructor <;> intro h a b₁ b₂ <;> exact h a b₁ b₂
   exact h1
 
-/-- Index set `ω₂ ×ₘ ω` for Cohen forcing `Add(ω, ω₂)`. -/
-noncomputable def cohenIdx (M : Type*) [L_ZFC.Structure M] [M ⊨ ZFC] : M :=
-  succCardM (succCardM (omegaM M)) ×ₘ omegaM M
+/-- Index set `δ ×ₘ ω` for Cohen forcing `Add(ω, δ)`, for an arbitrary `δ ∈ M`.
+(Generalized from the upstream `ω₂ ×ₘ ω`; see `ZFCForcing/README.md`.) -/
+noncomputable def cohenIdxAt (δ : M) : M :=
+  δ ×ₘ omegaM M
 
-/-- Underlying set of conditions of `Add(ω, ω₂)`: finite partial functions `ω₂ × ω ⇀ 2`. -/
-noncomputable def cohenP (M : Type*) [L_ZFC.Structure M] [M ⊨ ZFC] : M :=
-  sepM (finSubM (cohenIdx M ×ₘ natToM M 2)) def1_isPartialFuncM
+/-- Underlying set of conditions of `Add(ω, δ)`: finite partial functions `δ × ω ⇀ 2`. -/
+noncomputable def cohenPAt (δ : M) : M :=
+  sepM (finSubM (cohenIdxAt δ ×ₘ natToM M 2)) def1_isPartialFuncM
 
-lemma mem_cohenP {p : M} :
-    p ∈ₘ cohenP M ↔
-      p ⊆ₘ (cohenIdx M ×ₘ natToM M 2) ∧ IsFiniteM p ∧ IsPartialFuncM p := by
-  rw [cohenP, mem_sepM def1_isPartialFuncM, mem_finSubM]
+lemma mem_cohenPAt {δ p : M} :
+    p ∈ₘ cohenPAt δ ↔
+      p ⊆ₘ (cohenIdxAt δ ×ₘ natToM M 2) ∧ IsFiniteM p ∧ IsPartialFuncM p := by
+  rw [cohenPAt, mem_sepM def1_isPartialFuncM, mem_finSubM]
   tauto
 
 /-- Helper: `Def1` for `sndM x ⊆ₘ fstM x`. -/
@@ -89,12 +93,12 @@ private lemma def1_snd_sub_fst : Def1 M (fun x => sndM x ⊆ₘ fstM x) := by
   exact (Def1.ex_of_def2 h2).iff_of_equiv fun x =>
     ⟨fun ⟨a, ha, hs⟩ => ha ▸ hs, fun hs => ⟨fstM x, rfl, hs⟩⟩
 
-/-- Cohen forcing poset `Add(ω, ω₂)` inside `M ⊨ ZFC`. -/
-noncomputable def cohenPoset (M : Type*) [L_ZFC.Structure M] [M ⊨ ZFC] : ForcingPoset M where
-  P := cohenP M
-  le := sepM (cohenP M ×ₘ cohenP M) def1_snd_sub_fst
+/-- Cohen forcing poset `Add(ω, δ)` inside `M ⊨ ZFC`, for any `δ ∈ M`. -/
+noncomputable def cohenPosetAt (δ : M) : ForcingPoset M where
+  P := cohenPAt δ
+  le := sepM (cohenPAt δ ×ₘ cohenPAt δ) def1_snd_sub_fst
   one := emptyM M
-  one_mem := mem_cohenP.mpr ⟨fun _ h => (notMem_emptyM _ h).elim, isFiniteM_empty,
+  one_mem := mem_cohenPAt.mpr ⟨fun _ h => (notMem_emptyM _ h).elim, isFiniteM_empty,
     fun _ _ _ h => (notMem_emptyM _ h).elim⟩
   le_sub := fun x hx => ((mem_sepM def1_snd_sub_fst).mp hx).1
   refl := fun p hp => (mem_sepM def1_snd_sub_fst).mpr
@@ -108,29 +112,29 @@ noncomputable def cohenPoset (M : Type*) [L_ZFC.Structure M] [M ⊨ ZFC] : Forci
     exact (mem_sepM def1_snd_sub_fst).mpr
       ⟨opairM_mem_prodM.mpr ⟨hp, hr⟩, by rw [fstM_opairM, sndM_opairM]; exact subM_trans h2 h1⟩
   le_one := fun p hp => (mem_sepM def1_snd_sub_fst).mpr
-    ⟨opairM_mem_prodM.mpr ⟨hp, mem_cohenP.mpr ⟨fun _ h => (notMem_emptyM _ h).elim, isFiniteM_empty,
+    ⟨opairM_mem_prodM.mpr ⟨hp, mem_cohenPAt.mpr ⟨fun _ h => (notMem_emptyM _ h).elim, isFiniteM_empty,
       fun _ _ _ h => (notMem_emptyM _ h).elim⟩⟩,
      by rw [fstM_opairM, sndM_opairM]; exact fun _ h => (notMem_emptyM _ h).elim⟩
 
-lemma ple_cohen_iff {q p : M} :
-    ple (cohenPoset M) q p ↔ q ∈ₘ cohenP M ∧ p ∈ₘ cohenP M ∧ p ⊆ₘ q := by
-  rw [ple, cohenPoset, mem_sepM def1_snd_sub_fst, opairM_mem_prodM, fstM_opairM, sndM_opairM]
+lemma ple_cohenAt_iff {δ q p : M} :
+    ple (cohenPosetAt δ) q p ↔ q ∈ₘ cohenPAt δ ∧ p ∈ₘ cohenPAt δ ∧ p ⊆ₘ q := by
+  rw [ple, cohenPosetAt, mem_sepM def1_snd_sub_fst, opairM_mem_prodM, fstM_opairM, sndM_opairM]
   tauto
 
-/-- Compatibility in `cohenPoset M` is exact agreement on the overlap of domains. -/
-lemma compat_cohen_iff {p q : M} (hp : p ∈ₘ cohenP M) (hq : q ∈ₘ cohenP M) :
-    compat (cohenPoset M) p q ↔
+/-- Compatibility in `cohenPosetAt δ` is exact agreement on the overlap of domains. -/
+lemma compat_cohenAt_iff {δ p q : M} (hp : p ∈ₘ cohenPAt δ) (hq : q ∈ₘ cohenPAt δ) :
+    compat (cohenPosetAt δ) p q ↔
       ∀ a b₁ b₂ : M, opairM a b₁ ∈ₘ p → opairM a b₂ ∈ₘ q → b₁ = b₂ := by
   constructor
   · rintro ⟨r, _, hrp, hrq⟩ a b₁ b₂ h1 h2
-    rcases ple_cohen_iff.mp hrp with ⟨hrP, _, hpr⟩
-    rcases ple_cohen_iff.mp hrq with ⟨_, _, hqr⟩
-    exact (mem_cohenP.mp hrP).2.2 a b₁ b₂ (hpr _ h1) (hqr _ h2)
+    rcases ple_cohenAt_iff.mp hrp with ⟨hrP, _, hpr⟩
+    rcases ple_cohenAt_iff.mp hrq with ⟨_, _, hqr⟩
+    exact (mem_cohenPAt.mp hrP).2.2 a b₁ b₂ (hpr _ h1) (hqr _ h2)
   · intro hagree
-    have hpuq : (p ∪ₘ q) ∈ₘ cohenP M := by
-      rcases mem_cohenP.mp hp with ⟨hpsub, hpfin, hpfn⟩
-      rcases mem_cohenP.mp hq with ⟨hqsub, hqfin, hqfn⟩
-      refine mem_cohenP.mpr ⟨fun z hz => ?_, isFiniteM_union hpfin hqfin, fun a b₁ b₂ h1 h2 => ?_⟩
+    have hpuq : (p ∪ₘ q) ∈ₘ cohenPAt δ := by
+      rcases mem_cohenPAt.mp hp with ⟨hpsub, hpfin, hpfn⟩
+      rcases mem_cohenPAt.mp hq with ⟨hqsub, hqfin, hqfn⟩
+      refine mem_cohenPAt.mpr ⟨fun z hz => ?_, isFiniteM_union hpfin hqfin, fun a b₁ b₂ h1 h2 => ?_⟩
       · rcases mem_unionM.mp hz with h | h
         · exact hpsub z h
         · exact hqsub z h
@@ -140,11 +144,12 @@ lemma compat_cohen_iff {p q : M} (hp : p ∈ₘ cohenP M) (hq : q ∈ₘ cohenP 
         · exact (hagree a b₂ b₁ h2p h1q).symm
         · exact hqfn a b₁ b₂ h1q h2q
     exact ⟨p ∪ₘ q, hpuq,
-      ple_cohen_iff.mpr ⟨hpuq, hp, fun z hz => mem_unionM.mpr (Or.inl hz)⟩,
-      ple_cohen_iff.mpr ⟨hpuq, hq, fun z hz => mem_unionM.mpr (Or.inr hz)⟩⟩
+      ple_cohenAt_iff.mpr ⟨hpuq, hp, fun z hz => mem_unionM.mpr (Or.inl hz)⟩,
+      ple_cohenAt_iff.mpr ⟨hpuq, hq, fun z hz => mem_unionM.mpr (Or.inr hz)⟩⟩
 
-/-- **CCC for Cohen forcing**: `Add(ω, ω₂)` satisfies `IsKappaCCM (cohenPoset M) ω₁`. -/
-theorem cohenPoset_ccc : IsKappaCCM (cohenPoset M) (succCardM (omegaM M)) := by
+/-- **CCC for Cohen forcing**: `Add(ω, δ)` satisfies `IsKappaCCM (cohenPosetAt δ) ω₁`,
+for every `δ ∈ M`. -/
+theorem cohenPosetAt_ccc (δ : M) : IsKappaCCM (cohenPosetAt δ) (succCardM (omegaM M)) := by
   set ω := omegaM M
   set ω₁ := succCardM ω
   have hω_inf : IsInfCardinalM ω := ⟨omegaM_isCardinal (M := M), subM_refl ω⟩
@@ -171,13 +176,13 @@ theorem cohenPoset_ccc : IsKappaCCM (cohenPoset M) (succCardM (omegaM M)) := by
   let F := imageM A defFn1_domM
   have hF_fin : ∀ d : M, d ∈ₘ F → IsFiniteM d := fun d hd => by
     rcases (mem_imageM defFn1_domM).mp hd with ⟨p, hpA, rfl⟩
-    have hp_fin : IsFiniteM p := (mem_cohenP.mp (hA.1 p hpA)).2.1
+    have hp_fin : IsFiniteM p := (mem_cohenPAt.mp (hA.1 p hpA)).2.1
     have hdom_eq : domM p = imageM p defFn1_fstM := extM fun a => by
       rw [mem_domM, mem_imageM defFn1_fstM]
       constructor
       · rintro ⟨b, hab⟩; exact ⟨opairM a b, hab, fstM_opairM a b⟩
       · rintro ⟨z, hzp, rfl⟩
-        rcases mem_prodM.mp ((mem_cohenP.mp (hA.1 p hpA)).1 z hzp) with ⟨x, _, y, _, rfl⟩
+        rcases mem_prodM.mp ((mem_cohenPAt.mp (hA.1 p hpA)).1 z hzp) with ⟨x, _, y, _, rfl⟩
         rw [fstM_opairM]; exact ⟨y, hzp⟩
     rw [hdom_eq]
     have hle : CardLeM (imageM p defFn1_fstM) p := cardLeM_imageM p defFn1_fstM
@@ -198,7 +203,7 @@ theorem cohenPoset_ccc : IsKappaCCM (cohenPoset M) (succCardM (omegaM M)) := by
     refine isFiniteM_of_subM (fun p hp => ?_) hP_fin
     rcases (mem_sepM (defFn1_domM.eq_fn (DefFn1.const d))).mp hp with ⟨hpA, hdom⟩
     refine mem_powersetM.mpr fun z hzp => ?_
-    rcases mem_prodM.mp ((mem_cohenP.mp (hA.1 p hpA)).1 z hzp) with ⟨a, _, b, hb, rfl⟩
+    rcases mem_prodM.mp ((mem_cohenPAt.mp (hA.1 p hpA)).1 z hzp) with ⟨a, _, b, hb, rfl⟩
     exact opairM_mem_prodM.mpr ⟨hdom ▸ mem_domM.mpr ⟨b, hzp⟩, hb⟩
   -- Therefore `F` MUST be uncountable (`CardLeM ω₁ F`)!
   have hF_unc : CardLeM ω₁ F := by
@@ -324,17 +329,17 @@ theorem cohenPoset_ccc : IsKappaCCM (cohenPoset M) (succCardM (omegaM M)) := by
   have hdom₂ : domM p₂ = d₂ := (hpick_prop d₂ hd₂).2
   have hpne : p₁ ≠ p₂ := fun hEq => hdne (hdom₁ ▸ hdom₂ ▸ congrArg domM hEq)
   -- Show `p₁` and `p₂` are compatible, contradicting that `A` is an antichain!
-  have hcompat : compat (cohenPoset M) p₁ p₂ := by
-    rw [compat_cohen_iff (hA.1 p₁ hp₁A) (hA.1 p₂ hp₂A)]
+  have hcompat : compat (cohenPosetAt δ) p₁ p₂ := by
+    rw [compat_cohenAt_iff (hA.1 p₁ hp₁A) (hA.1 p₂ hp₂A)]
     intro a b₁ b₂ h1 h2
     have ha1 : a ∈ₘ d₁ := hdom₁ ▸ mem_domM.mpr ⟨b₁, h1⟩
     have ha2 : a ∈ₘ d₂ := hdom₂ ▸ mem_domM.mpr ⟨b₂, h2⟩
     have har : a ∈ₘ r := hB_ds d₁ d₂ hd₁ hd₂ hdne ▸ mem_interM.mpr ⟨ha1, ha2⟩
-    have hb1 : b₁ ∈ₘ natToM M 2 := (opairM_mem_prodM.mp ((mem_cohenP.mp (hA.1 p₁ hp₁A)).1 _ h1)).2
+    have hb1 : b₁ ∈ₘ natToM M 2 := (opairM_mem_prodM.mp ((mem_cohenPAt.mp (hA.1 p₁ hp₁A)).1 _ h1)).2
     have h1_in_rest : opairM a b₁ ∈ₘ restrictFn d₁ :=
       mem_interM.mpr ⟨h1, opairM_mem_prodM.mpr ⟨har, hb1⟩⟩
     have h1_in_p2 : opairM a b₁ ∈ₘ p₂ := (mem_interM.mp (hρeq ▸ h1_in_rest)).1
-    exact (mem_cohenP.mp (hA.1 p₂ hp₂A)).2.2 a b₁ b₂ h1_in_p2 h2
+    exact (mem_cohenPAt.mp (hA.1 p₂ hp₂A)).2.2 a b₁ b₂ h1_in_p2 h2
   exact hA.2 p₁ p₂ hp₁A hp₂A hpne hcompat
 
 end CohenPoset
@@ -402,12 +407,12 @@ private lemma exists_fresh_in_omegaM {S : M} (hS_sub : S ⊆ₘ omegaM M) (hS_fi
   obtain ⟨k, hkω, hk⟩ := hbound (cardM S) (isFiniteM_iff_cardM_mem_omegaM.mp hS_fin) S hS_sub rfl
   exact ⟨k, hkω, fun hkS => mem_irreflM k (hk k hkS)⟩
 
-/-- Helper: extending a Cohen condition by a single pair outside its domain stays in `cohenP M`. -/
-private lemma insert_mem_cohenP {p a b : M} (hp : p ∈ₘ cohenP M)
-    (ha : a ∈ₘ cohenIdx M) (hb : b ∈ₘ natToM M 2) (hfresh : ¬ (a ∈ₘ domM p)) :
-    insertM (opairM a b) p ∈ₘ cohenP M := by
-  rcases mem_cohenP.mp hp with ⟨hpsub, hpfin, hpfn⟩
-  refine mem_cohenP.mpr ⟨fun z hz => ?_, isFiniteM_insert hpfin, fun x y₁ y₂ h1 h2 => ?_⟩
+/-- Helper: extending a Cohen condition by a single pair outside its domain stays in `cohenPAt δ`. -/
+private lemma insert_mem_cohenPAt {δ p a b : M} (hp : p ∈ₘ cohenPAt δ)
+    (ha : a ∈ₘ cohenIdxAt δ) (hb : b ∈ₘ natToM M 2) (hfresh : ¬ (a ∈ₘ domM p)) :
+    insertM (opairM a b) p ∈ₘ cohenPAt δ := by
+  rcases mem_cohenPAt.mp hp with ⟨hpsub, hpfin, hpfn⟩
+  refine mem_cohenPAt.mpr ⟨fun z hz => ?_, isFiniteM_insert hpfin, fun x y₁ y₂ h1 h2 => ?_⟩
   · rcases mem_insertM.mp hz with rfl | hzp
     · exact opairM_mem_prodM.mpr ⟨ha, hb⟩
     · exact hpsub z hzp
@@ -426,33 +431,35 @@ private lemma embedG_natToM_one (ℙ : ForcingPoset M) {G : Set M} (hG : IsGener
   change embedG ℙ hG (succOrdM (emptyM M)) = succOrdM (emptyM (ForcingExt ℙ hG))
   rw [embedG_succOrdM, embedG_emptyM]
 
-/-- **Cohen's Theorem (`M[G] ⊨ ¬CH`)**: for any generic filter `G` over `cohenPoset M`,
-`ForcingExt (cohenPoset M) hG` satisfies `∼ CH_sentence`. -/
-theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (cohenPoset M) G) :
-    ForcingExt (cohenPoset M) hG ⊨ (∼ CH_sentence) := by
-  let ℙ := cohenPoset M
+/-- **Cohen's Theorem for an arbitrary cardinal `δ` of `M`** (`δ > ω₁`): for any generic
+filter `G` over `cohenPosetAt δ = Add(ω, δ)`, in `M[G]` the cardinal `δ` stays a cardinal, injects
+into `𝒫(ω)`, and `CH` fails. (Upstream stated this for `δ = δ` only; see `cohen_models_not_CH`.) -/
+theorem cohenAt_models_not_CH [Countable M] {δ : M} (hδ_card : IsCardinalM δ)
+    (hω₁δ : succCardM (omegaM M) ∈ₘ δ) {G : Set M} (hG : IsGenericFilter (cohenPosetAt δ) G) :
+    IsCardinalM (embedG (cohenPosetAt δ) hG δ) ∧
+      CardLeM (embedG (cohenPosetAt δ) hG δ)
+        (powersetM (omegaM (ForcingExt (cohenPosetAt δ) hG))) ∧
+      ForcingExt (cohenPosetAt δ) hG ⊨ (∼ CH_sentence) := by
+  let ℙ := cohenPosetAt δ
   let _ : ForcingExt ℙ hG ⊨ ZFC := forcingExt_models_ZFC ℙ hG
   set ω := omegaM M
   set ω₁ := succCardM ω
-  set ω₂ := succCardM ω₁
   have hω_card : IsCardinalM ω := omegaM_isCardinal (M := M)
   have hω_inf : IsInfCardinalM ω := ⟨hω_card, subM_refl ω⟩
   have hω₁_spec := succCardM_spec hω_card
   have hω₁_card : IsCardinalM ω₁ := hω₁_spec.1
   have hω₁_inf : IsInfCardinalM ω₁ := ⟨hω₁_card, hω₁_card.1.1 ω hω₁_spec.2.2.1⟩
-  have hω₂_spec := succCardM_spec hω₁_card
-  have hω₂_card : IsCardinalM ω₂ := hω₂_spec.1
-  have hcc : IsKappaCCM ℙ ω₁ := cohenPoset_ccc
+  have hcc : IsKappaCCM ℙ ω₁ := cohenPosetAt_ccc δ
   have hω₁_reg : IsRegularCardM ω₁ := succCardM_isRegular hω_inf
-  -- 1. Both `embedG ω₁` and `embedG ω₂` remain cardinals in `M[G]`!
+  -- 1. Both `embedG ω₁` and `embedG δ` remain cardinals in `M[G]`!
   have hω₁G_card : IsCardinalM (embedG ℙ hG ω₁) :=
     kappaCC_preserves_cardinals_ge ℙ hG hcc hω₁_reg hω₁_card (subM_refl ω₁)
-  have hω₂G_card : IsCardinalM (embedG ℙ hG ω₂) :=
-    kappaCC_preserves_cardinals_ge ℙ hG hcc hω₁_reg hω₂_card (hω₂_card.1.1 ω₁ hω₂_spec.2.2.1)
+  have hδG_card : IsCardinalM (embedG ℙ hG δ) :=
+    kappaCC_preserves_cardinals_ge ℙ hG hcc hω₁_reg hδ_card (hδ_card.1.1 ω₁ hω₁δ)
   set ωG := omegaM (ForcingExt ℙ hG)
   set ω₁G := succCardM ωG
   have hω_eq : embedG ℙ hG ω = ωG := embedG_omegaM ℙ hG
-  -- Since `ωG < embedG ω₁ < embedG ω₂` are cardinals in `M[G]`, we have `ω₁G ∈ₘ embedG ω₂`!
+  -- Since `ωG < embedG ω₁ < embedG δ` are cardinals in `M[G]`, we have `ω₁G ∈ₘ embedG δ`!
   have hω₁G_le : ω₁G ⊆ₘ embedG ℙ hG ω₁ := by
     have hω_lt : ωG ∈ₘ embedG ℙ hG ω₁ := hω_eq ▸ (embedG_mem_iff ℙ hG).mpr hω₁_spec.2.2.1
     rcases ord_trichotomy (succCardM_spec (omegaM_isCardinal (M := ForcingExt ℙ hG))).1.1 hω₁G_card.1 with h | h | h
@@ -462,13 +469,13 @@ theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (coh
     · exfalso
       have hsub := (succCardM_spec (omegaM_isCardinal (M := ForcingExt ℙ hG))).2.2.2 _ h hω₁G_card
       exact mem_irreflM _ (hsub _ hω_lt)
-  have hω₁G_lt_ω₂G : ω₁G ∈ₘ embedG ℙ hG ω₂ := by
-    have h12 : embedG ℙ hG ω₁ ∈ₘ embedG ℙ hG ω₂ := (embedG_mem_iff ℙ hG).mpr hω₂_spec.2.2.1
+  have hω₁G_lt_δG : ω₁G ∈ₘ embedG ℙ hG δ := by
+    have h12 : embedG ℙ hG ω₁ ∈ₘ embedG ℙ hG δ := (embedG_mem_iff ℙ hG).mpr hω₁δ
     rcases (ord_sub_iff (succCardM_spec (omegaM_isCardinal (M := ForcingExt ℙ hG))).1.1 hω₁G_card.1).mp hω₁G_le with hlt | hEq
-    · exact ord_mem_trans hω₂G_card.1 hlt h12
-    · change succCardM (omegaM (ForcingExt ℙ hG)) ∈ₘ embedG ℙ hG ω₂
+    · exact ord_mem_trans hδG_card.1 hlt h12
+    · change succCardM (omegaM (ForcingExt ℙ hG)) ∈ₘ embedG ℙ hG δ
       exact hEq ▸ h12
-  -- 2. Define the injection `F : embedG ω₂ → powersetM ωG` directly in `M[G]` from `G_ext`!
+  -- 2. Define the injection `F : embedG δ → powersetM ωG` directly in `M[G]` from `G_ext`!
   let G_ext : ForcingExt ℙ hG := mkExt ℙ hG ⟨Gdot ℙ, isPName_Gdot ℙ⟩
   let oneG : ForcingExt ℙ hG := succOrdM (emptyM (ForcingExt ℙ hG))
   have hpred_def : Def2 (ForcingExt ℙ hG) (fun α k =>
@@ -503,19 +510,19 @@ theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (coh
         exact (hy k).symm
       · intro hy k; subst hy
         exact mem_sepM (Def1.of_def2_left α hpred_def)
-  have hrealOf_maps : ∀ α : ForcingExt ℙ hG, α ∈ₘ embedG ℙ hG ω₂ → realOf α ∈ₘ powersetM ωG := fun α _ =>
+  have hrealOf_maps : ∀ α : ForcingExt ℙ hG, α ∈ₘ embedG ℙ hG δ → realOf α ∈ₘ powersetM ωG := fun α _ =>
     mem_powersetM.mpr fun k hk => ((mem_sepM (Def1.of_def2_left α hpred_def)).mp hk).1
-  let F := mkFuncM (embedG ℙ hG ω₂) hrealOf_def
-  have hF_fn : IsFuncM F (embedG ℙ hG ω₂) (powersetM ωG) := isFuncM_mkFuncM hrealOf_def hrealOf_maps
-  -- 3. Prove `F` is injective by density of `D_{α,β}` in `cohenPoset M`!
-  have hF_inj : IsInjM F (embedG ℙ hG ω₂) (powersetM ωG) := by
+  let F := mkFuncM (embedG ℙ hG δ) hrealOf_def
+  have hF_fn : IsFuncM F (embedG ℙ hG δ) (powersetM ωG) := isFuncM_mkFuncM hrealOf_def hrealOf_maps
+  -- 3. Prove `F` is injective by density of `D_{α,β}` in `cohenPosetAt δ`!
+  have hF_inj : IsInjM F (embedG ℙ hG δ) (powersetM ωG) := by
     refine ⟨hF_fn, fun α' hα' β' hβ' hFeq => ?_⟩
     rw [appM_mkFuncM hrealOf_def hrealOf_maps hα', appM_mkFuncM hrealOf_def hrealOf_maps hβ'] at hFeq
-    rcases (mem_embedG_iff ℙ hG α' ω₂).mp hα' with ⟨α, hα, rfl⟩
-    rcases (mem_embedG_iff ℙ hG β' ω₂).mp hβ' with ⟨β, hβ, rfl⟩
+    rcases (mem_embedG_iff ℙ hG α' δ).mp hα' with ⟨α, hα, rfl⟩
+    rcases (mem_embedG_iff ℙ hG β' δ).mp hβ' with ⟨β, hβ, rfl⟩
     by_contra hne'
     have hαβ : α ≠ β := fun h => hne' (h ▸ rfl)
-    -- Define the dense set `D := {p ∈ cohenP M | ∃ k ∈ ω, ((α, k), 1) ∈ p ∧ ((β, k), 0) ∈ p}`!
+    -- Define the dense set `D := {p ∈ cohenPAt δ | ∃ k ∈ ω, ((α, k), 1) ∈ p ∧ ((β, k), 0) ∈ p}`!
     have hD_def : Def1 M (fun p => ∃ k : M, k ∈ₘ ω ∧
         opairM (opairM α k) (natToM M 1) ∈ₘ p ∧ opairM (opairM β k) (natToM M 0) ∈ₘ p) := by
       have hm1 : Def2 M (fun p k => opairM (opairM α k) (natToM M 1) ∈ₘ p) := by
@@ -531,19 +538,19 @@ theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (coh
         exact (Def2.ex_of_def3 h3).iff_of_equiv fun p k =>
           ⟨fun ⟨t, ht, hm⟩ => ht ▸ hm, fun hm => ⟨opairM β k, rfl, hm⟩⟩
       exact Def1.ex_of_def2 ((Def2.of_def1_right (Def1.mem_const ω)).and (hm1.and hm2))
-    let D := sepM (cohenP M) hD_def
+    let D := sepM (cohenPAt δ) hD_def
     have hD_dense : IsDenseM ℙ D := by
       refine ⟨fun p hp => ((mem_sepM hD_def).mp hp).1, fun p hp => ?_⟩
       -- Extract finite set of `k ∈ ω` occurring in `domM p` (as second component of `domM p`)!
       let S := imageM (domM p) defFn1_sndM
       have hdom_fin : IsFiniteM (domM p) := by
-        have hp_fin := (mem_cohenP.mp hp).2.1
+        have hp_fin := (mem_cohenPAt.mp hp).2.1
         have hdom_eq : domM p = imageM p defFn1_fstM := extM fun a => by
           rw [mem_domM, mem_imageM defFn1_fstM]
           constructor
           · rintro ⟨b, hab⟩; exact ⟨opairM a b, hab, fstM_opairM a b⟩
           · rintro ⟨z, hzp, rfl⟩
-            rcases mem_prodM.mp ((mem_cohenP.mp hp).1 z hzp) with ⟨x, _, y, _, rfl⟩
+            rcases mem_prodM.mp ((mem_cohenPAt.mp hp).1 z hzp) with ⟨x, _, y, _, rfl⟩
             rw [fstM_opairM]; exact ⟨y, hzp⟩
         rw [hdom_eq]
         have hle : CardLeM (imageM p defFn1_fstM) p := cardLeM_imageM p defFn1_fstM
@@ -564,7 +571,7 @@ theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (coh
       have hS_sub : S ⊆ₘ ω := fun k hk => by
         rcases (mem_imageM defFn1_sndM).mp hk with ⟨a, ha, rfl⟩
         rcases mem_domM.mp ha with ⟨b, hab⟩
-        rcases opairM_mem_prodM.mp ((mem_cohenP.mp hp).1 _ hab) with ⟨haIdx, _⟩
+        rcases opairM_mem_prodM.mp ((mem_cohenPAt.mp hp).1 _ hab) with ⟨haIdx, _⟩
         rcases mem_prodM.mp haIdx with ⟨γ, _, m, hmω, rfl⟩
         rwa [sndM_opairM]
       obtain ⟨k, hkω, hkfresh⟩ := exists_fresh_in_omegaM hS_sub hS_fin
@@ -575,20 +582,20 @@ theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (coh
       have h1_in2 : natToM M 1 ∈ₘ natToM M 2 := mem_succOrdM.mpr (Or.inl rfl)
       have h0_in2 : natToM M 0 ∈ₘ natToM M 2 := mem_succOrdM.mpr (Or.inr (mem_succOrdM.mpr (Or.inl rfl)))
       let q₁ := insertM (opairM (opairM α k) (natToM M 1)) p
-      have hq₁ : q₁ ∈ₘ cohenP M :=
-        insert_mem_cohenP hp (opairM_mem_prodM.mpr ⟨hα, hkω⟩) h1_in2 hαk_fresh
+      have hq₁ : q₁ ∈ₘ cohenPAt δ :=
+        insert_mem_cohenPAt hp (opairM_mem_prodM.mpr ⟨hα, hkω⟩) h1_in2 hαk_fresh
       have hβk_fresh1 : ¬ (opairM β k ∈ₘ domM q₁) := fun h => by
         rcases mem_domM.mp h with ⟨b, hb⟩
         rcases mem_insertM.mp hb with hEq | hbp
         · exact hαβ (opairM_inj (opairM_inj hEq).1).1.symm
         · exact hβk_fresh (mem_domM.mpr ⟨b, hbp⟩)
       let q := insertM (opairM (opairM β k) (natToM M 0)) q₁
-      have hq : q ∈ₘ cohenP M :=
-        insert_mem_cohenP hq₁ (opairM_mem_prodM.mpr ⟨hβ, hkω⟩) h0_in2 hβk_fresh1
+      have hq : q ∈ₘ cohenPAt δ :=
+        insert_mem_cohenPAt hq₁ (opairM_mem_prodM.mpr ⟨hβ, hkω⟩) h0_in2 hβk_fresh1
       refine ⟨q, (mem_sepM hD_def).mpr ⟨hq, k, hkω,
         mem_insertM.mpr (Or.inr (mem_insertM.mpr (Or.inl rfl))),
         mem_insertM.mpr (Or.inl rfl)⟩,
-        ple_cohen_iff.mpr ⟨hq, hp, fun z hz => mem_insertM.mpr (Or.inr (mem_insertM.mpr (Or.inr hz)))⟩⟩
+        ple_cohenAt_iff.mpr ⟨hq, hp, fun z hz => mem_insertM.mpr (Or.inr (mem_insertM.mpr (Or.inr hz)))⟩⟩
     obtain ⟨p, hpG, hpD⟩ := hG.generic D hD_dense
     rcases ((mem_sepM hD_def).mp hpD).2 with ⟨k, hkω, hα1, hβ0⟩
     -- Now `embedG k ∈ₘ realOf (embedG α)` yet `embedG k ∉ₘ realOf (embedG β)`!
@@ -605,21 +612,38 @@ theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (coh
     have hβ1 : opairM (opairM β k) (natToM M 1) ∈ₘ q := by
       refine (embedG_mem_iff ℙ hG).mp ?_
       rwa [embedG_opairM, embedG_opairM, embedG_natToM_one]
-    -- Since `p, q ∈ G`, they are compatible in `cohenPoset M`, so `0 = 1`, contradiction!
+    -- Since `p, q ∈ G`, they are compatible in `cohenPosetAt δ`, so `0 = 1`, contradiction!
     obtain ⟨r, hrG, hrp, hrq⟩ := hG.compat hpG hqG
     have h01 : emptyM M = succOrdM (emptyM M) :=
-      (compat_cohen_iff (hG.sub_P p hpG) (hG.sub_P q hqG)).mp ⟨r, hG.sub_P r hrG, hrp, hrq⟩
+      (compat_cohenAt_iff (hG.sub_P p hpG) (hG.sub_P q hqG)).mp ⟨r, hG.sub_P r hrG, hrp, hrq⟩
         (opairM β k) (natToM M 0) (natToM M 1) hβ0 hβ1
     have hmem : emptyM M ∈ₘ succOrdM (emptyM M) := mem_succOrdM.mpr (Or.inl rfl)
     rw [← h01] at hmem
     exact notMem_emptyM (emptyM M) hmem
+  refine ⟨hδG_card, ⟨F, hF_inj⟩, ?_⟩
   -- 4. Conclude `ForcingExt ℙ hG ⊨ ∼ CH_sentence`!
   rw [Sentence.realize_not]
   intro hCH
   have hCH_eq : CardEqM (powersetM ωG) ω₁G := (models_CH_iff (N := ForcingExt ℙ hG)).mp hCH
-  have hle : CardLeM (embedG ℙ hG ω₂) ω₁G :=
+  have hle : CardLeM (embedG ℙ hG δ) ω₁G :=
     cardLeM_trans ⟨F, hF_inj⟩ (cardLeM_of_cardEqM hCH_eq)
-  exact not_cardLeM_of_ord_lt hω₂G_card hω₁G_lt_ω₂G hle
+  exact not_cardLeM_of_ord_lt hδG_card hω₁G_lt_δG hle
+
+/-- The upstream fixed-index poset: Cohen forcing `Add(ω, ω₂)`. -/
+noncomputable def cohenPoset (M : Type*) [L_ZFC.Structure M] [M ⊨ ZFC] : ForcingPoset M :=
+  cohenPosetAt (succCardM (succCardM (omegaM M)))
+
+/-- **CCC for `Add(ω, ω₂)`.** -/
+theorem cohenPoset_ccc : IsKappaCCM (cohenPoset M) (succCardM (omegaM M)) :=
+  cohenPosetAt_ccc _
+
+/-- **Cohen's Theorem (`M[G] ⊨ ¬CH`)**: for any generic filter `G` over `cohenPoset M`,
+`ForcingExt (cohenPoset M) hG` satisfies `∼ CH_sentence`. -/
+theorem cohen_models_not_CH [Countable M] {G : Set M} (hG : IsGenericFilter (cohenPoset M) G) :
+    ForcingExt (cohenPoset M) hG ⊨ (∼ CH_sentence) :=
+  (cohenAt_models_not_CH
+    (succCardM_spec (succCardM_spec (omegaM_isCardinal (M := M))).1).1
+    (succCardM_spec (succCardM_spec (omegaM_isCardinal (M := M))).1).2.2.1 hG).2.2
 
 /-- Relative consistency of `ZFC + ¬CH`: `Con(ZFC) → Con(ZFC + ¬CH_sentence)`. -/
 theorem not_CH_consistent : Consistent ZFC → Consistent (insert (∼ CH_sentence) ZFC) := by
