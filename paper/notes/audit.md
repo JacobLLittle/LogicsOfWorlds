@@ -1,5 +1,7 @@
 *Folded into paper.md, Sections 1.4, 2.2, 9.3, 10, 11, 12, 13.3, 14.3 and 17.1 (2026-12-15).*
 
+*Update folded in (2026-12-15): Finding 7 restored with the machine-checked world H (`Inaccessible.lean`), paper Sections 2.2, 9.3, 9.4, 17.1, 18.*
+
 # Fidelity audit: do the Lean definitions say what Badiou says?
 
 Note for the editor. Lean file: `LogicsOfWorlds/Audit.lean`. It compiles
