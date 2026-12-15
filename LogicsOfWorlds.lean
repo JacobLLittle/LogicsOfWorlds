@@ -9,3 +9,6 @@ import LogicsOfWorlds.Strict
 import LogicsOfWorlds.BookV.Site
 import LogicsOfWorlds.BookV.Change
 import LogicsOfWorlds.BookV.Event
+import LogicsOfWorlds.BookV.Graded
+import LogicsOfWorlds.BookV.Recast
+import LogicsOfWorlds.BookVI.Points
