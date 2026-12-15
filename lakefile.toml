@@ -20,3 +20,9 @@ name = "LogicsOfWorlds"
 
 [[lean_lib]]
 name = "BeingAndEvent"
+
+# Vendored forcing library (see ZFCForcing/README.md); upstream style, so
+# Mathlib's style linters are switched off for it.
+[[lean_lib]]
+name = "ZFCForcing"
+leanOptions = { weak.linter.mathlibStandardSet = false }
