@@ -74,6 +74,17 @@ theorem IsCorrect.bot_mem [OrderBot P] {G : Set P} (hG : IsCorrect G) (hne : G.N
   let ⟨_, hp⟩ := hne
   hG.rd1 hp bot_le
 
+/-- Rule Rd2 makes the conditions of a correct part pairwise compatible
+(p. 462: "all of the conditions of a correct part are compatible"). -/
+theorem IsCorrect.compatible {G : Set P} (hG : IsCorrect G) {p q : P} (hp : p ∈ G)
+    (hq : q ∈ G) : Compatible p q :=
+  let ⟨r, _, hpr, hqr⟩ := hG.rd2 p hp q hq; ⟨r, hpr, hqr⟩
+
+/-- A part generic for a larger family of parts is generic for a smaller one. -/
+theorem IsGeneric.mono {𝓜 𝓝 : Set (Set P)} {G : Set P} (h : IsGeneric 𝓝 G) (h𝓜 : 𝓜 ⊆ 𝓝) :
+    IsGeneric 𝓜 G :=
+  ⟨h.toIsCorrect, fun D hD => h.meets D (h𝓜 hD)⟩
+
 /-- A generic part is non-empty as soon as the situation contains the whole
 of `©` (which is a domination). -/
 theorem IsGeneric.nonempty {𝓜 : Set (Set P)} {G : Set P} (h : IsGeneric 𝓜 G)
