@@ -26,6 +26,7 @@ import LogicsOfWorlds.BookI.Traces
 import LogicsOfWorlds.BookI.Conditions
 import LogicsOfWorlds.BookI.TruthWorlds
 import LogicsOfWorlds.BookI.PoliticalTrace
+import LogicsOfWorlds.BookI.PostulateSplit
 import LogicsOfWorlds.BookI.Resurrection
 import LogicsOfWorlds.Audit
 import LogicsOfWorlds.FrameSite
