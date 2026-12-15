@@ -41,6 +41,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/ToposPoints.lean` | Book VI points are the points of the topos (fiber functors on the site of territories); enough points; atonic worlds are toposes without points |
 | `LogicsOfWorlds/TruthValues.lean` | The object of truth values (subobject classifier) of a world is its transcendental: `Ω(p) = {q ≤ p}`; global truth values = `T`; "and" = conjunction; identity of truth values = mutual dependence |
 | `LogicsOfWorlds/WorldLogic.lean` | The connectives of a world are Badiou's operations: subobjects ordered like truth maps; "or" = union, "implies" = dependence, "not" = reverse; classical worlds = Boolean toposes |
+| `LogicsOfWorlds/WorldQuantifiers.lean` | The quantifiers of a world: ∃ and ∀ as adjoints of substitution; ∃ = Badiou's envelope `Σ_a P(a)`; ∀ = `Π_a (Ea ⇒ P(a))`; his counter-envelope is `µ` at the inexistent; properties of an object = identity-respecting degrees `≤ Ea` |
 | `LogicsOfWorlds/BookI/Matheme.lean` | Book I mathemes as a formal language: the three figures, unconscious, bars, destinations |
 | `LogicsOfWorlds/BookI/Semantics.lean` | Book I in the Greater Logic: trace, body, present as predicate, negation of the trace |
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |
@@ -60,6 +61,7 @@ arXiv:1301.1203) mechanically.
 | `paper/notes/topos-points.md` | Write-up: Badiou's points are the points of the topos |
 | `paper/notes/truth-values.md` | Write-up: the world's object of truth values is its transcendental (p. 173) |
 | `paper/notes/world-logic.md` | Write-up: the world's connectives are Badiou's transcendental operations (p. 175) |
+| `paper/notes/quantifiers.md` | Write-up: the quantifiers of a world; "there exists" checks out (p. 179), "for all" needs existence (p. 181) |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 
