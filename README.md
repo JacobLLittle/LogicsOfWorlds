@@ -38,6 +38,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookI/Semantics.lean` | Book I in the Greater Logic: trace, body, present as predicate, negation of the trace |
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |
 | `LogicsOfWorlds/BookI/Traces.lean` | Traces of the truth procedures (art, science, love) |
+| `LogicsOfWorlds/BookI/Conditions.lean` | The five conditions for a truth (p. 490), independence, p. 491, "What is it to live?" |
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
