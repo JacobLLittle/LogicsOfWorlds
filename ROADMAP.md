@@ -52,7 +52,13 @@
 - [x] Repaired, well-defined notion of "treats a point"
 - [ ] Connect to Book VI's actual points once that formalization lands
 
-Book VI (points) and Book V follow-ups are handled by a separate thread.
+## Milestone 9: Book V follow-ups and Book VI, points (done)
+- [x] Partial sublation: degree of sublation; a materialist fact that raises the inexistent to its own degree
+- [x] Recasting the transcendental: pure recasting is never an event; a point turns a fact into a singularity
+- [x] Points = frame homs to Prop; Ex. 1–2, Lemma 1; positivations; Int satisfies A-int1–4 and is the interior of the point topology
+- [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
+- [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
+- [ ] An explicit atonic classical world (complete atomless Boolean algebra, e.g. regular opens of ℝ)
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
@@ -81,3 +87,11 @@ Book VI (points) and Book V follow-ups are handled by a separate thread.
    `BookV.NoDeath` is an event with no death; under the strict postulate
    destruction is a theorem. Even then, the element that dies can be the
    site itself (`BookV.Swap`).
+8. **Book VI: points do not conserve the reverse** (pp. 439–440).
+   `BookVI.Chain3.reverse_not_conserved`.
+9. **Book VI: the proof of A-int3 omits the homomorphism step** (p. 443);
+   `int3_needs_closure` shows the argument fails for non-∩-closed families.
+10. **Book VI: the atonic theorem omits `¬ΣE₀ ≠ µ`** (p. 446); filled.
+11. **Book VI: Badiou's tensed world `P(E)` is not tensed** (Cantor). No
+    finite or classical world is tensed and no world has as many isolates as
+    degrees (p. 422); every infinite complete chain is tensed.
