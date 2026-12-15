@@ -66,11 +66,14 @@ arXiv:1301.1203) mechanically.
 | `BeingAndEvent/CohenConditions.lean` | App. 9–12: Cohen's triplet conditions, distinct generic parts, the collapse, antichains, maintenance of cardinals |
 | `BeingAndEvent/Subject.lean` | Med. 35–36: the fundamental law of the subject, the three cases, consistency, Cohen for every cardinal `δ > ω₁` with the cardinals of the extension, and the independence of CH |
 | `BeingAndEvent/Ordinals.lean` | Med. 34 §6: the generic extension adds no ordinal (the rank bound for arbitrary names that Badiou's proof lacks) |
+| `BeingAndEvent/Constructible.lean` | Med. 29: `L₁ = {∅}`, a set first appears at a successor level (p. 299), foundation from the levels (p. 304), the inequality printed on p. 308 contradicts Cantor, `Con(ZFC) → Con(ZFC + V = L)` |
+| `BeingAndEvent/ConstructibleReals.lean` | Med. 29 §3 (p. 303): `L` computes pairs, unions, functions, ordinals, `ω` correctly; cardinals of the universe stay cardinals of `L`; if every real is constructible then CH, so Meditation 36's extension has a non-constructible real |
 | `ZFCForcing/` | Vendored forcing library (Xiang's `zfc-forcing-lean`, Apache 2.0): countable models of ZFC, forcing, truth lemma, Cohen `Add(ω, δ)` (parametrized by `δ` here), `L`; see its README |
 | `paper/notes/being-and-event.md` | *Being and Event* write-up for the paper |
 | `paper/notes/forcing.md` | Write-up: forcing and the subject, Meditations 35–36 and Appendices 7–12 of *Being and Event* |
 | `paper/notes/forcing-ordinals.md` | Write-up: the generic extension adds no ordinal (Meditation 34 §6), and the gap in the proof |
 | `paper/notes/forcing-cohen-any-cardinal.md` | Write-up: Cohen's theorem for every cardinal, the cardinals of the extension, and two slips in Meditation 36's summary |
+| `paper/notes/constructible.md` | Write-up: the constructible universe (Meditations 27–29, Appendix 4) claim by claim; "the classic sets of active mathematics are all constructible" (p. 303) is not a theorem |
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
 | `paper/notes/topos.md` | Topos write-up for the paper: the four readings of p. 295 |
 | `paper/notes/topos-points.md` | Write-up: Badiou's points are the points of the topos |

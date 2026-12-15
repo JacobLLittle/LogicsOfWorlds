@@ -94,7 +94,7 @@
 - [x] Names, referents, canonical names, the name of the indiscernible (`Names.lean`)
 - [x] Forcing relation and truth lemma (Meditations 35–36) over a countable model of ZFC (see Milestone 13)
 - [x] Cohen: `2^ℵ₀ > ℵ₁` in a generic extension (Meditation 36; see Milestone 13)
-- [ ] Constructible universe and Gödel's `L` (Meditations 27–29): the vendored library proves `L ⊨ ZFC + CH`; Badiou's own claims there are not yet checked one by one
+- [x] Constructible universe and Gödel's `L` (Meditations 27–29, Appendix 4), every claim checked: the first levels, a set first appears at a successor level, foundation from the levels, `Con(V = L)`, absoluteness of union, ordinals and `ω`, the cardinals of a model stay cardinals of `L`; if every real is constructible then CH, so p. 303 fails in Meditation 36's extension (`BeingAndEvent/Constructible.lean`, `ConstructibleReals.lean`)
 
 ## Milestone 13: Being and Event, forcing and the subject (done)
 - [x] Vendored a sorry-free Lean 4 forcing library (Xiang's `zfc-forcing-lean`, Apache 2.0): countable models of ZFC, Kunen's forcing, definability and truth lemmas, the generic extension is a model of ZFC, Cohen's `Add(ω, ω₂)` gives `¬CH`, `L ⊨ CH` (`ZFCForcing/`)
@@ -463,3 +463,40 @@
     right order. P. 424 prints `|p(ω₀)| > |δ|` where the construction proves `≥`;
     the strict form follows from the next cardinal (`errancy_of_excess_surpass`).
     Note `paper/notes/forcing-cohen-any-cardinal.md`.
+47. **"The classic sets of active mathematics are all constructible" (p. 303) is
+    not a theorem, and the nominalist reason given for the irrefutability of
+    constructibility fails as a principle** (Meditation 29 §3, with Meditation
+    28, p. 289, and pp. 299–300). Badiou offers the sentence as an "empirical
+    aspect" of the hypothesis `V = L`. For the reals and the function spaces it
+    says that every real is constructible, which is stronger than the continuum
+    hypothesis: a model of ZFC whose reals are all constructible satisfies CH
+    (`Constructibility.CH_of_reals_constructible`,
+    `CH_of_powerset_omega_constructible`: Gödel's argument relativized, through
+    transfer lemmas showing that `L` computes pairs, unions, functions, ordinals
+    and `ω` correctly). In the Cohen extension `S(♀)` of Meditation 36, which
+    satisfies `¬CH`, some real is not constructible and the set of reals is not a
+    constructible set (`cohen_extension_has_nonconstructible_real`,
+    `cohen_extension_powerset_not_constructible`). That also answers "How indeed
+    can one explicitly define such a multiple without at the same time showing it
+    to be constructible?" (p. 300): by quantifying over everything, as in "the
+    set of all subsets of `ω`"; only a definition restricted to the level makes a
+    part constructible (p. 297). What is true is that ZFC proves no definable set
+    non-constructible, since `V = L` is consistent (`VeqL_consistent`), and that
+    is the relativization argument Badiou gives next. His p. 310, "rationally
+    incalculable", is the correct statement. Note `paper/notes/constructible.md`.
+48. **Meditation 29 checks out apart from four slips of exposition** (pp. 298,
+    308, 308, 311; Appendix 4). Confirmed in Lean: `L₁ = {∅}`; a constructible
+    set first appears at a successor level, as a definable part of the level
+    before (the exercise on p. 299, `birthL_succ`); foundation from the levels
+    (`birthL_mem_lt`, `InL_not_mem_self`, p. 304); `Con(ZFC) → Con(ZFC + V = L)`
+    (`VeqL_consistent`); union and "ordinal" are absolute and every cardinal of the
+    universe is a cardinal of `L` (p. 307, `isCardinalM_L_of_isCardinalM`);
+    `L ⊨ CH`. The slips: "there is only one such part: {∅}" for `∅` (p. 298);
+    `|L_{S(ω_α)}| = ω_{S(α)}` for `L_{ω_{S(α)}}`, and `|pᴸ(ω_α)| < ω_{S(α)}` for
+    `≤`, which as printed contradicts Cantor's theorem
+    (p. 308, `not_cardLt_powerset_succCardM`); and "the first inaccessible ... is
+    the π-th inaccessible" (p. 311), a property of Mahlo cardinals. Appendix 4's
+    "maximum of the levels" needs Replacement without saying so. The large
+    cardinal claims (Scott, Rowbottom, Ramsey) are correct and rest on the
+    literature. Not done: GCH in `L` for every `ω_α`, absoluteness of the level
+    function, `Con(ZF) → Con(ZFC)`. Note `paper/notes/constructible.md`.
