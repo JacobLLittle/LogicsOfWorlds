@@ -16,6 +16,7 @@ import LogicsOfWorlds.BookV.Graded
 import LogicsOfWorlds.BookV.Recast
 import LogicsOfWorlds.BookVI.Points
 import LogicsOfWorlds.BookVI.Tensed
+import LogicsOfWorlds.BookVI.Atonic
 import LogicsOfWorlds.BookI.Matheme
 import LogicsOfWorlds.BookI.Semantics
 import LogicsOfWorlds.BookI.Present

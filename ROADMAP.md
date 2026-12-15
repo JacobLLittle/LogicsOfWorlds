@@ -58,7 +58,7 @@
 - [x] Points = frame homs to Prop; Ex. 1–2, Lemma 1; positivations; Int satisfies A-int1–4 and is the interior of the point topology
 - [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
 - [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
-- [ ] An explicit atonic classical world (complete atomless Boolean algebra, e.g. regular opens of ℝ)
+- [x] An explicit atonic classical world: regular degrees of the binary tree (`BookVI/Atonic.lean`); classicization kills the tree's points
 
 ## Milestone 10: Book I, the formal theory of the subject (done)
 - [x] Mathemes as a formal language: faithful, reactive, obscure, Furet (`BookI/Matheme.lean`)
@@ -105,21 +105,27 @@
 11. **Book VI: Badiou's tensed world `P(E)` is not tensed** (Cantor). No
     finite or classical world is tensed and no world has as many isolates as
     degrees (p. 422); every infinite complete chain is tensed.
-12. **Book I: the present as a predicate is existence** (p. 453). Since
+12. **Book VI: atonic worlds exist, but Badiou never exhibits one** (p. 420,
+    Statement 51). `BookVI.Tree.atonic`: the regular degrees of the binary
+    tree (Cohen forcing) form a classical world with no points. The tree's
+    own lower-set transcendental has a point per history
+    (`Tree.classicization_kills_points`): atony is produced by passing to the
+    classical (double-negation) shadow of a world.
+13. **Book I: the present as a predicate is existence** (p. 453). Since
    `Eε = M`, "`π = ε → ( )`" gives `π(x) = Ex` for every `x`
    (`BookI.presentDeg_eq_E`).
-13. **Book I: negating the trace is empty after the event** (pp. 57–61). With
+14. **Book I: negating the trace is empty after the event** (pp. 57–61). With
    the Greater Logic's `⇒` and `¬`, every `¬ε ⇒ X` is maximal; the obscure
    matheme does not depend on the full body (`BookI.obscure_indep_body`).
-14. **`TreatsPoint` holds vacuously on an empty efficacious part** (p. 489);
+15. **`TreatsPoint` holds vacuously on an empty efficacious part** (p. 489);
     `BookI.Treats` adds Badiou's nonemptiness (`BookI.treatsPoint_vacuous`).
-15. **Under the strict postulate, treating a point depends only on `T` and the
+16. **Under the strict postulate, treating a point depends only on `T` and the
     point** (pp. 52, 490). The present is independent of the body
     (`BookI.treats_iff_of_strict`, `BookI.present_indep`); classical worlds
     are inactive.
-16. **The traces of art, science and love are empty or impossible inside one
+17. **The traces of art, science and love are empty or impossible inside one
     world** (pp. 73–77); across an event they are Book V's absolutization, and
     love abolishes `m ⊥ f` (`BookI.art_trace_isEvent`, `BookI.love_event`).
-17. **Textual slips in Book I**: negation listed twice among the operations
+18. **Textual slips in Book I**: negation listed twice among the operations
     (p. 49); the amorous trace written `u ≤ m, f` in the text (p. 74) but
     `m, f ≤ u` in Table 1.1 (p. 77).

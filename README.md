@@ -27,6 +27,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookV/Recast.lean` | Book V follow-up: events that change the transcendental; points and pure recastings |
 | `LogicsOfWorlds/BookVI/Points.lean` | Book VI points, positivations, interior, atonic and tensed worlds |
 | `LogicsOfWorlds/BookVI/Tensed.lean` | Book VI: every infinite complete chain is tensed |
+| `LogicsOfWorlds/BookVI/Atonic.lean` | Book VI: an explicit atonic classical world (regular degrees of the binary tree) |
 | `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
 | `LogicsOfWorlds/Body.lean` | Book VII bodies and organs; formula 8 and organ counterexamples; repaired organ |
 | `LogicsOfWorlds/Completion.lean` | Every sheaf on T comes from a materialist object (Fourman–Scott completion) |
