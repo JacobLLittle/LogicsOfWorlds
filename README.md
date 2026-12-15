@@ -23,8 +23,13 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookV/Site.lean` | Book V ontology of the site: no `A ∈ A` in ZF |
 | `LogicsOfWorlds/BookV/Change.lean` | Book V logic of change: consequence, real affection, fact, singularity, the table of the forms of change |
 | `LogicsOfWorlds/BookV/Event.lean` | Book V event as a passage between two indexings; destruction theorem and counterexamples |
+| `LogicsOfWorlds/BookV/Graded.lean` | Book V follow-up: partial sublation, degree of sublation, materialist example |
+| `LogicsOfWorlds/BookV/Recast.lean` | Book V follow-up: events that change the transcendental; points and pure recastings |
+| `LogicsOfWorlds/BookVI/Points.lean` | Book VI points, positivations, interior, atonic and tensed worlds |
+| `LogicsOfWorlds/BookVI/Tensed.lean` | Book VI: every infinite complete chain is tensed |
 | `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
 | `LogicsOfWorlds/Body.lean` | Book VII bodies and organs; formula 8 and organ counterexamples; repaired organ |
+| `LogicsOfWorlds/Completion.lean` | Every sheaf on T comes from a materialist object (Fourman–Scott completion) |
 | `LogicsOfWorlds/BookI/Matheme.lean` | Book I mathemes as a formal language: the three figures, unconscious, bars, destinations |
 | `LogicsOfWorlds/BookI/Semantics.lean` | Book I in the Greater Logic: trace, body, present as predicate, negation of the trace |
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |

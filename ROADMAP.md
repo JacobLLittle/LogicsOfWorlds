@@ -42,7 +42,8 @@
 ## Milestone 8: The repaired topos claim
 - [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
 - [x] One-point inexistent object is initial up to atoms
-- [ ] Essential surjectivity: every sheaf on T comes from an object (Fourman–Scott completion)
+- [x] Essential surjectivity: every sheaf on T comes from an object, and that object satisfies the postulate (`Completion.lean`)
+- [ ] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology
 
 ## Milestone 9: Book VII (bodies) (done)
 - [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
@@ -51,7 +52,13 @@
 - [x] Repaired, well-defined notion of "treats a point"
 - [ ] Connect to Book VI's actual points once that formalization lands
 
-Book VI (points) and Book V follow-ups are handled by a separate thread.
+## Milestone 9: Book V follow-ups and Book VI, points (done)
+- [x] Partial sublation: degree of sublation; a materialist fact that raises the inexistent to its own degree
+- [x] Recasting the transcendental: pure recasting is never an event; a point turns a fact into a singularity
+- [x] Points = frame homs to Prop; Ex. 1–2, Lemma 1; positivations; Int satisfies A-int1–4 and is the interior of the point topology
+- [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
+- [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
+- [ ] An explicit atonic classical world (complete atomless Boolean algebra, e.g. regular opens of ℝ)
 
 ## Milestone 10: Book I, the formal theory of the subject (done)
 - [x] Mathemes as a formal language: faithful, reactive, obscure, Furet (`BookI/Matheme.lean`)
@@ -90,21 +97,29 @@ Book VI (points) and Book V follow-ups are handled by a separate thread.
    `BookV.NoDeath` is an event with no death; under the strict postulate
    destruction is a theorem. Even then, the element that dies can be the
    site itself (`BookV.Swap`).
-8. **Book I: the present as a predicate is existence** (p. 453). Since
+8. **Book VI: points do not conserve the reverse** (pp. 439–440).
+   `BookVI.Chain3.reverse_not_conserved`.
+9. **Book VI: the proof of A-int3 omits the homomorphism step** (p. 443);
+   `int3_needs_closure` shows the argument fails for non-∩-closed families.
+10. **Book VI: the atonic theorem omits `¬ΣE₀ ≠ µ`** (p. 446); filled.
+11. **Book VI: Badiou's tensed world `P(E)` is not tensed** (Cantor). No
+    finite or classical world is tensed and no world has as many isolates as
+    degrees (p. 422); every infinite complete chain is tensed.
+12. **Book I: the present as a predicate is existence** (p. 453). Since
    `Eε = M`, "`π = ε → ( )`" gives `π(x) = Ex` for every `x`
    (`BookI.presentDeg_eq_E`).
-9. **Book I: negating the trace is empty after the event** (pp. 57–61). With
+13. **Book I: negating the trace is empty after the event** (pp. 57–61). With
    the Greater Logic's `⇒` and `¬`, every `¬ε ⇒ X` is maximal; the obscure
    matheme does not depend on the full body (`BookI.obscure_indep_body`).
-10. **`TreatsPoint` holds vacuously on an empty efficacious part** (p. 489);
+14. **`TreatsPoint` holds vacuously on an empty efficacious part** (p. 489);
     `BookI.Treats` adds Badiou's nonemptiness (`BookI.treatsPoint_vacuous`).
-11. **Under the strict postulate, treating a point depends only on `T` and the
+15. **Under the strict postulate, treating a point depends only on `T` and the
     point** (pp. 52, 490). The present is independent of the body
     (`BookI.treats_iff_of_strict`, `BookI.present_indep`); classical worlds
     are inactive.
-12. **The traces of art, science and love are empty or impossible inside one
+16. **The traces of art, science and love are empty or impossible inside one
     world** (pp. 73–77); across an event they are Book V's absolutization, and
     love abolishes `m ⊥ f` (`BookI.art_trace_isEvent`, `BookI.love_event`).
-13. **Textual slips in Book I**: negation listed twice among the operations
+17. **Textual slips in Book I**: negation listed twice among the operations
     (p. 49); the amorous trace written `u ≤ m, f` in the text (p. 74) but
     `m, f ≤ u` in Table 1.1 (p. 77).

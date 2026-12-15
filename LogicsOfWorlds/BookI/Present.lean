@@ -1,4 +1,5 @@
 import LogicsOfWorlds.BookI.Semantics
+import LogicsOfWorlds.BookVI.Points
 import Mathlib.Data.Fintype.Order
 import Mathlib.Tactic.FinCases
 
@@ -330,6 +331,31 @@ theorem treats {A : Type*} {W : Appearing (Fin 3) A} {ε : A} (hS : W.StrictMate
   (treats_iff_of_strict hS hε P).mpr treatable
 
 end Chain3
+
+/-! ## Book VI points
+
+The Book VI formalization (`BookVI/Points.lean`) defines points as surjective
+`∩`-`Σ` maps to `{0, 1}`. Each gives a point in the weaker sense used by
+Book VII, so the results above apply to them. -/
+
+/-- A Book VI point, seen through the two properties Book VII uses. -/
+def _root_.LogicsOfWorlds.BookVI.Point.toPointLike (x : BookVI.Point T) : PointLike T :=
+  ⟨x.φ, fun _ _ h => x.mono h, x.top⟩
+
+/-- No materialist body in a classical two-valued world treats any Book VI
+point. -/
+theorem classical_not_treats_point {A : Type*} {W : Appearing Prop A} {ε : A}
+    (hM : W.Materialist) (hε : W.E ε = ⊤) (x : BookVI.Point Prop) :
+    ¬ Treats W ε x.toPointLike :=
+  classical_not_treats hM hε _ x.not_bot
+
+/-- In the three-element chain, the Book VI point "is the degree maximal?"
+(`BookVI.Chain3.top`) is affirmed only by `M`, so no body ever treats it:
+Badiou's case 1, an "inactive" world for that point (p. 490). The point
+"at least 1" (`Chain3.P`) is always treated. -/
+theorem Chain3.top_not_treatable : ¬ Treatable BookVI.Chain3.top.toPointLike := by
+  rintro ⟨⟨p, hp, hφ⟩, -⟩
+  exact hp (hφ.trans BookVI.Chain3.two_eq_top)
 
 end BookI
 
