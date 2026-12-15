@@ -50,8 +50,13 @@ proof. Every result reported below compiles that way. The command
 | 9 | "The" proper inexistent is not unique, and Lemma 4 of the Book IV appendix infers uniqueness from "appear identical". Same element/atom conflation as Finding 1. | pp. 342, 349 | Recurring pattern |
 | 10 | P.8 ("a relation does not create difference") silently uses the postulate of materialism for the source object. | p. 338 | Hidden premise, within his assumptions |
 | 11 | "A world … is a Grothendieck topos" fails for his category of objects and relations: it has no initial object, in any world. | p. 295 | Real error in the book's culminating claim, as stated |
+| 12 | Inside one transcendental indexing every singularity satisfies the law that defines a *weak* singularity, and a strong singularity forces `M = µ`. The event needs a second state of the world, which the formal exposition never writes down. | pp. 393–395 | Acknowledged in prose; the table hides it |
+| 13 | The definition of "fact" (`EA ≠ M`) admits `EA = µ`, and such a "fact" sublates the inexistent. The definition needs `µ < EA < M`. | pp. 392–393 | Definitional gap |
+| 14 | In a non-Boolean transcendental the table's last column gives `µ` for facts as well as weak singularities. | p. 395 | Observation |
+| 15 | "Another element … whose value of existence was p ≠ µ" must die after an event (pp. 379, 395) only if the proper inexistent was unique as an element. With two inexistents there is an event with no death at all. | pp. 379, 395 | Real gap; same root as Finding 9; disappears under the strict postulate (§9.1) |
+| 16 | Even with a unique inexistent, the death forced by an event can be the site's own; destruction of anything else needs an extra premise. | pp. 379, 395–396 | Overstatement |
 
-Findings 1, 4, 6, 9 and 11 share one root. Badiou repeatedly treats two
+Findings 1, 4, 6, 9, 11 and 15 share one root. Badiou repeatedly treats two
 elements that prescribe the same atom as if they were the same element. He
 names this danger himself (the "ontological amphiboly", p. 258), but he does
 not carry the warning through the scholium or Book IV. Lean refuses to make
@@ -545,6 +550,7 @@ which findings survive each.
 | "Element" in "only one element ε" (p. 294) and "the proper inexistent" | An element of the underlying set `A` | An atom, i.e. an element up to "appears identical" | Under the alternative, Findings 1 and 9 become correct statements; we then prove them (`complete_form`, `inexistent_atom`). But the alternative contradicts the text on p. 349, where Badiou explicitly argues from atom equality to element uniqueness. |
 | Morphisms of a world (p. 295) | Badiou's relations (Book IV) | Relations up to same-atom equivalence | Finding 11 holds for the literal reading. Under the alternative, the expected topos result should hold (Next steps). |
 | World (Book IV §3.1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Finding 7 holds for the stated conditions. Under the alternative, inaccessibility is the standard result, but Badiou does not assume it. |
+| Event (p. 394) | A passage between two indexings of the same multiple on the same `T` (Section 10.4) | One indexing, as the table literally reads | Under the alternative there are no events at all (Finding 12). Findings 15 and 16 are about the two-indexing reading. |
 
 Findings 2, 3, 5, 6 and 7 do not depend on any choice in this table. The
 rest depend only on taking Badiou's word "element" to mean an element.
@@ -578,7 +584,268 @@ claims true and contradicts p. 251. Lean now checks both branches.
 
 ---
 
-## 10. Next steps
+## 10. The four forms of change (Book V)
+
+### 10.1 What Badiou is after
+
+Books II–IV describe a world as a stable system of appearing. An object is
+a multiple `A` indexed on the transcendental `T`, and everything that
+happens to it is already measured by that indexing. Book V asks how such a
+world can *really* change, and its opening answer is that neither of the two
+discourses built so far can say it:
+
+> "To put it bluntly: the thinking of change or of singularity is neither
+> ontological nor transcendental." (p. 357)
+
+Ontology (set theory) is immobile; the logic of appearing absorbs every
+variation into the world's own rules. Badiou names that absorbed variation
+*modification*:
+
+> "We will call 'modification' the rule-governed appearing of intensive
+> variations which a transcendental authorizes in the world of which it is
+> the transcendental." (p. 359)
+
+Real change therefore needs "an exception both to the axioms of the
+multiple and to the transcendental constitution of objects and relations"
+(p. 360). Badiou's candidate is the **site**: a multiple that, for an
+instant, counts among its own elements.
+
+> "In what concerns the thinking of its pure being, a site is simply a
+> multiple to which it happens that it is an element of itself." (p. 366)
+
+His running examples are March 18, 1871, the day the people of Paris stopped
+the army from seizing the National Guard's cannons, which became the first
+day of the Paris Commune; and the love of Julie and Saint-Preux in
+Rousseau's *The New Heloise*. In each case something appears that is
+also the support of its own appearing: "March 18" names a day and, at the
+same time, a new political capacity that the day itself brings forth.
+
+The site is only the ontological half. How much change a site produces
+depends on how intensely it exists and on what it makes exist. Badiou
+grades it in three steps (pp. 372–377, formal version pp. 391–394):
+
+- A **fact** is a site whose existence is not maximal: "We will call fact a
+  site whose intensity of existence is not maximal" (p. 372). The Central
+  Committee's last manifesto of May 23, 1871, posted on a few walls during
+  the massacres, is his example: a genuine site, but existentially weak.
+- A **singularity** is a site that exists maximally, `EA = M` (p. 372).
+- A singularity is **strong**, an **event**, when its consequences also
+  exist maximally. Badiou measures this by its effect on the *proper
+  inexistent* `ØA` of the object (Book IV), the element that exists to
+  degree zero. For the Commune, these are the workers, who were politically
+  nothing on March 17 and governed Paris on March 19:
+
+> "We will say that this site is a 'strong singularity' or an 'event' if
+> the value of the entailment of the (nil) value of its proper inexistent by
+> the (maximal) value of the site is itself maximal." (p. 377)
+
+Formally (p. 394), using Book II's dependence `p ⇒ q`, the envelope of all
+`t` with `p ∩ t ≤ q`:
+
+> "we call event the appearance/disappearance of the site A provided that
+> this site is a singularity, that is EA = M, which really affects the
+> proper inexistent of the object, that is (EA ⇒ EØA) = M." (p. 394)
+
+The consequence of an event is that the inexistent comes to exist
+absolutely ("We have been nought, we shall be all", p. 394). Because every
+object must still have a proper inexistent, Badiou concludes that something
+else must die:
+
+> "it is necessary that another element of A, whose value of existence was
+> p, with p ≠ µ, comes to occupy the position of the inexistent." (p. 395)
+
+He sums this up as "The opening of a space of creation requires
+destruction" (p. 396), and collects everything in a *Table of the forms of
+change* (p. 395):
+
+| Change | Is A a site? | `EA` | `EA ⇒ EØA` |
+|--------|--------------|------|-------------|
+| Modification | no | not evaluated | no value |
+| Fact | yes | `p < M` | `¬p` |
+| Weak singularity | yes | `M` | `µ` |
+| Strong singularity (event) | yes | `M` | `M` (subversion of the rule) |
+
+Badiou also warns that the formal exposition of Book V has a different
+status from that of Books II–IV. It is "a kind of recapitulation, or
+non-interpretable summary, of the conceptual exposition" (p. 390), not a
+deductive theory. That makes it all the more interesting to see which of
+its claims are in fact theorems.
+
+### 10.2 The site cannot be formalized literally
+
+`BookV/Site.lean` works in Mathlib's `ZFSet`, a model of ZFC inside Lean.
+
+- `no_site`: no set belongs to itself. This is Badiou's own point: "The
+  notation A ∈ A is that of an ontological (mathematical) impossibility"
+  (p. 391).
+- `no_evental_multiple`: the matheme of the event from *Being and Event*,
+  `e = {x ∈ X} ∪ {e}`, has no solution in ZF.
+- `site_not_stable`: the only way to put `A` among its own elements is to
+  pass to the new set `A ∪ {A}`, which is never `A`. This is a precise
+  version of "Self-belonging annuls itself as soon as it is forced"
+  (p. 391).
+
+Lean's own type theory, like ZF, has no self-membership. So in the rest of
+the formalization a site is an object `(A, Id)` with a designated element
+`s : A` that plays the role of `A` among its own elements. Nothing in Book
+V's formal reasoning uses more than this: every formula is about the single
+degree `EA = Id(s, s)`.
+
+### 10.3 The table, inside one world
+
+`BookV/Change.lean` defines consequence between elements
+(`conseq x y := Ex ⇒ Ey`, p. 370), *real affection*
+(`ReallyAffects x y :↔ (Ex ⇒ Ey) = M`, p. 392), modification, fact,
+singularity and strong singularity, and checks every line of the table.
+
+- `reallyAffects_iff`: real affection is just `Ex ≤ Ey`. It is reflexive
+  and transitive.
+- `registersModification_of_E_ne_top`: any element that does not exist
+  maximally registers a modification with every other element. This is the
+  formal content of "modification = objectivation" (p. 391).
+- `sublationValue_eq_compl`: for the inexistent, `EA ⇒ EØA = ¬EA` for any
+  site. The rows of the table are instances: `table_fact` gives `¬p`
+  (footnote *), `table_singularity` gives `µ` (footnote **).
+- `fact_affects_iff`: a fact of degree `p` really affects exactly the
+  elements with `Ex ≥ p` ("a simple fact only really affects those beings
+  whose intensity of existence is superior to its own", p. 392).
+- `singularity_affects_iff`: a singularity really affects exactly the
+  elements that exist maximally (p. 393).
+- `no_strong_singularity`: inside one indexing, a strong singularity
+  forces `M = µ`, so in any nontrivial transcendental there is none
+  (`not_isStrongSingularity`).
+
+All of this is correct, and the last item is something Badiou says himself:
+"If A is a singularity—and not just a fact—the equation is also formally
+impossible. But in this case, it may be that the existential power of the
+singularity subverts the regime of the possible" (p. 393).
+
+**Finding 12: inside one world, every singularity is weak.** Badiou
+defines a weak singularity as one "that leaves unchanged the logical law
+'(EA ⇒ Ex) = M if and only if Ex = M'" (p. 393). `singularity_affects_iff`
+shows that *every* singularity satisfies this law, because it is a law of
+Heyting algebras. So the distinction between weak and strong cannot be drawn
+inside a single transcendental indexing. Badiou is aware that the event is
+"formally impossible", but the table presents strong singularity as a fourth
+row on a par with the others. For it to be a definition rather than a
+contradiction, the formal exposition needs a second state of the world,
+which Badiou describes in words ("logic takes back its rights", p. 394) but
+never writes down. Section 10.4 supplies it.
+
+**Finding 13: a fact must have nonzero existence.** Badiou defines a fact
+by `EA = p` with `p ≠ M` (p. 392). That allows `p = µ`, and then
+`EA ⇒ EØA = µ ⇒ µ = M`: a nil "fact" sublates the inexistent
+(`nil_site_sublates`). Badiou excludes this case in prose ("contrary to the
+hypothesis (existence of a site)", p. 393), and `fact_not_sublates` proves
+his claim once `EA ≠ µ` is assumed. The definition should read
+`µ < p < M`.
+
+**Finding 14: the third column separates facts from weak singularities only
+in Boolean worlds.** In a Boolean transcendental, `¬p ≠ µ` whenever
+`p ≠ M`, so the value `EA ⇒ EØA` tells a fact from a singularity. But in
+a linearly ordered transcendental, such as a scale of degrees in `[0, 1]`,
+every nonzero degree has reverse `µ` (`compl_eq_bot_of_ne_bot`), so a fact
+and a weak singularity have the same value `µ` (`table_fact_linear`). The
+classification rests entirely on `EA`. This is not an error, since Badiou
+classifies by `EA` first, but the table suggests that the third column adds
+information it does not add in general.
+
+### 10.4 The event as a passage between two indexings
+
+`BookV/Event.lean` makes the second state explicit. A `Change` of `A`
+consists of two indexings of the same multiple on the same transcendental,
+`before` (the world at the flash of the site) and `after` (once the site has
+vanished), together with the site `s` and the inexistent `Ø` of `before`.
+The sublation equation compares the site's existence at the flash with the
+inexistent's existence afterwards: `E_before(s) ⇒ E_after(Ø) = M`. This is
+our reading, not Badiou's text, and the code marks it with a NOTE. It is
+the reading that his own prose suggests: "The inexistent was
+transcendentally evaluated by the minimum; it is now, in its post-evental
+figure, evaluated by the maximum" (p. 394).
+
+With this reading the theory becomes consistent, and most of Badiou's
+claims become theorems.
+
+- `IsEvent.absolutizes` and `isEvent_iff`: an event is exactly a singularity
+  after which the inexistent exists maximally. This is "the existential
+  absolutization of the inexistent" (p. 394).
+- `IsEvent.exists_new_inexistent`: if the world after the event obeys the
+  postulate of materialism, some *other* element is now inexistent, and it
+  is absolutely different from everything, `Id(δ, x) = µ` for every `x`.
+  This is Badiou's "there where existence now stands, the inexistent must
+  return" (p. 378) and his computation on pp. 395–396.
+- `IsEvent.destruction`: if, in addition, `Ø` was the *only* element of
+  existence `µ` before the event, then some element dies: it passes from
+  `Eδ = p ≠ µ` to `Eδ = µ`. `IsEvent.not_enrichment` restates this as
+  "creation requires destruction": no event leaves every element at least as
+  existent as before.
+- `Swap.isEvent`: events exist. With `A = {Ø, s}` and the two-valued
+  transcendental, take `s` existing and `Ø` inexistent before, and the
+  reverse after. Both indexings satisfy the postulate, and the change is an
+  event. So, unlike the one-world reading, the two-indexing reading is
+  consistent.
+
+Two further claims do not survive.
+
+**Finding 15: destruction needs a unique inexistent, and Book IV does not
+supply one.** The argument on p. 395 assumes that, before the event, `ØA`
+was the only element with existence `µ`. Book IV proves only that all
+inexistents prescribe the same atom, and Finding 9 shows that there can be
+several. With several, the event need not destroy anything. `NoDeath`
+checks the example: `A = {Ø, Ø', s}`, where before the event `Ø` and `Ø'`
+both inexist (they are transcendentally identical but ontologically
+distinct), and after it `Ø` and `s` exist while `Ø'` inexists. Both
+indexings satisfy the postulate and the change is an event, yet
+`no_death` shows that no element passes from positive existence to `µ`.
+The element that "comes to occupy the position of the inexistent" already
+inexisted. This is the same element/atom conflation behind Findings 1, 4, 6,
+9 and 11, now with a philosophical cost: the link between creation and
+destruction, which Badiou presents as necessary, holds only under an
+assumption that his own Book IV cannot provide.
+
+Section 9.1 showed that the literal reading of the postulate (every atom is
+prescribed by *exactly one* element) makes the proper inexistent unique.
+`IsEvent.destruction_of_strict` confirms that on that reading the
+destruction claim is a theorem: if the world before the event obeys the
+strict postulate and the world after it obeys the ordinary one, some element
+that existed dies. So Finding 15 joins the pattern of Section 9.1: the strict
+reading rescues Badiou's uniqueness-dependent claims, at the price of
+contradicting p. 251.
+
+**Finding 16: what dies can be the site itself.** Even when the inexistent
+is unique, the formalism forces only *some* death, and in `Swap` the only
+element that dies is the site (`only_site_dies`). That fits Badiou's remark
+that the event "consumes its own power in this existential transfiguration"
+(p. 378), but not his examples of destruction, which strike something else:
+"the political subordination of the workers and the people" (p. 379).
+`IsEvent.destruction_beyond_site` gives the extra premise that makes the
+stronger claim true: if the site keeps some existence after the event, the
+element that dies is neither the site nor the inexistent. Unlike Finding 15,
+this one does not depend on how the postulate is read: both indexings in
+`Swap` satisfy the strict postulate (`Swap.before_strict`,
+`Swap.after_strict`).
+
+**An open door: partial sublation.** In the two-indexing reading, a fact of
+degree `p` satisfies the sublation equation as soon as the inexistent rises
+to at least `p` (`fact_partial_sublation`). Badiou rules this out by
+stipulation: a fact "behaves like a modification" (p. 393), so it is to be
+evaluated inside one indexing. The formalism suggests a graded family of
+changes between fact and event, measured by how far the inexistent rises,
+that Badiou's four-row table does not contain.
+
+### 10.5 Summary
+
+Badiou's own description of Book V's formalism is accurate: it is a
+summary rather than a theory. Once the event is read as a passage between
+two indexings, the summary becomes a small theory with real theorems: the
+absolutization of the inexistent, the return of the inexistent elsewhere,
+and the necessity of destruction. The last of these depends on the
+uniqueness of the proper inexistent, which fails, and even when it holds the
+destruction may be nothing more than the vanishing of the site.
+
+---
+
+## 11. Next steps
 
 1. **Formalize the remaining alternative readings** in the table above
    (the strict postulate is done; see §9.1).
@@ -624,3 +891,14 @@ claims true and contradicts p. 251. Lean now checks both branches.
 | Universal exposure | 345–352 | `graphApp`, `graph_materialist`, `universal` |
 | World as topos | 295 | `no_initial_object` |
 | Strict reading of the postulate | 250–251 | `StrictMaterialist`, `strict_initial` |
+| Site, `A ∈ A` impossible | 366, 391 | `BookV.no_site`, `no_evental_multiple`, `site_not_stable` |
+| Modification | 359, 390–391 | `BookV.RegistersModification` |
+| Consequence, real affection | 370, 392 | `BookV.conseq`, `BookV.ReallyAffects` |
+| Fact, singularity, strong singularity | 372, 392–394 | `BookV.IsFact`, `IsSingularity`, `IsStrongSingularity` |
+| Table of the forms of change | 395 | `sublationValue_eq_compl`, `table_fact`, `table_singularity` |
+| Strong singularity impossible in one world | 393–394 | `no_strong_singularity` |
+| Event as passage between indexings | 394 | `BookV.Change`, `Change.IsEvent`, `IsEvent.absolutizes` |
+| Destruction | 378–379, 395–396 | `IsEvent.destruction`, `IsEvent.not_enrichment` |
+| Event without death (counterexample) | — | `BookV.NoDeath.no_death` |
+| Only the site dies (example) | — | `BookV.Swap.only_site_dies` |
+| Destruction under the strict postulate | 395 | `IsEvent.destruction_of_strict` |

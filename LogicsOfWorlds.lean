@@ -6,3 +6,6 @@ import LogicsOfWorlds.Relation
 import LogicsOfWorlds.Worlds
 import LogicsOfWorlds.Topos
 import LogicsOfWorlds.Strict
+import LogicsOfWorlds.BookV.Site
+import LogicsOfWorlds.BookV.Change
+import LogicsOfWorlds.BookV.Event
