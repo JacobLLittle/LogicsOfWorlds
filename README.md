@@ -39,6 +39,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/WorldTopos.lean` | "A world is a Grothendieck topos": `World T ≌ Sheaf(T)`; the literal category is a topos under the strict postulate, not under the existence reading |
 | `LogicsOfWorlds/IndexedTopos.lean` | Badiou's note on p. 548: sets indexed with and without the postulate form the same topos; the Kronecker tactic as an isomorphism |
 | `LogicsOfWorlds/ToposPoints.lean` | Book VI points are the points of the topos (fiber functors on the site of territories); enough points; atonic worlds are toposes without points |
+| `LogicsOfWorlds/TruthValues.lean` | The object of truth values (subobject classifier) of a world is its transcendental: `Ω(p) = {q ≤ p}`; global truth values = `T`; "and" = conjunction; identity of truth values = mutual dependence |
 | `LogicsOfWorlds/BookI/Matheme.lean` | Book I mathemes as a formal language: the three figures, unconscious, bars, destinations |
 | `LogicsOfWorlds/BookI/Semantics.lean` | Book I in the Greater Logic: trace, body, present as predicate, negation of the trace |
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |
@@ -56,6 +57,7 @@ arXiv:1301.1203) mechanically.
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
 | `paper/notes/topos.md` | Topos write-up for the paper: the four readings of p. 295 |
 | `paper/notes/topos-points.md` | Write-up: Badiou's points are the points of the topos |
+| `paper/notes/truth-values.md` | Write-up: the world's object of truth values is its transcendental (p. 173) |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 

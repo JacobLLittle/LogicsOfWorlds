@@ -106,7 +106,7 @@
 ## Stretch
 - [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)
 - [x] Book VI points = points of the topos `Sh(T)`; enough points = Mathlib `HasEnoughPoints`; atonic worlds are toposes without points (`ToposPoints.lean`)
-- [ ] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`
+- [x] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`; global truth values = `T`; "and" = conjunction; identity of truth values = mutual dependence (`TruthValues.lean`)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -224,3 +224,14 @@
     the topos has enough points iff Badiou's points summarize the world
     (`SitePoint.hasEnoughPoints_iff`). The explicit atonic world is a
     Grothendieck topos without points (`Tree.site_isEmpty_point`).
+30. **The object of truth values of a world is its transcendental** (pp. 173,
+    175–176, 537). In the topos of a world, Mathlib's subobject classifier
+    (the sheaf of closed sieves) is the transcendental sheaf `p ↦ {q | q ≤ p}`
+    (`transcendentalIso`), truth is the maximum (`truth_comp_omegaIso`), and
+    the global truth values and the subobjects of `1` are exactly the degrees
+    of `T` (`globalTruthValues`, `subobjectTerminalEquiv`). The truth value of
+    membership is the largest degree of membership (`le_χ_iff`) and "and" is
+    conjunction (`χ_inter`). As a Badiou object it is the pairs `(p, q ≤ p)`
+    with `Id = p ∩ p' ∩ (q ⇒ q') ∩ (q' ⇒ q)` (`transcendentalSheaf_Id`); the
+    bare `(T, ⇔)` is not an object, since nothing in it inexists
+    (`dependenceAppearing_not_materialist`).
