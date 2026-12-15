@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 13.5, with pointers in Section 11.4 and Appendix A; page corrections applied (2026-12-15).*
+
 # Note for the editor: Badiou's points are the points of the topos (Books III and VI)
 
 File: `LogicsOfWorlds/ToposPoints.lean`, building on `FrameSite.lean` (the
