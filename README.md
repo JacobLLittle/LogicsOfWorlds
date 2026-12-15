@@ -53,6 +53,8 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookI/Traces.lean` | Traces of the truth procedures (art, science, love) |
 | `LogicsOfWorlds/BookI/Conditions.lean` | The five conditions for a truth (p. 490), independence, p. 491, "What is it to live?" |
 | `LogicsOfWorlds/BookI/TruthWorlds.lean` | Which worlds admit a truth: a point is treatable iff its non-maximal affirmations lie under one affirmed coatom; no truth without a coatom or with three coatoms; a finite world admits a truth iff it has an intermediate degree and at most two coatoms; a T₁ space's topology admits one iff the space has exactly two points; the grid `Fin 3 × Fin 3` admits one |
+| `LogicsOfWorlds/BookI/PoliticalTrace.lean` | The political trace (pp. 69–72) read with forcing: the conditions of a forcing poset as a transcendental, `⇒` is the forcing relation, points are filters and generic points are extensions, errancy, Cohen's measure fixed from the empty condition, Cantor and König, the atonic shadow |
+| `LogicsOfWorlds/BookI/Resurrection.lean` | Resurrection (pp. 62–67): carrying points along changes of world, the criterion, a two-place world whose truth no three-place world can hold (p. 66 fails), the occultation cycle, generic parts are not named |
 | `BeingAndEvent/Void.lean` | *Being and Event* Med. 3–5: the void, separation, no set of all sets |
 | `BeingAndEvent/Excess.lean` | Med. 7–8, 26: belonging/inclusion, point of excess, Cantor, König, Easton's constraints |
 | `BeingAndEvent/Nature.lean` | Med. 11–15: natural multiples are ordinals; "Nature does not exist"; limit ordinals |
@@ -75,6 +77,7 @@ arXiv:1301.1203) mechanically.
 | `paper/notes/forcing-cohen-any-cardinal.md` | Write-up: Cohen's theorem for every cardinal, the cardinals of the extension, and two slips in Meditation 36's summary |
 | `paper/notes/constructible.md` | Write-up: the constructible universe (Meditations 27–29, Appendix 4) claim by claim; "the classic sets of active mathematics are all constructible" (p. 303) is not a theorem |
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
+| `paper/notes/book1-resurrection-and-political-trace.md` | Write-up: resurrection and the political trace of Book I, read with forcing; `⇒` is forcing, the choice of conditions fixes the measure, and a change of logic alone suspends a truth |
 | `paper/notes/topos.md` | Topos write-up for the paper: the four readings of p. 295 |
 | `paper/notes/topos-points.md` | Write-up: Badiou's points are the points of the topos |
 | `paper/notes/truth-values.md` | Write-up: the world's object of truth values is its transcendental (p. 173) |

@@ -66,8 +66,9 @@ point, `x ↦ x ∘ g` (`carry`). Carrying is functorial (`carry_comp`): this is
    by an *act*: its logic is enough.
 5. **Naming** (`generic_not_named`): a generic part is never an element of the situation
    it is generic for, so a truth is generic only for a world that does not name it. In the
-   extension it is named (`Subject.embedG_mem_Gdot_iff`). Occultation by a transcendent
-   Name (the City, God, the Race) and genericity pull in opposite directions.
+   extension it is named (`Subject.embedG_mem_Gdot_iff`). Occultation by "a full and pure
+   transcendent Body ... (City, God, Race...)" (pp. 59–60) and genericity pull in opposite
+   directions.
 -/
 
 open FirstOrder FirstOrder.Language
