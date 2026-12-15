@@ -29,6 +29,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookVI/Tensed.lean` | Book VI: every infinite complete chain is tensed |
 | `LogicsOfWorlds/BookVI/Atonic.lean` | Book VI: an explicit atonic classical world (regular degrees of the binary tree) |
 | `LogicsOfWorlds/BookVI/Spatial.lean` | Book VI: when points summarize a world (enough points); classical point spaces are discrete |
+| `LogicsOfWorlds/Inaccessible.lean` | Statement 40 is false on Badiou's own definition of "inaccessible": a closed world `H` with ℶ_ω < \|H\| ≤ 2^ℶ_ω |
 | `LogicsOfWorlds/Audit.lean` | Fidelity audit: Badiou's own "inaccessible", formula 8 inside an event, the Kronecker note |
 | `LogicsOfWorlds/BookVI/Bodies.lean` | Book VI points plugged into Book VII bodies; no body treats a point in an atonic world |
 | `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
@@ -36,6 +37,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/Completion.lean` | Every sheaf on T comes from a materialist object (Fourman–Scott completion) |
 | `LogicsOfWorlds/FrameSite.lean` | The transcendental as a site: territories are the canonical Grothendieck topology on T |
 | `LogicsOfWorlds/WorldTopos.lean` | "A world is a Grothendieck topos": `World T ≌ Sheaf(T)`; the literal category is a topos under the strict postulate, not under the existence reading |
+| `LogicsOfWorlds/IndexedTopos.lean` | Badiou's note on p. 548: sets indexed with and without the postulate form the same topos; the Kronecker tactic as an isomorphism |
 | `LogicsOfWorlds/BookI/Matheme.lean` | Book I mathemes as a formal language: the three figures, unconscious, bars, destinations |
 | `LogicsOfWorlds/BookI/Semantics.lean` | Book I in the Greater Logic: trace, body, present as predicate, negation of the trace |
 | `LogicsOfWorlds/BookI/Present.lean` | The present as treated points; treatment depends only on the transcendental |

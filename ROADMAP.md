@@ -46,6 +46,7 @@
 - [x] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology (`WorldTopos.lean`: `World.equivSheaf`, `world_isGrothendieckTopos`)
 - [x] Badiou's category exactly as defined: a topos under the strict postulate, not under the existence reading (`StrictWorld.isGrothendieckTopos`, `LitWorld.not_isGrothendieckTopos`)
 - [x] Initial object and subobject classifier of a world; the "category of all the sheaves" of p. 295 is all of `Sh(T)` (`atomSheaves_isGrothendieckTopos`)
+- [x] Badiou's note on p. 548: sets indexed with and without the postulate form the same topos; the Kronecker tactic is an isomorphism there (`IndexedTopos.lean`)
 
 ## Milestone 9: Book VII (bodies) (done)
 - [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
@@ -100,7 +101,7 @@
 - [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
 - [x] Formula 8 counterexample arises from a genuine event with a strict before-state
 - [x] p. 295 names the category of sheaves: Finding 11 reclassified; Badiou's Kronecker note (pp. 546–548) checked
-- [ ] Formalize the closed world `H` whose cardinality is not a strong limit (Statement 40 on Badiou's definition)
+- [x] Closed world `H` with ℶ_ω < |H| ≤ 2^ℶ_ω: Statement 40 false on Badiou's own definition (`Inaccessible.lean`), Finding 7 restored with a new witness
 
 ## Stretch
 - [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)
@@ -190,21 +191,27 @@
     under p. 251's reading (`LitWorld.not_isGrothendieckTopos`). The
     category of the atom sheaves themselves is all of `Sh(T)`
     (`atomSheaves_isGrothendieckTopos`).
-24. **Being and Event: void-foundation does not characterize ordinals** (p.
+24. **The postulate of materialism does not change the topos** (note,
+    p. 548). Forgetting the postulate is an equivalence
+    `World T ≌ IndexedSet T` (`World.equivIndexed`); Badiou's Kronecker
+    tactic `A ↦ A*` adds one inexistent, which is an isomorphism in the topos
+    (`IndexedSet.kroneckerIso`), though only `A*` is materialist. So being
+    materialist is not invariant under isomorphism of the topos.
+25. **Being and Event: void-foundation does not characterize ordinals** (p.
     189). `{∅, 2}` is founded by the void alone at every depth and is not an
     ordinal (`BeingAndEvent.voidFoundedNonNatural_spec`). The p. 175
     definition of a site also admits `∅`, which would make every ordinal
     historical; Badiou repairs this on p. 189, and with the repair "nature has
     no sites" is proved (`not_historical_of_natural`).
-25. **Being and Event: Badiou's statement of Easton is too narrow** (pp.
+26. **Being and Event: Badiou's statement of Easton is too narrow** (pp.
     279–280). He requires `|p(λ)|` to be a successor; the real constraint is
     König's `cf(2^λ) > λ`. `ℵ_(ω₁)` is a limit cardinal that passes every ZFC
     constraint (`aleph_omega_one_not_succ`, `aleph_omega_one_meets_koenig`),
     so the errancy of the state is wider than he says. `2^ℵ₀ ≠ ℵ_ω` is proved.
-26. **Being and Event: "∅ belongs to every correct set" is false for the
+27. **Being and Event: "∅ belongs to every correct set" is false for the
     empty correct part** (p. 366); true for non-empty ones and so for generic
     parts (`isCorrect_empty`, `IsCorrect.bot_mem`, `IsGeneric.nonempty`).
-27. **Being and Event: the point of excess does not use foundation** (pp.
+28. **Being and Event: the point of excess does not use foundation** (pp.
     84–85). Badiou's Russell-style proof needs only separation, so the excess
     of the state over the situation holds even where self-belonging events
     exist; under foundation the excess is just `α ∉ α`
