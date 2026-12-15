@@ -33,3 +33,4 @@ import LogicsOfWorlds.ToposPoints
 import LogicsOfWorlds.TruthValues
 import LogicsOfWorlds.WorldLogic
 import LogicsOfWorlds.WorldQuantifiers
+import LogicsOfWorlds.WorldFormulas
