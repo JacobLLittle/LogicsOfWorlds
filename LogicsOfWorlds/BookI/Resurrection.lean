@@ -251,7 +251,7 @@ section Naming
 variable {M : Type*} [L_ZFC.Structure M] [M ⊨ ZFC] {ℙ : ForcingPoset M}
 
 /-- **A generic part is never named by the situation.** Under Badiou's principle of choice
-(p. 364: every condition is dominated by two incompatible ones), no generic part is an
+(p. 365: every condition is dominated by two incompatible ones), no generic part is an
 element of the situation `M`: its complement among the conditions would be a dense set of
 `M` that it fails to meet. A truth is generic only for a world that does not name it. In the
 extension it is named, by the canonical name of the generic part

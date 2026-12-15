@@ -1,6 +1,8 @@
 import BeingAndEvent.Subject
 import LogicsOfWorlds.BookI.Semantics
+import LogicsOfWorlds.Object
 import LogicsOfWorlds.BookVI.Points
+import LogicsOfWorlds.BookVI.Atonic
 import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 /-!
@@ -22,7 +24,8 @@ errant measure:
 The mathematics behind "errant" is the excess of the state over the situation
 and Cohen's theorem (*Being and Event*, Meditation 36), formalized in
 `BeingAndEvent/Subject.lean`. The formula `ε ⇒ …` is written with the `⇒` of
-the Greater Logic, the dependence `p ⇒ q = M ↔ p ≤ q` (Book V, p. 392). This file
+the Greater Logic, the dependence `p ⇒ q = Σ{t | p ∩ t ≤ q}` (Book II, p. 171), for which
+`p ⇒ q = M ↔ p ≤ q` (pp. 171–172; used for the trace on p. 392). This file
 reads the two together.
 
 ## The world of conditions
@@ -36,6 +39,11 @@ Greater Logic's connectives on the nose:
 
 * `value_imp`: `value (φ ⟹ ψ) = value φ ⇨ value ψ` (dependence);
 * `value_falsum`, `value_not`: `value ⊥ = µ`, `value ∼φ = (value φ)ᶜ` (the reverse);
+* `value_all`: `value ∀xφ` is the meet of the values of the instances over the `ℙ`-names;
+* `value_equal`, `nameEq_comm`, `nameEq_trans`, `nameEq_self`: the value of an equation between
+  names is a symmetric, transitive indexing, and every name exists to the maximal degree, so
+  the names form an object of the world (`namesAppearing`, Book II) with no proper
+  inexistent;
 * `value_eq_top_iff`: `value φ = M` exactly when `∅` (the empty condition, `ℙ.one`)
   forces `φ`, i.e. when `φ` is veridical in every generic extension.
 
@@ -46,24 +54,32 @@ Greater Logic's connectives on the nose:
    `ε` forces `φ`. After the event (a generic part containing `ε`), `φ` is veridical
    in the extension (`veridical_of_trace`).
 2. **Points are filters, truths are generic points.** Every filter of conditions is a
-   point of the world (`filterPoint`; Book VI, p. 438). The generic one decides each
+   point of the world (`filterPoint`; Book VI, p. 439). The generic one decides each
    sentence as the extension does (`filterPoint_value`, the truth lemma): the event
    passes from the world of conditions to a point of it.
 3. **Errancy** (`errant_iff`): a sentence has a value strictly between `µ` and `M`
    exactly when some condition forces it and some condition forces its negation. This
    is the "aleatory" third case of p. 414 (`Subject.forceable_not_forced_iff`).
-4. **Cohen's conditions fix the measure from the empty trace** (`cohen_value_not_CH`,
+4. **The classical shadow** (`value_isRegular`, `regular_world_atonic`,
+   `generic_point_not_a_statement_point`): every value of a statement is a *regular* degree
+   (forcing is dense: a statement forced densely is forced), so the statements of the
+   situation live in the classical transcendental of regular degrees, the Cohen algebra of
+   `Atonic.lean`. Under Badiou's principle of choice that classical world has no point at
+   all, while the world of conditions has the generic point: a truth is a point of the
+   world of *information*, never of the world of *statements*.
+5. **Cohen's conditions fix the measure from the empty trace** (`cohen_value_not_CH`,
    `cohenAt_value_not_CH`, `cohen_value_CH`): in the world of Cohen's conditions the
    statement "the state of `ω₀` is bigger than `ℵ₁`" has value `M`, and its negation
    has value `µ`. Every trace, even `∅`, implies it (`cohen_trace_fixes_measure`). So
-   the generic truth does not fix the measure, the **site** does. Errancy is between
-   sites over the same situation (`sites_differ`).
-5. **Errant is not unconstrained** (`measure_cofinality`, `measure_ne_aleph_omega`):
+   the generic truth does not fix the measure, the **choice of conditions** (the forcing
+   notion) does. Errancy is between choices of conditions over the same situation
+   (`forcing_notions_differ`).
+6. **Errant is not unconstrained** (`measure_cofinality`, `measure_ne_aleph_omega`):
    the measure of the state of an infinite presentation exceeds the presentation
    (Cantor) and has cofinality above it (König), so it can never be `ℵ_ω` for a
    countable `A`. And for a finite presentation it is the finite number `2ⁿ`
    (`finite_measure`): there is nothing to fix.
-6. **Across an event** (`trace_imp_before`, `trace_imp_after`): with Book V's trace
+7. **Across an event** (`trace_imp_before`, `trace_imp_after`): with Book V's trace
    (`Eε = µ` before, `Eε = M` after), `ε ⇒ X` is vacuously `M` before the event, and
    after it is worth exactly `X`: the political trace adds nothing to the measure
    statement beyond its truth after the event.
@@ -166,6 +182,53 @@ theorem value_eq_top_iff {n : ℕ} {φ : L_ZFC.BoundedFormula Empty n} {xs : Fin
     refine SetLike.ext fun p => ?_
     exact ⟨fun _ => trivial, fun _ => forces_le ℙ (ple_one ℙ p.property) h⟩
 
+/-! ## Quantifiers, equality, and the names as an object of the world -/
+
+/-- **The universal quantifier is the infimum of its instances**, taken over the `ℙ`-names: the
+quantifier of the Greater Logic as the meet of the values of the instances. -/
+theorem value_all {n : ℕ} (φ : L_ZFC.BoundedFormula Empty (n + 1)) (xs : Fin n → M) :
+    value ℙ φ.all xs = ⨅ σ : {σ : M // IsPName ℙ σ}, value ℙ φ (Fin.snoc xs σ.val) := by
+  refine SetLike.ext fun p => ?_
+  rw [LowerSet.mem_iInf_iff]
+  exact ⟨fun h σ => h.2 σ.val σ.property, fun h => ⟨p.property, fun σ hσ => h ⟨σ, hσ⟩⟩⟩
+
+variable (ℙ) in
+/-- The value of the equation `σ = τ` between two names: the conditions that force it. -/
+def nameEq (σ τ : M) : LowerSet (Cond ℙ) where
+  carrier := {p | ForcesEq ℙ p.val σ τ}
+  lower' := fun _ _ hba ha => forcesEq_le ℙ hba ha
+
+/-- An equation of the language has the value `nameEq` of the two names it names. -/
+theorem value_equal {n : ℕ} (t₁ t₂ : L_ZFC.Term (Empty ⊕ Fin n)) (xs : Fin n → M) :
+    value ℙ (BoundedFormula.equal t₁ t₂) xs = nameEq ℙ (xs (termIdx t₁)) (xs (termIdx t₂)) :=
+  SetLike.ext fun _ => Iff.rfl
+
+/-- Ax. Id.1 (p. 243): the value of an equation is symmetric. -/
+theorem nameEq_comm (σ τ : M) : nameEq ℙ σ τ = nameEq ℙ τ σ :=
+  SetLike.ext fun _ => ⟨forcesEq_symm ℙ, forcesEq_symm ℙ⟩
+
+/-- Ax. Id.2 (p. 243): the value of an equation is transitive. -/
+theorem nameEq_trans (σ τ ρ : M) : nameEq ℙ σ τ ⊓ nameEq ℙ τ ρ ≤ nameEq ℙ σ ρ :=
+  fun _ h => forcesEq_trans ℙ (LowerSet.mem_inf_iff.1 h).1 (LowerSet.mem_inf_iff.1 h).2
+
+/-- **Every name exists to the maximal degree**: every condition forces `σ = σ`. -/
+theorem nameEq_self {σ : M} (hσ : IsPName ℙ σ) : nameEq ℙ σ σ = ⊤ :=
+  SetLike.ext fun p => ⟨fun _ => trivial, fun _ => forcesEq_refl ℙ p.property hσ⟩
+
+variable (ℙ) in
+/-- **The names form an object of the world of conditions** (Book II): a multiple indexed on the
+transcendental by the value of equality. -/
+def namesAppearing : Appearing (LowerSet (Cond ℙ)) {σ : M // IsPName ℙ σ} where
+  Id σ τ := nameEq ℙ σ.val τ.val
+  symm σ τ := nameEq_comm σ.val τ.val
+  trans σ τ ρ := nameEq_trans σ.val τ.val ρ.val
+
+/-- **No proper inexistent among the names**: every degree of existence is maximal. So the
+quantifier clause of p. 181, "for all" as a meet over the elements without an existence guard
+(whose failure is Finding 40), is harmless here. -/
+theorem namesAppearing_E (σ : {σ : M // IsPName ℙ σ}) : (namesAppearing ℙ).E σ = ⊤ :=
+  nameEq_self σ.property
+
 /-! ## Points of the world of conditions: filters -/
 
 variable (ℙ)
@@ -183,7 +246,7 @@ variable {ℙ}
 theorem isFilter_of_generic {G : Set M} (hG : IsGenericFilter ℙ G) : IsFilter ℙ G :=
   ⟨hG.sub_P, hG.nonempty, hG.upward, hG.compat⟩
 
-/-- **Every filter of conditions is a point of the world of conditions** (Book VI, p. 438): a
+/-- **Every filter of conditions is a point of the world of conditions** (Book VI, p. 439): a
 lower set is affirmed when the filter meets it. Genericity is not needed for this; it is what
 makes the point *decide* the statements of the ground situation (`filterPoint_value`). -/
 def filterPoint {G : Set M} (hG : IsFilter ℙ G) : BookVI.Point (LowerSet (Cond ℙ)) where
@@ -276,6 +339,67 @@ theorem errant_iff (φ : L_ZFC.Sentence) :
       have : ε' ∈ value ℙ φ Fin.elim0 := hall ▸ trivial
       exact not_forces_and_forces_not ℙ ⟨this, hε'⟩
 
+/-! ## The classical shadow: the world of statements is atonic -/
+
+/-- **Every value of a formula is a regular degree** (`¬¬U = U`): forcing is dense, so a
+statement forced densely below a condition is forced by it. The classical logic of the
+generic extension is carried by the regular degrees of the world of conditions. -/
+theorem value_isRegular {n : ℕ} (φ : L_ZFC.BoundedFormula Empty n) (xs : Fin n → M)
+    (hxs : ∀ i, IsPName ℙ (xs i)) : Heyting.IsRegular (value ℙ φ xs) := by
+  refine le_antisymm (fun p hp => ?_) le_compl_compl
+  have hp' : p ∈ (value ℙ φ xs)ᶜᶜ := hp
+  rw [mem_compl_iff] at hp'
+  refine forces_dense ℙ p.property hxs fun q hq => ?_
+  let qc : Cond ℙ := ⟨q, ple_mem_left ℙ hq⟩
+  have hq' := hp' qc hq
+  rw [mem_compl_iff] at hq'
+  push Not at hq'
+  obtain ⟨r, hrq, hr⟩ := hq'
+  exact ⟨r.val, hrq, hr⟩
+
+/-- Under Badiou's principle of choice every nonzero degree of the world of conditions contains
+two disjoint nonzero degrees: two incompatible extensions of one of its conditions. -/
+theorem split_of_choice (hP : ChoicePrincipleM ℙ) (a : LowerSet (Cond ℙ)) (ha : a ≠ ⊥) :
+    ∃ c d : LowerSet (Cond ℙ), c ≠ ⊥ ∧ d ≠ ⊥ ∧ c ≤ a ∧ d ≤ a ∧ c ⊓ d = ⊥ := by
+  obtain ⟨p, hp⟩ : ∃ p : Cond ℙ, p ∈ a := by
+    by_contra h
+    push Not at h
+    exact ha (bot_unique fun p hp => h p hp)
+  obtain ⟨q, r, hq, hr, hqr⟩ := hP p.val p.property
+  have hqP : q ∈ₘ ℙ.P := ple_mem_left ℙ hq
+  have hrP : r ∈ₘ ℙ.P := ple_mem_left ℙ hr
+  let qc : Cond ℙ := ⟨q, hqP⟩
+  let rc : Cond ℙ := ⟨r, hrP⟩
+  refine ⟨LowerSet.Iic qc, LowerSet.Iic rc, ?_, ?_, ?_, ?_, ?_⟩
+  · intro h
+    have : qc ∈ (⊥ : LowerSet (Cond ℙ)) := h ▸ LowerSet.mem_Iic_iff.2 le_rfl
+    exact this
+  · intro h
+    have : rc ∈ (⊥ : LowerSet (Cond ℙ)) := h ▸ LowerSet.mem_Iic_iff.2 le_rfl
+    exact this
+  · exact LowerSet.Iic_le.2 (a.lower hq hp)
+  · exact LowerSet.Iic_le.2 (a.lower hr hp)
+  · refine bot_unique fun s hs => ?_
+    obtain ⟨h1, h2⟩ := LowerSet.mem_inf_iff.1 hs
+    exact hqr ⟨s.val, s.property, LowerSet.mem_Iic_iff.1 h1, LowerSet.mem_Iic_iff.1 h2⟩
+
+/-- **The world of statements is atonic.** Under Badiou's principle of choice the classical
+transcendental of regular degrees of the world of conditions (the Cohen algebra, in which every
+statement takes its value) has no point at all (Book VI, p. 444). -/
+theorem regular_world_atonic (hP : ChoicePrincipleM ℙ) :
+    IsEmpty (BookVI.Point (Heyting.Regular (LowerSet (Cond ℙ)))) :=
+  BookVI.regular_atonic (split_of_choice hP)
+
+/-- **A truth is a point of the world of conditions, never of the world of statements.** The
+generic part is a point of the intuitionistic transcendental of conditions; the classical world
+in which the statements of the situation take their values has none. (`Atonic.lean` shows the
+same for the binary tree: `Tree.classicization_kills_points`.) -/
+theorem generic_point_not_a_statement_point (hP : ChoicePrincipleM ℙ) {G : Set M}
+    (hG : IsGenericFilter ℙ G) :
+    Nonempty (BookVI.Point (LowerSet (Cond ℙ))) ∧
+      IsEmpty (BookVI.Point (Heyting.Regular (LowerSet (Cond ℙ)))) :=
+  ⟨⟨filterPoint (isFilter_of_generic hG)⟩, regular_world_atonic hP⟩
+
 end World
 
 /-! ## Cohen's conditions fix the measure of the state at the empty trace -/
@@ -308,7 +432,8 @@ theorem cohenAt_value_not_CH {δ : M} (hδ : IsCardinalM δ) (hω₁δ : succCar
 
 /-- **The event fixes the measure, whatever its trace.** In Cohen's world, `ε ⇒ ¬CH` is
 maximally true for every condition `ε`, in particular for the empty condition: the
-measure is fixed by the *site* (the choice of conditions), before any truth is produced. -/
+measure is fixed by the *choice of conditions* (the forcing notion), before any truth is
+produced. -/
 theorem cohen_trace_fixes_measure (ε : Cond (cohenPoset M)) :
     (LowerSet.Iic ε ⇨ value (cohenPoset M) (∼CH_sentence) Fin.elim0) = ⊤ := by
   rw [cohen_value_not_CH, himp_top]
@@ -318,10 +443,10 @@ theorem cohen_point_fixes_measure {G : Set M} (hG : IsGenericFilter (cohenPoset 
     (filterPoint (isFilter_of_generic hG)).φ (value (cohenPoset M) (∼CH_sentence) Fin.elim0) :=
   (filterPoint_value hG _).2 (cohen_models_not_CH hG)
 
-/-- **Errancy is between sites over one situation.** A denumerable situation in which the
-continuum hypothesis holds (the constructible universe of a countable model) has a site,
-Cohen's conditions, whose world forces its negation from the empty trace. -/
-theorem sites_differ :
+/-- **Errancy is between choices of conditions over one situation.** A denumerable situation
+in which the continuum hypothesis holds (the constructible universe of a countable model) has
+a choice of conditions, Cohen's, whose world forces its negation from the empty trace. -/
+theorem forcing_notions_differ :
     ∃ (N : Type) (_ : L_ZFC.Structure N) (_ : N ⊨ ZFC) (_ : Countable N),
       N ⊨ CH_sentence ∧ value (cohenPoset N) (∼CH_sentence) Fin.elim0 = ⊤ := by
   obtain ⟨M, _, _, _, hM⟩ := exists_countable_ZFC_model
