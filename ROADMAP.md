@@ -61,6 +61,13 @@
 - [x] An explicit atonic classical world: regular degrees of the binary tree (`BookVI/Atonic.lean`); classicization kills the tree's points
 - [x] Enough points: atonic worlds never; chains and the tree do; a classical world does iff atomic, and then it is `P(points)` with discrete point space (`BookVI/Spatial.lean`)
 
+## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
+- [x] Every core definition compared with the text; counterexamples satisfy the full axioms
+- [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
+- [x] Formula 8 counterexample arises from a genuine event with a strict before-state
+- [x] p. 295 names the category of sheaves: Finding 11 reclassified; Badiou's Kronecker note (pp. 546–548) checked
+- [ ] Formalize the closed world `H` whose cardinality is not a strong limit (Statement 40 on Badiou's definition)
+
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
