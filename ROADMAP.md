@@ -19,10 +19,10 @@
 - [x] Complete form of the onto-logy of worlds: existence, envelope, uniqueness up to atoms
 - [x] Counterexample: literal uniqueness ("only one element ε") is false
 
-## Milestone 5: The sheaf, done properly (done, elementary form)
+## Milestone 5: The sheaf, done properly (done)
 - [x] Atoms of extent p form a presheaf; sheaf condition with unique gluing; no postulate needed
 - [x] Postulate ⇔ every section comes from an element
-- [ ] Restate with Mathlib `CategoryTheory.Sites` (functor `Tᵒᵖ ⥤ Type`, canonical topology)
+- [x] Restate with Mathlib `CategoryTheory.Sites` (functor `Tᵒᵖ ⥤ Type`, canonical topology); territories are exactly the canonical topology (`FrameSite.lean`)
 
 ## Milestone 6: Book IV (done)
 - [x] Ontology of worlds: elements smaller than the world, worlds infinite, `V_(ω+ω)` counterexample to inaccessibility
@@ -39,11 +39,13 @@
 - [x] Destruction holds under the strict postulate; the swap survives it
 - [x] Partial sublation (facts raising the inexistent to degree p) as a graded notion (`BookV/Graded.lean`)
 - [x] Events that change the transcendental itself, not only the indexing (`BookV/Recast.lean`)
-## Milestone 8: The repaired topos claim
+## Milestone 8: The repaired topos claim (done)
 - [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
 - [x] One-point inexistent object is initial up to atoms
 - [x] Essential surjectivity: every sheaf on T comes from an object, and that object satisfies the postulate (`Completion.lean`)
-- [ ] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology
+- [x] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology (`WorldTopos.lean`: `World.equivSheaf`, `world_isGrothendieckTopos`)
+- [x] Badiou's category exactly as defined: a topos under the strict postulate, not under the existence reading (`StrictWorld.isGrothendieckTopos`, `LitWorld.not_isGrothendieckTopos`)
+- [x] Initial object and subobject classifier of a world; the "category of all the sheaves" of p. 295 is all of `Sh(T)` (`atomSheaves_isGrothendieckTopos`)
 
 ## Milestone 9: Book VII (bodies) (done)
 - [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
@@ -87,7 +89,9 @@
 - [x] Closed world `H` with ℶ_ω < |H| ≤ 2^ℶ_ω: Statement 40 false on Badiou's own definition (`Inaccessible.lean`), Finding 7 restored with a new witness
 
 ## Stretch
-- [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
+- [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)
+- [ ] Book VI points = points of the topos `Sh(T)`; atonic worlds are toposes without points
+- [ ] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -162,3 +166,13 @@
 22. **Under the strict postulate, Badiou's conditions 3–5 and "living"
     depend only on the transcendental** (`BookI.consequential_iff_of_strict`,
     `BookI.lives_iff_of_strict`).
+23. **"A world is a Grothendieck topos" (p. 295) is true on three of four
+    readings.** Badiou's territories are the canonical topology of `T`
+    (`frameTopology_eq_canonical`). Up to atoms, objects and relations form a
+    category equivalent to sheaves on `T` (`World.equivSheaf`,
+    `world_isGrothendieckTopos`). His category exactly as defined is a topos
+    under the "single a" reading of p. 250, where the strict postulate is
+    Fourman–Scott completeness (`StrictWorld.isGrothendieckTopos`), and not
+    under p. 251's reading (`LitWorld.not_isGrothendieckTopos`). The
+    category of the atom sheaves themselves is all of `Sh(T)`
+    (`atomSheaves_isGrothendieckTopos`).
