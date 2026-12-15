@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–48; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–49; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -251,6 +251,7 @@ following his own proof.
 | Scholium | Existence of the gluing element in the "complete form of the onto-logy of worlds"; Badiou's coherence condition is exactly the sheaf matching condition | pp. 289–295 |
 | Scholium | "A world … is a Grothendieck topos": the sheaves of atoms of a world's objects are all the sheaves on `T`, whose canonical topology has Badiou's territories as covers; objects and relations form a topos up to atoms, or literally under the strict postulate (the Fourman–Scott theorem) | pp. 294–295, 538, 548 |
 | Book III, Scholium | `Id(a, b)` is the truth value of `a = b` in the world's topos, for every `T`-set; `a = a` is `Ea`, existence is definable as `∃y (y = a)`, the law of identity `∀x (x = x)` is `M` though reflexivity fails, and Ax. α.1 holds for every formula (Section 11.8) | pp. 243–259 |
+| Book IV, Scholium | Relations between objects are exactly, up to atoms, the total functional predicates of the world's many-sorted logic; the converse direction is one use of the postulate on the target (Section 11.9) | pp. 301, 327–342 |
 | Notes | Badiou's "isomorphism" between the universes of sets indexed with and without the postulate of materialism holds, as an equivalence of categories; his Kronecker tactic is an isomorphism in that topos | pp. 546–548 |
 | Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism") | pp. 331–352 |
 | Book V | Every line of the Table of the forms of change; the absolutization of the inexistent; destruction under a unique inexistent | pp. 390–396 |
@@ -300,6 +301,7 @@ analysed in Section 16.
 | 6 | The onto-logical order `<` is only a preorder on elements. Badiou flags this himself. | 258–259 | Observation | Amphiboly (flagged) |
 | 8 | The sheaf structure Badiou attributes to objects exists for *every* `T`-set and needs no materialism. The postulate's content is that every section comes from an element. | 289–295 | Reframing | — |
 | 11 | "A world … is a Grothendieck topos" is true on the text's own wording (the category of sheaves, p. 295) once the sheaf of Finding 2 is repaired. For objects with Book IV relations as arrows it is false under the existence reading of the postulate (no initial object) and true under the strict reading or up to atoms. | 295, 548 | True on the text's wording; one of four readings fails | Amphiboly (that reading) |
+| 49 | Book IV's relations (p. 337) are exactly, up to atoms, the predicates on `A × B` that the world's logic counts as total and functional with value `M`; conservation of existence is totality, conservation of localization is automatic. The converse needs the postulate on the target ("resistance of matter", p. 336), and a counterexample shows it cannot be dropped. With the literal "for all" of p. 181 no predicate is total. | 301, 336–342 | Reframing | — |
 | 14 | In a non-Boolean world the table's last column gives `µ` for facts and weak singularities alike. | 395 | Observation | — |
 | 25 | Points summarize a world only if it has enough of them; a classical world has enough exactly when it is a power set, and its point space is always discrete, so "being in" and "being an element of" coincide there. | 414–415, 441 | Observation | — |
 
@@ -1158,7 +1160,10 @@ to do work: in the theory of the event, Badiou needs exactly one element to
 rise from nothing, and something else to take its place. The world's own
 logic adds a further precision (Section 11.5): of an inexistent element,
 every statement and its negation both take the value `µ`, so nothing at
-all can be said of it (`chiMap_val_of_bot`).
+all can be said of it (`chiMap_val_of_bot`). And the relations themselves
+are visible to that logic: up to atoms, they are exactly the predicates on
+`A × B` that the world counts, with the value `M`, as total and functional
+(Section 11.9).
 
 ---
 
@@ -1909,6 +1914,205 @@ Section 16 is so easy to commit and so consequential: the logic of a world
 cannot distinguish "appear identical" from "are identical", so every slide
 from one to the other is a step outside that logic, into the set theory
 underneath.
+
+### 11.9 Relations between objects (Finding 49)
+
+**What Badiou says.** Relations come after objects and are ruled by them. In
+the conceptual exposition, "a relation is a connection between objective
+multiplicities—a function—that creates nothing in the register of
+intensities of existence, or in that of atomic localizations, which is not
+already prescribed by the regime of appearance of these multiplicities"
+(p. 301), and "a relation creates nothing, neither in the order of
+existence, nor in that of localization" (p. 327). In the formal exposition
+the conservation comes first: "a functional connection between objects is
+identifiable as a relation only to the extent that it 'conserves' the
+principal transcendental particularities of these objects, in particular
+the degrees of existence and the localizations … There is a resistance of
+matter" (p. 336). For the connection itself "it is simplest to use the old
+concept of function" (p. 337), and the definition is:
+
+> "A 'relation' from an object (A, α) to an object (B, β) is a function ρ of
+> set A towards set B which satisfies, for every a ∈ A: Eρ(a) = Ea,
+> ρ(a ⌠ p) = ρ(a) ⌠ p" (p. 337)
+
+His summary of a world repeats it (p. 339), and one consequence he draws is
+that "every relation conserves inexistence" (p. 342).
+
+A relation is thus defined in two registers at once. The function `ρ` is a
+map between the underlying sets, a piece of ontology; its two conditions are
+measured in the transcendental, the register of appearing. Section 10
+checked the consequences of this definition. The question here is a
+different one: can the world's own logic see relations? Is a relation
+something a world can state about two of its objects, in its own language
+and with its own degrees of truth?
+
+Topos theory has a standard candidate. In a topos, a map from `A` to `B` is
+the same thing as a *functional relation*: a subobject `R` of `A × B` for
+which the internal logic validates "every `x` has an image",
+`(∀x : A)(∃y : B) R(x, y)`, and "the image is unique",
+`(∀x)(∀y)(∀y') (R(x, y) ∧ R(x, y') ⇒ y = y')`. For `T`-sets this is how
+Fourman and Scott define maps in the first place. Stating the two sentences
+needs variables ranging over two different objects, which the formulas of
+Section 11.7 did not have.
+
+**Formulas over several objects** (`WorldSorts.lean`). A world has many
+objects, so its logic is many-sorted: each variable has a sort, and each
+sort names an object. The product of the objects named by a list of sorts
+is built as a sheaf of tuples of sections and proved to be the categorical
+product (`ctxSheaf`, `ctxSheafIsLimit`). Formulas (`Formula`) have free
+variables of given sorts, every quantifier binds a variable of a stated
+sort, and a relation symbol has fixed argument sorts, checked by a proof
+term, so one symbol can occur at several places, as in
+`R(x, y) ∧ R(x, y')`. Meaning in the topos (`sem`), Kripke–Joyal forcing
+(`chiMap_sem_val`) and Badiou's protocol with existence written in
+(`force_eltTuple`, `sentence_val`) work exactly as in Section 11.7, each
+quantifier ranging over the elements of its own object.
+
+**Predicates on a product** (`WorldRelations.lean`). Call a subobject of a
+product of objects a predicate. Every predicate respects identity in every
+argument, `R(w) ∩ Id(w, w') = R(w') ∩ Id(w, w')` (`tupleVal_inf_IdTuple`;
+for pairs `relVal_inf_Id_left`, `relVal_inf_Id_right`), with no postulate.
+When the objects obey the postulate, predicates correspond one to one with
+the assignments of a degree `P(w)` to each tuple of elements such that
+`P(w) ≤ E(w)` and `P(w) ∩ Id(w, w') ≤ P(w')` (`predicateEquiv`,
+`subobjectPredicateEquiv`). For one object this is the description of
+properties in Section 11.6; here it holds for any number of variables over
+any objects. Equality on `B` is the diagonal (`eqSorted`), and the degree of
+`b = b'` is `β(b, b')` (`chiMap_eqSorted_pair`), as in Section 11.8.
+
+**Every relation is total and functional.** The graph of a relation `ρ`
+gives the pair `(a, b)` the degree `β(ρ(a), b)`, how far `b` is identical to
+the image of `a` (`graphSubobject`, `graphSubobject_eltTuple`). It is a
+predicate: it is bounded by existence because `Eρ(a) = Ea`, and it respects
+identity because of P.8, "a relation does not create difference" (p. 337),
+which uses the postulate on `A` (Section 10.4). It is total with the value
+`M` (`graph_total`): the witness for `a` is `ρ(a)` itself, related to `a` to
+the degree `Eρ(a) = Ea`. And it is functional with the value `M`
+(`graph_functional`), by the symmetry and transitivity of `β` alone.
+
+**Every total functional predicate is a relation**
+(`exists_relation_of_functional`). Let `B` obey the postulate. If a predicate
+`R ⊆ A × B` is total and functional, both with the value `M`, there is a
+relation `ρ` from `A` to `B` in the sense of p. 337 with
+`R(a, b) = β(ρ(a), b)` for all `a, b`. No postulate is needed on `A`. The
+proof shows where each of Badiou's conditions comes from.
+
+1. Fix `a`. The degrees `b ↦ R(a, b)` form a component of `B`: Ax. α.1
+   holds because every predicate respects identity, and Ax. α.2,
+   `R(a, b) ∩ R(a, b') ≤ β(b, b')`, is exactly functionality. So it is an
+   atom of `B`.
+2. The postulate makes this atom real: some element, call it `ρ(a)`, has
+   `β(ρ(a), b) = R(a, b)` for all `b`. This is the only use of the
+   postulate, and the only place a function on elements appears.
+3. `Eρ(a)` is the extent of that atom, `Σ_b R(a, b)`. Totality gives
+   `Ea ≤ Σ_b R(a, b)`, and every predicate is bounded by existence, so
+   `Eρ(a) = Ea`.
+4. Conservation of localization, `ρ(a ⌠ p) = ρ(a) ⌠ p`, follows because `R`
+   respects identity in its first argument. Nothing more is needed.
+
+**The correspondence.** When `A` and `B` obey the postulate, a subobject of
+`A × B` is the graph of a relation iff "it is total" and "it is functional"
+both have the value `M` (`functional_iff_graph`), and two relations have the
+same graph iff they agree up to atoms, that is, `ρ(a)` and `ρ'(a)` prescribe
+the same atom for every `a` (`graphSubobject_eq_iff`, with `Relation.Equiv`
+from `Repair.lean`). So **relations taken up to atoms correspond one to one
+with the total functional predicates on `A × B`.** When every object of the
+world obeys the postulate, the same holds with "has the value `M`" replaced
+by "is valid in the topos" (`functional_iff_graph_sem`, `sem_eq_top_iff`).
+
+| Statement | Value | Lean |
+|---|---|---|
+| `(∀x : A)(∃y : B) R(x, y)` | `Π_a (Ea ⇒ Σ_b R(a, b))` | `eval_totality` |
+| `(∀x)(∀y)(∀y') (R(x, y) ∧ R(x, y') ⇒ y = y')` | `Π_{a,b,b'} (R(a, b) ∩ R(a, b') ⇒ β(b, b'))` | `eval_functionality` |
+| `b = b'` (the diagonal) | `β(b, b')` | `chiMap_eqSorted_pair` |
+| `(a, b)` in the graph of `ρ` | `β(ρ(a), b)` | `graphSubobject_eltTuple` |
+| totality with the literal "for all" of p. 181 | `µ`, for every predicate | `literal_totality` |
+
+**The postulate on `B` cannot be dropped** (`materialism_needed`). Let `A`
+be the one-point object whose element inexists (`point`, from `Strict.lean`)
+and `B` the one-point `T`-set whose element exists absolutely (`fullPoint`).
+`B` is not an object: its atom with constant value `µ` is not real
+(`fullPoint_not_materialist`). Every predicate on `A × B` is total and
+functional with the value `M`, because the only `a` has `Ea = µ` and nothing
+is asked of it. But there is no relation from `A` to `B` at all, since
+`Eρ(a) = Ea` would force `M = µ`.
+
+**What checks out (Finding 49).** Badiou's definition is the right one. For
+objects that obey the postulate, his relations are exactly the maps the
+world's logic itself recognizes: the predicates it counts, with the value
+`M`, as assigning to each element of `A` exactly one element of `B`. This is
+a second, independent confirmation of the repaired topos claim. `Repair.lean`
+showed that relations up to atoms are the morphisms of the sheaves of atoms
+(Sections 8 and 11.3); here they are the functional relations of the
+internal logic, the other standard description of the morphisms of a topos.
+The two routes agree.
+
+The two conditions acquire a logical meaning. Conservation of existence,
+`Eρ(a) = Ea`, is totality: the world's "every `x` has an image" counts each
+`x` as far as it exists (Section 11.6), and the image must exist exactly as
+much. Conservation of localization is not a separate requirement on the
+logical side at all; it is automatic for anything the world can state,
+because every predicate respects identity (Section 11.8). What the word
+"function" contributes is uniqueness, and uniqueness is Ax. α.2 for the
+degrees `R(a, -)`.
+
+**What the world cannot see, and what it needs.** "The old concept of
+function" is more than the world can see. Badiou takes `ρ` to be a
+set-theoretic function on the underlying multiples, but the world sees it
+only up to atoms: two functions that send each `a` to elements prescribing
+the same atom have the same graph and are the same relation for the world's
+logic. This is the quotient that was needed to repair the topos claim
+(Section 8), and the amphiboly of Section 16 once more: the function lives
+in being, its graph in appearing. Badiou's phrase that a relation "creates
+nothing" (p. 301) says the relation is fixed by what appears; the theorem
+says it is fixed by its graph, a purely logical datum.
+
+The "resistance of matter" (p. 336) is the postulate on `B`. Going back from
+the logical datum to a function on elements uses the postulate exactly once:
+each atom `R(a, -)` of `B` must be prescribed by an element. Without it the
+world's logic has functional predicates that no function carries, as the
+counterexample shows. The counterexample is also an instance of p. 342,
+"every relation conserves inexistence": a relation must send the inexistent
+of `A` to an inexistent of `B`, and a `T`-set with no inexistent cannot
+receive it. The world's logic asks nothing of the inexistent; the function
+must still put it somewhere.
+
+Read literally, Badiou's quantifier clause cannot express totality at all.
+With the counter-envelope for "for all" (p. 181, Section 11.6), "every `x`
+has an image" gets the value `Π_a Σ_b R(a, b)`, which is `µ` for every
+predicate on every object that obeys the postulate, because the inexistent
+of `A` is related to nothing to a positive degree (`literal_totality`). Even
+the graph of the identity relation would not be total. This is Finding 40
+again, now at the level of maps.
+
+**What it means.** Badiou subordinates relations to objects, following
+Leibniz, whom he quotes: "neither substance nor accident can enter a monad
+from without" (p. 327). The theorem gives the subordination a precise
+logical form. A relation adds nothing to the two objects it connects: it is
+a two-place predicate over them, of the kind the world's logic can already
+form, which that logic judges to be total and single-valued. Everything
+about a relation that matters in the world is in its graph, and the graph is
+a truth value for each pair.
+
+The dependence runs one way, and the postulate marks its direction. From
+relations to predicates needs only P.8, a consequence of Badiou's two
+conditions. From predicates to relations needs the postulate on the target,
+because a predicate gives, for each `a`, an atom of `B`, a way of appearing,
+and only the postulate guarantees that every way of appearing is the
+appearing of some element. In this sense the postulate is what lets the
+logic of a world be carried by its multiples: every map the world's logic
+can describe is realized by a function on elements.
+
+The logic also suggests a notion Badiou does not use. Functionality has a
+degree, `Π_{a,b,b'} (R(a, b) ∩ R(a, b') ⇒ β(b, b'))`, and so does totality.
+A predicate can be a function to some degree, or total only on a region of
+the transcendental. This has not been developed, but it would give graded or
+partial relations between objects in a world.
+
+With this section the internal logic of a world is complete: truth values
+and connectives (11.5), quantifiers (11.6), formulas (11.7), equality
+(11.8), and formulas and maps over several objects (11.9), all computed by
+Badiou's own operations with existence written in.
 
 ---
 
@@ -3374,8 +3578,11 @@ and repaired, in that light.
    connectives (Section 11.5), the quantifiers as adjoints (Section 11.6),
    every first-order formula by Kripke–Joyal forcing (Section 11.7), and
    equality as `Id` (Section 11.8); global truth values and degrees are
-   isomorphic as orders. What remains is relations between different
-   objects.
+   isomorphic as orders; and formulas over several objects express
+   relations, which are exactly the world's total functional predicates
+   (Section 11.9). This line is complete. What it leaves is a general
+   theorem, not needed for Badiou: that in every topos maps are the
+   functional relations, which we prove directly for Badiou's objects.
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -4259,6 +4466,8 @@ appear in the worlds of the second (Section 19.1).
 | The connectives are conjunction, union, dependence and reverse; classical worlds are Boolean toposes; nothing can be said of an inexistent | 175–178 | `TruthMap`, `subobjectOrderIso`, `himp_val`, `compl_val`, `chiMap_inf`, `chiMap_sup`, `chiMap_subobjectHImp`, `chiMap_subobjectCompl`, `connectives_val`, `chiMap_val_of_bot`, `excludedMiddle_iff`, `excludedMiddle_val` | `WorldLogic.lean` |
 | Formulas: Kripke–Joyal forcing; the protocol for `(∀x)(∃y)(∀z) ℜ`; the literal clauses reverse "everything exists" and "something does not exist" | 181–182, 208, 343 | `Formula`, `tupleSheafIsLimit`, `sem`, `force`, `chiMap_sem_val`, `eval`, `force_eltTuple`, `sentence_val`, `eval_example`, `evalLiteral`, `eval_everythingExists`, `evalLiteral_everythingExists`, `eval_somethingInexists`, `evalLiteral_somethingInexists` | `WorldFormulas.lean` |
 | Equality: `Id` is the truth value of `a = b`; existence as self-identity; graded Leibniz law and Ax. α.1 for every formula; the law of identity in the topos and read literally; global truth values ordered as `T` | 243–259 | `eqSubobject`, `le_chiMap_eq_iff`, `chiMap_eq_eltTuple`, `relVal_of_eq`, `eval_selfEq`, `eval_existsEq`, `compat_iff_chiMap_eq`, `atomOf_eq_iff_chiMap_eq`, `eval_inf_IdTuple`, `eval_isComponent`, `eval_eq_of_IdTuple_eq_top`, `eval_lawOfIdentity`, `evalLiteral_lawOfIdentity`, `eval_someNonSelfIdentical`, `evalLiteral_someNonSelfIdentical`, `subobjectTerminalOrderIso` | `WorldEquality.lean` |
+| Formulas over several objects: products of different objects, many-sorted formulas, forcing and protocol, totality | 181–182, 337 | `ctxSheaf`, `ctxSheafIsLimit`, `Formula`, `sem`, `chiMap_sem_val`, `force_eltTuple`, `sentence_val`, `totality`, `eval_totality` | `WorldSorts.lean` |
+| Relations are the total functional predicates (up to atoms); predicates as degree assignments; the postulate on the target is needed; literal totality is `µ` | 301, 327, 336–342 | `tupleVal_inf_IdTuple`, `predicateEquiv`, `subobjectPredicateEquiv`, `eqSorted`, `chiMap_eqSorted_pair`, `graphSubobject`, `graphSubobject_eltTuple`, `functionality`, `eval_functionality`, `graph_total`, `graph_functional`, `exists_relation_of_functional`, `functional_iff_graph`, `graphSubobject_eq_iff`, `sem_eq_top_iff`, `functional_iff_graph_sem`, `materialism_needed`, `fullPoint_not_materialist`, `literal_totality` | `WorldRelations.lean` |
 | Quantifiers: "there exists" is the envelope; "for all" is `Π_a (Ea ⇒ P(a))`, not `ΠA_P` | 175, 178–181 | `existsMap_le_iff`, `le_forallMap_iff`, `chiMap_exists`, `le_subobjectForall_iff`, `existsGlobal`, `forallGlobal`, `propertyEquiv`, `existsGlobal_property`, `forallGlobal_property`, `iInf_property_eq_bot`, `forallGlobal_existence` | `WorldQuantifiers.lean` |
 | The world's object of truth values is its transcendental | 171–176, 537 | `transcendentalSheaf`, `closedSieveEquiv`, `transcendentalIso`, `omegaIso`, `truth_comp_omegaIso`, `transcendentalClassifier`, `le_χ_iff`, `χ_eq_top_iff`, `χ_inter`, `globalTruthValues`, `World.truthValues`, `transcendentalSheaf_Id`, `dependenceAppearing_not_materialist` | `TruthValues.lean` |
 | Points of the topos are Book VI's points; enough points | 416, 438–439, 444 | `SitePoint.toPoint`, `SitePoint.ofPoint`, `SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`, `SitePoint.isEmpty_iff`, `SitePoint.hasEnoughPoints_iff`, `Tree.site_isEmpty_point`, `Tree.world_not_hasEnoughPoints`, `chain_hasEnoughPoints`, `classical_hasEnoughPoints_iff` | `ToposPoints.lean` |
