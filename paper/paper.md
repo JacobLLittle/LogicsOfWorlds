@@ -1678,6 +1678,90 @@ And the condition `P(a) ∩ Id(a, b) ≤ P(b)` is the formal content of the
 idea that identity in a world is identity of appearing: no property can
 distinguish what appears identical.
 
+### 11.7 Formulas: relations and nested quantifiers
+
+**What Badiou says.** After the two quantifiers, Badiou turns to relations:
+"It is possible to give a value to this type of statement in a
+transcendental on the basis of constants" (p. 181). The general case is
+"replete with extraordinarily bothersome subtleties of notation" (p. 182),
+and he warns: "if you try to establish the protocol of evaluation for
+formulas of the type 'for all x's, there exists y such that for all z's we
+have ℜ(x, y, z)', that is (∀x)(∃y)(∀z) [ℜ(x, y, z)], you need to be very
+careful! … But it can be done" (p. 182). The aim is "to bring formal logic
+back to its true essence: a transcendental algebra" (p. 182).
+
+**What the formalization shows** (`WorldFormulas.lean`). Every first-order
+formula with relation symbols of any arity (`Formula`) gets a meaning in the
+topos: a formula with `n` free variables means a subobject of the `n`-fold
+product of the object (`tupleSheaf`, a categorical product by
+`tupleSheafIsLimit`), built only from the topos, with atomic formulas by
+pullback, connectives as in Section 11.5 and quantifiers as in Section 11.6
+(`sem`). Its truth value at a tuple is computed clause by clause
+(`force`, `chiMap_sem_val`), and this is the standard Kripke–Joyal forcing
+of a sheaf topos. Each quantifier step evaluates the rest of the formula at
+the *restriction* of the tuple to a smaller degree, which is Badiou's
+localization `a ⌠ p` (p. 253).
+
+For an object that obeys the postulate, the values at tuples of elements
+`w` follow a protocol in Badiou's own operations, where `E(w)` is the
+conjunction of the existences of the elements of `w` (`eval`,
+`force_eltTuple`):
+
+| Formula | Value at `w` |
+|---|---|
+| `ℜ(…)` | `ℜ(…) ∩ E(w)` |
+| `φ ∧ ψ`, `φ ∨ ψ` | `φ ∩ ψ`, `φ ∪ ψ` |
+| `φ → ψ`, `¬φ` | `(φ ⇒ ψ) ∩ E(w)`, `¬φ ∩ E(w)` |
+| `∃x φ` | `Σ_a φ(a, w)` |
+| `∀x φ` | `E(w) ∩ Π_a (Ea ⇒ φ(a, w))` |
+
+A sentence is evaluated at the empty tuple, whose existence is `M`
+(`sentence_val`). Badiou's own example comes out, in every object that obeys
+the postulate, as
+
+  `(∀x)(∃y)(∀z) ℜ(x, y, z) = Π_a (Ea ⇒ Σ_b (Ea ∩ Eb ∩ Π_c (Ec ⇒ ℜ(a, b, c))))`
+
+(`eval_example`). So "it can be done" checks out, and more than that: the
+protocol is not a choice. The topos fixes the meaning of every formula, and
+that meaning is computed by Badiou's own operations on the values of the
+relations at the elements. A world's first-order logic really is "a
+transcendental algebra". The "bothersome subtleties of notation" disappear
+once variables are handled systematically; the real subtlety, the thing one
+must be "very careful" about, is existence, which enters at three places:
+implication, negation and "for all".
+
+**The literal clauses get existence backwards** (an extension of
+Finding 40). Read Badiou's clauses with no existence terms at all, so that
+"for all" is the plain counter-envelope, `→` plain dependence and `¬` the
+plain reverse (`evalLiteral`). Take the property "`x` exists", whose value
+at `a` is `Ea` (`relVal_of_top`). Then, in every object that obeys the
+postulate:
+
+| Sentence | In the topos | Read literally |
+|---|---|---|
+| "Everything exists", `∀x E(x)` | `M` (`eval_everythingExists`) | `µ` (`evalLiteral_everythingExists`) |
+| "Something does not exist", `∃x ¬E(x)` | `µ` (`eval_somethingInexists`) | `M` (`evalLiteral_somethingInexists`) |
+
+Both come out exactly reversed, and in both cases the proper inexistent
+decides it: it is the counterexample to the first and the witness of the
+second.
+
+**What it means.** The world's logic cannot say that there is an
+inexistent. Existential quantification counts each element only to the
+degree that it exists, so an element that does not exist counts for
+nothing, and "something does not exist" has the value `µ` in every world.
+The inexistent is still an element of the underlying multiple; its being is
+a fact about the set, not something the world's logic can assert. This is
+Badiou's own distinction. Existence "is not a category of being (of
+mathematics), it is a category of appearing (of logic)" (p. 208), and the
+proper inexistent is "in the world a being whose being is attested, but
+whose existence is not" (p. 343). The literal clauses would make the logic
+of a world assert, with maximal truth, that something does not exist, which
+conflates being and existence, exactly what Badiou says must not be done.
+On this point the topos is more faithful to Badiou than his own clauses.
+And "everything exists" is maximally true, as it should be in a logic of
+appearing, where to be counted at all is to exist to some degree.
+
 ---
 
 ## 12. The four forms of change (Book V)
@@ -3139,10 +3223,10 @@ and repaired, in that light.
    a Mathlib equivalence of categories, the points of the topos are Book
    VI's points (Section 13.5), and the subobject classifier is the
    transcendental, with conjunction, union, dependence and reverse as the
-   connectives (Section 11.5) and the quantifiers as adjoints
-   (Section 11.6). What remains is the order isomorphism between subobjects
-   of `1` and `T`, and a worked example of nested quantifiers over a
-   product.
+   connectives (Section 11.5), the quantifiers as adjoints (Section 11.6),
+   and every first-order formula by Kripke–Joyal forcing (Section 11.7).
+   What remains is the order isomorphism between subobjects of `1` and
+   `T`, equality as `Id`, and relations between different objects.
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -4024,6 +4108,7 @@ appear in the worlds of the second (Section 19.1).
 | Atonic worlds exist; classicization | 420, 444–446 | `regularCBA`, `regular_atonic`, `Tree.atonic`, `atonic_iff_no_isolate`, `Tree.classicization_kills_points` | `BookVI/Atonic.lean` |
 | Enough points; classical point spaces | 414–415, 441 | `enoughPoints_iff`, `enoughPoints_iff_atomic`, `classical_Int_eq`, `classicalRepr`, `Tree.not_discrete` | `BookVI/Spatial.lean` |
 | The connectives are conjunction, union, dependence and reverse; classical worlds are Boolean toposes; nothing can be said of an inexistent | 175–178 | `TruthMap`, `subobjectOrderIso`, `himp_val`, `compl_val`, `chiMap_inf`, `chiMap_sup`, `chiMap_subobjectHImp`, `chiMap_subobjectCompl`, `connectives_val`, `chiMap_val_of_bot`, `excludedMiddle_iff`, `excludedMiddle_val` | `WorldLogic.lean` |
+| Formulas: Kripke–Joyal forcing; the protocol for `(∀x)(∃y)(∀z) ℜ`; the literal clauses reverse "everything exists" and "something does not exist" | 181–182, 208, 343 | `Formula`, `tupleSheafIsLimit`, `sem`, `force`, `chiMap_sem_val`, `eval`, `force_eltTuple`, `sentence_val`, `eval_example`, `evalLiteral`, `eval_everythingExists`, `evalLiteral_everythingExists`, `eval_somethingInexists`, `evalLiteral_somethingInexists` | `WorldFormulas.lean` |
 | Quantifiers: "there exists" is the envelope; "for all" is `Π_a (Ea ⇒ P(a))`, not `ΠA_P` | 175, 178–181 | `existsMap_le_iff`, `le_forallMap_iff`, `chiMap_exists`, `le_subobjectForall_iff`, `existsGlobal`, `forallGlobal`, `propertyEquiv`, `existsGlobal_property`, `forallGlobal_property`, `iInf_property_eq_bot`, `forallGlobal_existence` | `WorldQuantifiers.lean` |
 | The world's object of truth values is its transcendental | 171–176, 537 | `transcendentalSheaf`, `closedSieveEquiv`, `transcendentalIso`, `omegaIso`, `truth_comp_omegaIso`, `transcendentalClassifier`, `le_χ_iff`, `χ_eq_top_iff`, `χ_inter`, `globalTruthValues`, `World.truthValues`, `transcendentalSheaf_Id`, `dependenceAppearing_not_materialist` | `TruthValues.lean` |
 | Points of the topos are Book VI's points; enough points | 416, 438–439, 444 | `SitePoint.toPoint`, `SitePoint.ofPoint`, `SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`, `SitePoint.isEmpty_iff`, `SitePoint.hasEnoughPoints_iff`, `Tree.site_isEmpty_point`, `Tree.world_not_hasEnoughPoints`, `chain_hasEnoughPoints`, `classical_hasEnoughPoints_iff` | `ToposPoints.lean` |
