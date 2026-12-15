@@ -35,9 +35,11 @@ event (p. 395), formula 8 of the theory of the body (p. 487) and the
 well-definedness of the organ (p. 488). It also makes the obvious reading
 of "A world … is a Grothendieck topos" (p. 295) false, although Badiou's own
 wording, once his sheaf is repaired, is true. Separately, his example of a
-"tensed" world (p. 447) has fewer points than degrees, and his proof that
-every world is "inaccessible" (p. 334) covers only the elements of a world,
-not the world itself.
+"tensed" world (p. 447) has fewer points than degrees, and his claim that
+every world is "inaccessible" (p. 334) is false even on his own definition
+of the word: his proof covers only the elements of a world, and a closed
+world can be larger than all of its elements by more than one power-set
+step.
 
 The formal theory of the subject (Book I) is exact as a notation, and its
 semantics is revealing. Negating the evental trace has content only before
@@ -208,8 +210,9 @@ We also ran a separate fidelity audit (`Audit.lean`). It reread every core
 definition against the text, looked for readings Badiou would reject, and
 formalized the strongest alternative where there was one. The definitions
 held up, but the audit changed the status of four findings. Badiou's own
-definition of "inaccessible" is not the textbook one, which removed a
-counterexample (Finding 7). His topos claim is about sheaves, not about the
+definition of "inaccessible" is not the textbook one, which withdrew the
+original counterexample and led to a subtler one that does refute his
+claim (Finding 7). His topos claim is about sheaves, not about the
 relations of Book IV, which makes it true on his wording (Finding 11). And
 two supposed gaps turn out to be covered by his text (Findings 10 and 13).
 This paper reports the findings as the audit left them.
@@ -244,6 +247,7 @@ analysed in Section 16.
 | # | Finding | Pages | Kind | Source |
 |---|---------|-------|------|--------|
 | 1 | The "complete form of the onto-logy of worlds" claims a *unique* gluing element. It is unique only up to prescribing the same atom; a three-element counterexample is machine-checked. | 294 | False statement | Amphiboly |
+| 7 | "Every world is measured by an inaccessible cardinal" is false even in Badiou's own sense of the word (p. 581: an infinite strong limit). A closed world `H` has all its elements below `ℶ_ω` but `ℶ_ω < |H| ≤ 2^ℶ_ω`, so it is reached from `ℶ_ω` by one power set. His proof covers only elements. (The earlier witness `V_(ω+ω)` meets his definition and is withdrawn.) | 333–335, 575, 581 | False statement | Elements vs. the whole |
 | 9 | "The" proper inexistent is not unique; Lemma 4 of the Book IV appendix infers uniqueness from "appear identical". | 324, 342, 349 | False statement | Amphiboly |
 | 15 | An event need not destroy anything: with two inexistents there is an event with no death. | 379, 395 | False statement | Amphiboly |
 | 17 | Formula 8 of the theory of the body is false; its proof uses antisymmetry of `<` on elements. | 486–487 | False statement | Amphiboly |
@@ -251,7 +255,6 @@ analysed in Section 16.
 | 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. | 52, 490–491 | False statement | Postulate saturates the body |
 | 34 | "Some truths are … always possible" is false. A classical world admits a treatable point only if it is the four-element algebra; a linear world only if its maximum is isolated from below. | 491, 513–514 | False statement | Postulate saturates the body |
 | 33 | The argument for the possibility of an organ fails at both steps: its first step is formula 8 again, and a supremum of non-maximal degrees can be maximal. | 491 | Invalid argument | Amphiboly; order theory |
-| 7 | Badiou's proof that every world is "inaccessible" (in his own sense, p. 581: an infinite strong limit) covers only the elements of a world, not the world's own cardinality. The earlier counterexample `V_(ω+ω)` meets his definition and is withdrawn; whether a closed world can fail it is open. | 333–335, 581 | Proof covers less than the statement | Elements vs. the whole |
 | 2 | The transcendental functor is not a presheaf on elements, because restriction is not a function, yet Badiou calls it a sheaf. | 290, 295 | Ill-defined | Amphiboly |
 | 18 | Whether a body "treats a point" depends on which of several envelopes is chosen, so "organ" is not well defined. Repaired by comparing atoms. | 488–490 | Ill-defined | Amphiboly |
 | 27 | The present as a predicate, `π = ε → ( )`, is just existence after the event; it does not track incorporation. | 453 | Ill-defined | — |
@@ -278,12 +281,13 @@ analysed in Section 16.
 | 14 | In a non-Boolean world the table's last column gives `µ` for facts and weak singularities alike. | 395 | Observation | — |
 | 25 | Points summarize a world only if it has enough of them; a classical world has enough exactly when it is a power set, and its point space is always discrete, so "being in" and "being an element of" coincide there. | 414–415, 441 | Observation | — |
 
-Of the seven false statements (1, 9, 15, 17, 23, 29, 34), four come from
+Of the eight false statements (1, 7, 9, 15, 17, 23, 29, 34), four come from
 the amphiboly and two from the way the postulate of materialism saturates a
 body with elements of every degree. Of the three ill-defined notions, two
 come from the amphiboly. A fidelity audit (`Audit.lean`, Section 17)
-reclassified four earlier findings: 7 and 11 used to be listed as false
-statements, 10 as a hidden premise and 13 as a definitional gap. Section 16 explains why a single confusion has
+reclassified four earlier findings: 11 used to be listed as a false
+statement, 10 as a hidden premise and 13 as a definitional gap, and 7 is
+false for a different reason than first reported. Section 16 explains why a single confusion has
 so many consequences, and why a proof assistant finds every instance of it.
 
 ## 3. A reader's guide to the mathematics
@@ -895,21 +899,42 @@ standard notion. It is an infinite strong limit, with no regularity
 requirement (`IsBadiouInaccessible`). On this definition `ℵ0` qualifies
 (`aleph0_badiouInaccessible`), every standard inaccessible qualifies
 (`IsInaccessible.badiou`), and so does `V_(ω+ω)`
-(`omega_omega_badiouInaccessible`). The counterexample is withdrawn.
+(`omega_omega_badiouInaccessible`). That counterexample is withdrawn.
 
-What remains is narrower, and it has two parts.
+**The claim is still false, on Badiou's own definition.** Statement 40 of
+the appendix reads: "Ontologically, the dimension of any world, measured by
+the number of multiples appearing within it, is that of an inaccessible
+cardinal" (p. 575). That is, no *smaller cardinal* reaches the size of the
+world by union or power set. Badiou's demonstration covers only the sizes
+of the world's *elements*: none of them, nor their unions or power sets,
+reaches the size of the world (`closedWorld_element_bounds`, true in every
+closed world). The step from "no element reaches it" to "no smaller cardinal
+reaches it" is where the argument fails, and `Inaccessible.lean` builds a
+world that shows it.
 
-**The proof covers less than the statement.** Badiou's statement is that the
-cardinality of every world cannot be reached from any *smaller cardinal* by
-union or power set. His demonstration covers only the cardinalities of
-*elements* of the world (`closedWorld_element_bounds`). A world can contain
-no large elements and still be much larger than all of them. The audit gives
-an argument that this gap is real: a closed world `H`, built from the sets
-whose iterated unions all stay below `ℶ_ω`, whose elements are all smaller
-than `ℶ_ω` but whose size is at least `ℶ_ω^ℵ0`, which by König's theorem
-exceeds `ℶ_ω`. If correct, `ℶ_ω` reaches `|H|` by one power set, and
-Statement 40 fails on Badiou's own definition. **This argument is not
-machine-checked**, and we report it as open.
+- **The world `H`.** Call a set *good* when all of its iterated unions
+  `⋃z`, `⋃⋃z`, … have fewer than `ℶ_ω` elements. `H` is the set of good
+  sets of rank below `ω·3`. It is transitive and closed under union and
+  power set, so it satisfies Badiou's closure conditions (`H_closed`), and
+  every element of it has fewer than `ℶ_ω` elements (`card_lt_of_mem_H`).
+- **Not too big**: `|H| ≤ 2^ℶ_ω`, by counting the elements of each rank
+  (`card_H_le`).
+- **But bigger than `ℶ_ω`** (`κ_lt_card_H`). For each `n`, choose any subset
+  `u_n` of `V_(ω+n)`, and bury it under `n` singletons, `{{…{u_n}…}}`. The
+  set of these buried subsets is good, because its `k`-fold union only
+  reaches the `u_n` with `n ≤ k`, which are small. So it lies in `H`, and
+  different choices give different sets. There are `∏ₙ 2^ℶₙ` choices, and
+  by König's theorem this product exceeds `ℶ_ω`.
+
+So `ℶ_ω < |H| ≤ 2^ℶ_ω`: the smaller cardinal `ℶ_ω` reaches the size of `H`
+by a single power set, and `|H|` is not inaccessible even in Badiou's weak
+sense (`statement40_false`). The intuition is simple once seen. Every being
+in `H` is small, but `H` contains a great many different small beings,
+built by combining small pieces at infinitely many levels, and the number
+of such combinations outruns every bound that applies to the pieces.
+Finding 7 therefore stands, with `H` in place of `V_(ω+ω)`: under either
+notion of "inaccessible", not every world is measured by an inaccessible
+cardinal.
 
 **Remark R7: two notions of "inaccessible" in one entry.** The same
 dictionary entry ends: "An inaccessible cardinal greater than ℵ0 is instead
@@ -932,8 +957,12 @@ construct in a world, either from below (dissemination) or from above
 (totalization), anything whatsoever that may attain the numerical power of
 that world" (p. 334). The machine-checked part of the theory delivers
 exactly that. What it does not deliver is the stronger, cardinal-arithmetic
-claim, and the "almost unrepresentable power of infinity" (p. 335) that
-Badiou attaches to it belongs to a notion he did not define.
+claim, which is false: a world can be much larger than every being in it,
+and its size can be reached from below by a power set. The "almost
+unrepresentable power of infinity" (p. 335) that Badiou attaches to that
+claim belongs, moreover, to a notion he did not define (Remark R7). The
+lesson is that a world's immanence is a property of its *operations*,
+closure under dissemination and totalization, not of its *size*.
 
 ---
 
@@ -2616,7 +2645,7 @@ depend on the choice.
 | "Element" in "only one element ε" (p. 294), "the proper inexistent" (p. 324) | An element of the underlying set | An atom, i.e. an element up to "appears identical" | Under the alternative, Findings 1 and 9 become correct statements, which we prove (`complete_form`, `inexistent_atom`). But the alternative contradicts p. 349, where Badiou argues from atom equality to element uniqueness. |
 | The category of p. 295 | Sheaves on `T` with sheaf morphisms, as p. 295 words it | Objects with Book IV relations as morphisms | On the text's wording the topos claim is true once the sheaf of Finding 2 is repaired. Under the alternative it is false with the existence reading of the postulate and true with the strict one or up to atoms (Section 11.2, all four readings proved). |
 | World (Book IV §1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Badiou states only the closure conditions, so we use them. Nothing in Finding 7 depends on this. |
-| "Inaccessible" (pp. 334, 581) | Badiou's dictionary definition: not reached from a smaller cardinal by union or power set, so an infinite strong limit, with `ℵ₀` included | The textbook notion: uncountable, regular, strong limit | Under the textbook notion `V_(ω+ω)` refutes Statement 40. Under Badiou's own notion it does not, and only the element-level bound is proved (Finding 7, Section 9.3). |
+| "Inaccessible" (pp. 334, 581) | Badiou's dictionary definition: not reached from a smaller cardinal by union or power set, so an infinite strong limit, with `ℵ₀` included | The textbook notion: uncountable, regular, strong limit | Under the textbook notion `V_(ω+ω)` refutes Statement 40. Under Badiou's own notion it does not, but the world `H` does (Finding 7, Section 9.3). The finding holds on both readings. |
 | Site (p. 366) | An object with a designated element playing the role of `A ∈ A` | Literal self-membership | The literal reading is impossible in ZF, as Badiou says (p. 391). No finding depends on this choice. |
 | Event (p. 394) | A passage between two indexings of the same multiple (Section 12.2) | One indexing, as the table literally reads | Under the alternative there are no events (Finding 12). Findings 15 and 16 concern the two-indexing reading, which p. 484 supports. |
 | Point in Book VII (p. 487) | Any monotone map sending `M` to 1 (`PointLike`) | Book VI's points (frame homomorphisms) | Book VI points are such maps (`Point.toPointLike`), so every Book VII result applies to them. The counterexamples use the identity point, which is a Book VI point on `{0, 1}`. |
@@ -2676,8 +2705,7 @@ consecutions" (p. 39). Read that way, most of it holds: Book II, atomic
 logic, real synthesis, relations, universal exposure, points and most of the
 theory of the body are correct, often in Badiou's own words. In the Greater
 Logic and its sequels, outside a few separate issues (the tensed example,
-Finding 23, and a proof about the size of worlds that covers less than it
-claims, Finding 7), the failures cluster at one conceptual point. In Book V
+Finding 23, and the size of worlds, Finding 7), the failures cluster at one conceptual point. In Book V
 and Book I a second pattern appears: concepts that only make sense across
 two states of a world are written as if inside one (Findings 12, 28, 30).
 A third pattern runs through Books I and VII: the postulate of materialism
@@ -2725,19 +2753,17 @@ inexistent is unique, which brings the amphiboly back at the heart of the
 theory of change, and even then what dies may be only the site. Partial
 sublation suggests a continuum of changes between fact and event.
 
-**6. Worlds are infinite; whether they are "inaccessible" is open.**
-Badiou's argument against finitude works, and so does the part of his
+**6. Worlds are infinite, but not always "inaccessible".** Badiou's
+argument against finitude works, and so does the part of his
 inaccessibility argument that concerns the elements of a world: none of
-them, nor their unions or power sets, reaches the size of the world. In
-his own sense of the word (an infinite strong limit, p. 581) the obvious
-test case `V_(ω+ω)` is inaccessible. What his proof does not reach is the
-size of the world itself, and an informal argument, not yet checked by
-machine, suggests that some closed world is reached by a power set from a
-smaller cardinal (Section 9.3). His remark that the size of a world is
-"gigantic" and "indemonstrable" in ZF fits only the textbook notion
-(Remark R7). Either way, the second thesis of materialism, which he
-derives from the size of worlds, holds for logical reasons independent of
-size.
+them, nor their unions or power sets, reaches the size of the world. That
+is what his gloss on "operational immanence" (p. 334) needs. But the size
+of the world itself can be reached from a smaller cardinal, even in his own
+weak sense of "inaccessible" (Section 9.3): a world can exceed all of its
+beings by more than one power-set step. His remark that the size of a
+world is "gigantic" and "indemonstrable" fits only the textbook notion
+(Remark R7). The second thesis of materialism, which he derives from the
+size of worlds, holds anyway, for logical reasons independent of size.
 
 **7. Decision lives in continua.** The worlds with as many points as degrees
 are the continuously graded ones such as `[0, 1]`, not Boolean ones. If
@@ -2800,11 +2826,7 @@ and repaired, in that light.
 6. **Resurrection and truths across worlds.** Book I's fourth destination
    needs truths as generic subsets (*Being and Event*) and maps between
    worlds with different transcendentals (Section 15.4).
-7. **Is every world inaccessible in Badiou's sense?** Formalize the
-   argument of Section 9.3 that a closed world built from sets of size
-   below `ℶ_ω` is itself reached from `ℶ_ω` by one power set, which would
-   refute Statement 40 on Badiou's own definition.
-8. **Which transcendentals admit a truth?** Finding 34 answers this for
+7. **Which transcendentals admit a truth?** Finding 34 answers this for
    Boolean algebras and chains. A characterization for arbitrary frames
    would say exactly in which worlds anyone can "live".
 
@@ -2869,6 +2891,7 @@ the main open question this formalization leaves for the philosophy.
 | Closure of worlds; size of elements | 331–334 | `IsClosedWorld`, `card_lt_of_mem`, `two_pow_card_lt`, `aleph0_le_card` | `Worlds.lean` |
 | Not inaccessible in the textbook sense | 334 | `not_inaccessible_vonNeumann` | `Worlds.lean` |
 | Badiou's "inaccessible" (dictionary); `V_(ω+ω)` meets it; element-level bound | 333–334, 581 | `IsBadiouInaccessible`, `aleph0_badiouInaccessible`, `IsInaccessible.badiou`, `omega_omega_badiouInaccessible`, `closedWorld_element_bounds` | `Audit.lean` |
+| Statement 40 false on Badiou's own definition: the world `H` | 334, 575, 581 | `Inaccessible.H`, `H_closed`, `card_lt_of_mem_H`, `card_H_le`, `κ_lt_card_H`, `statement40_false`, `exists_world_not_badiouInaccessible` | `Inaccessible.lean` |
 | Kronecker object and the canonical classical exposition | 546–547 | `Kronecker.kronecker_not_materialist`, `Kronecker.star_strict` | `Audit.lean` |
 | Formula 8 fails in a genuine event | 484–487 | `BodyEvent.isEvent`, `before_strict`, `trace`, `formula8_false_after_event` | `Audit.lean` |
 | Points conserve the reverse of `µ` | 439–440 | `Point.map_compl_bot`, `Point.compl_imp_not` | `Audit.lean` |
