@@ -1,6 +1,6 @@
 *Folded into paper.md, Sections 2, 11 and 18 (2026-12-15).*
 
-*Addendum after folding (2026-12-15): new material on Badiou's note on p. 548 (`IndexedTopos.lean`): the p. 548 part of Section 3.5, point 7 of Section 4, and the last two bullets of Section 6. ROADMAP finding 24.*
+*Addendum folded into paper.md, Sections 10.2, 11.2 and 11.4 (2026-12-15). Originally: new material on Badiou's note on p. 548 (`IndexedTopos.lean`): the p. 548 part of Section 3.5, point 7 of Section 4, and the last two bullets of Section 6. ROADMAP finding 24.*
 
 # Note for the editor: "a world is a Grothendieck topos", proved (Book III scholium, p. 295)
 

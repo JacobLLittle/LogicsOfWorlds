@@ -228,6 +228,7 @@ following his own proof.
 | Book III | P.1–P.7, including the fundamental theorem of atomic logic (P.7, real synthesis) | pp. 243–276 |
 | Scholium | Existence of the gluing element in the "complete form of the onto-logy of worlds"; Badiou's coherence condition is exactly the sheaf matching condition | pp. 289–295 |
 | Scholium | "A world … is a Grothendieck topos": the sheaves of atoms of a world's objects are all the sheaves on `T`, whose canonical topology has Badiou's territories as covers; objects and relations form a topos up to atoms, or literally under the strict postulate (the Fourman–Scott theorem) | pp. 294–295, 538, 548 |
+| Notes | Badiou's "isomorphism" between the universes of sets indexed with and without the postulate of materialism holds, as an equivalence of categories; his Kronecker tactic is an isomorphism in that topos | pp. 546–548 |
 | Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism") | pp. 331–352 |
 | Book V | Every line of the Table of the forms of change; the absolutization of the inexistent; destruction under a unique inexistent | pp. 390–396 |
 | Book VI | Points are the frame homomorphisms to `{0, 1}`; positivations form a topology; a classical world is atonic exactly when it has no isolate, and atonic worlds exist; in an atonic world no body treats a point | pp. 420, 438–447, 474 |
@@ -1018,7 +1019,9 @@ names an atom.
   an element. Both halves check out. The objection is correct
   (`Kronecker.kronecker_not_materialist`), and so is the reply:
   `A*` satisfies even the strict postulate, with `∅` as its unique proper
-  inexistent (`Kronecker.star_strict`).
+  inexistent (`Kronecker.star_strict`). Section 11.2 shows that this
+  "tactic" is also the clue to Badiou's note on p. 548: `A` and `A*` are
+  isomorphic in the topos of the world.
 
 ### 10.3 What fails: "the" proper inexistent (Finding 9)
 
@@ -1202,12 +1205,30 @@ effect) of sets indexed with no regard for the postulate of materialism and
 the universe (the topos) of the sets indexed with the postulate of
 materialism" (p. 548). Here he calls the universe of objects "the topos"
 and states the Fourman–Scott fact that imposing the postulate does not
-change it. The results above give this a precise content. Every `T`-set,
-materialist or not, has a sheaf of atoms (Finding 8), and every sheaf is
-the sheaf of atoms of a materialist object, even a strict one. So the two
-universes are equivalent, to `Sh(T)` and to each other, provided their
-arrows are morphisms of atom sheaves. (Book IV relations cannot serve as
-the arrows of sets indexed without the postulate, because P.8 needs it.)
+change it. He adds that "the clue to this isomorphism is contained in the
+above tactic" (p. 548), meaning his reply to the Kronecker objection, the
+passage from a pure set `A` to its canonical classical exposition `A*`
+(Section 10.2). `IndexedTopos.lean` proves the note itself.
+
+- `IndexedSet T` is the universe of sets indexed on `T` "with no regard for
+  the postulate". Its arrows are morphisms of atom sheaves, since Book IV
+  relations cannot serve here (P.8 needs the postulate). For Ω-sets these
+  arrows amount to Fourman and Scott's functional relations. This universe
+  is the topos of sheaves on `T` (`IndexedSet.equivSheaf`,
+  `IndexedSet.isGrothendieckTopos`).
+- **`World.equivIndexed`**: forgetting the postulate is an equivalence of
+  categories between `World T` and `IndexedSet T`. That is Badiou's
+  "isomorphism" in the right sense: the two universes do not have the same
+  objects, but every indexed set is isomorphic, in the topos, to a
+  materialist one, and the arrows correspond.
+- **The clue is the tactic.** Adding one inexistent element to *any*
+  indexed set gives an isomorphic object of the topos
+  (`IndexedSet.withInexistentIso`), and `A*` is exactly `A` plus one
+  inexistent, the empty set (`IndexedSet.star_eq_withInexistent`). So the
+  Kronecker `A`, which fails the postulate, and `A*`, which satisfies even
+  its strict form (`kronecker_star`), are isomorphic in the topos
+  (`IndexedSet.kroneckerIso`). The tactic changes the presentation of the
+  object, not the object.
 
 **Verdict.** An earlier version of this paper took reading B1 and counted
 Finding 11 as a false statement. The fidelity audit pointed out that p. 295
@@ -1329,6 +1350,19 @@ always find beings to put behind it. The price is that the topos sees
 beings only up to isomorphism: it cannot tell an object from the object
 obtained by merging elements that appear identical. What the topos knows of
 a world is its appearing.
+
+**The postulate is invisible to the topos.** Since forgetting the
+postulate is an equivalence (`World.equivIndexed`), imposing it changes
+nothing that the topos can see: every indexed set already has a
+materialist representative, obtained by adding the elements its atoms call
+for. Being materialist is not even invariant under isomorphism in the
+topos, since the Kronecker `A` and `A*` are isomorphic there and only one
+of them is materialist. So the postulate is not a restriction on what can
+appear in a world. It is a requirement on how a world's objects are
+presented, that every atom of appearing be carried by an element: a thesis
+about the being behind appearing, which the structure of appearing alone
+cannot detect. This sharpens the claim of Section 18 that the postulate is a
+completeness axiom.
 
 **The world's empty object is an inexistent, not the empty set.** The
 initial object of the world up to atoms is a single element that does not
@@ -2847,6 +2881,7 @@ the main open question this formalization leaves for the philosophy.
 | Repaired topos claim: essentially surjective | — | `FrameSheaf`, `toAppearing`, `E_eq`, `materialist`, `toSec_injective`, `toSec_surjective`, `FrameSheaf.strict` | `Completion.lean` |
 | Territories are the canonical topology | 291, 294 | `frameTopology`, `mem_frameTopology`, `generate_mem_frameTopology`, `frameTopology_eq_canonical` | `FrameSite.lean` |
 | "A world … is a Grothendieck topos": the four readings | 295, 538, 548 | `IsGrothendieckTopos`, `atomSheaves_isGrothendieckTopos`, `LitWorld.not_isGrothendieckTopos`, `StrictWorld.isGrothendieckTopos`, `World.equivSheaf`, `world_isGrothendieckTopos`, `world_equiv_canonical` | `WorldTopos.lean` |
+| Sets indexed without the postulate; Badiou's p. 548 "isomorphism"; the Kronecker tactic | 546–548 | `IndexedSet`, `IndexedSet.equivSheaf`, `IndexedSet.isGrothendieckTopos`, `World.equivIndexed`, `IndexedSet.withInexistentIso`, `IndexedSet.star_eq_withInexistent`, `IndexedSet.kroneckerIso`, `kronecker_star` | `IndexedTopos.lean` |
 | The functor and the topos structure | 289, 295 | `Appearing.atomSheaf`, `World.toSheaf`, `Relation.sheafHom`, `World.ofSheaf`, `World.isInitialPt`, `World.hasSubobjectClassifier` | `WorldTopos.lean` |
 | Site, `A ∈ A` impossible | 366, 391 | `no_site`, `no_evental_multiple`, `site_not_stable` | `BookV/Site.lean` |
 | Modification, consequence, real affection | 359, 370, 390–392 | `RegistersModification`, `conseq`, `ReallyAffects` | `BookV/Change.lean` |
