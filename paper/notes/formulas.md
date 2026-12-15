@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 11.7 (as part of Finding 40), with edits to Section 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: formulas in a world (relations and nested quantifiers)
 
 File: `LogicsOfWorlds/WorldFormulas.lean`, building on
