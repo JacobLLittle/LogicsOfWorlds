@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 11.3 (2026-12-15).*
+
 # Note for the editor: the repaired topos claim is now complete
 
 **Badiou's claim.** "A world, as a site of being-there, is a Grothendieck

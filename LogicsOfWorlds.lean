@@ -16,3 +16,14 @@ import LogicsOfWorlds.BookV.Graded
 import LogicsOfWorlds.BookV.Recast
 import LogicsOfWorlds.BookVI.Points
 import LogicsOfWorlds.BookVI.Tensed
+import LogicsOfWorlds.BookVI.Atonic
+import LogicsOfWorlds.BookVI.Spatial
+import LogicsOfWorlds.BookVI.Bodies
+import LogicsOfWorlds.BookI.Matheme
+import LogicsOfWorlds.BookI.Semantics
+import LogicsOfWorlds.BookI.Present
+import LogicsOfWorlds.BookI.Traces
+import LogicsOfWorlds.BookI.Conditions
+import LogicsOfWorlds.Audit
+import LogicsOfWorlds.FrameSite
+import LogicsOfWorlds.WorldTopos

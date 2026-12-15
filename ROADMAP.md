@@ -19,10 +19,10 @@
 - [x] Complete form of the onto-logy of worlds: existence, envelope, uniqueness up to atoms
 - [x] Counterexample: literal uniqueness ("only one element ε") is false
 
-## Milestone 5: The sheaf, done properly (done, elementary form)
+## Milestone 5: The sheaf, done properly (done)
 - [x] Atoms of extent p form a presheaf; sheaf condition with unique gluing; no postulate needed
 - [x] Postulate ⇔ every section comes from an element
-- [ ] Restate with Mathlib `CategoryTheory.Sites` (functor `Tᵒᵖ ⥤ Type`, canonical topology)
+- [x] Restate with Mathlib `CategoryTheory.Sites` (functor `Tᵒᵖ ⥤ Type`, canonical topology); territories are exactly the canonical topology (`FrameSite.lean`)
 
 ## Milestone 6: Book IV (done)
 - [x] Ontology of worlds: elements smaller than the world, worlds infinite, `V_(ω+ω)` counterexample to inaccessibility
@@ -37,20 +37,22 @@
 - [x] Event as a passage between two indexings: absolutization of the inexistent, destruction theorem
 - [x] Counterexamples: an event with no death; an event where only the site dies
 - [x] Destruction holds under the strict postulate; the swap survives it
-- [ ] Partial sublation (facts raising the inexistent to degree p) as a graded notion
-- [ ] Events that change the transcendental itself, not only the indexing
-## Milestone 8: The repaired topos claim
+- [x] Partial sublation (facts raising the inexistent to degree p) as a graded notion (`BookV/Graded.lean`)
+- [x] Events that change the transcendental itself, not only the indexing (`BookV/Recast.lean`)
+## Milestone 8: The repaired topos claim (done)
 - [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
 - [x] One-point inexistent object is initial up to atoms
 - [x] Essential surjectivity: every sheaf on T comes from an object, and that object satisfies the postulate (`Completion.lean`)
-- [ ] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology
+- [x] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology (`WorldTopos.lean`: `World.equivSheaf`, `world_isGrothendieckTopos`)
+- [x] Badiou's category exactly as defined: a topos under the strict postulate, not under the existence reading (`StrictWorld.isGrothendieckTopos`, `LitWorld.not_isGrothendieckTopos`)
+- [x] Initial object and subobject classifier of a world; the "category of all the sheaves" of p. 295 is all of `Sh(T)` (`atomSheaves_isGrothendieckTopos`)
 
 ## Milestone 9: Book VII (bodies) (done)
 - [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
 - [x] Efficacious part, organ immanent to its part
 - [x] Counterexamples: formula 8 false; organ depends on choice of envelope
 - [x] Repaired, well-defined notion of "treats a point"
-- [ ] Connect to Book VI's actual points once that formalization lands
+- [x] Connect to Book VI's actual points (`BookVI/Bodies.lean`: points are point-like; no treatment in atonic worlds)
 
 ## Milestone 9: Book V follow-ups and Book VI, points (done)
 - [x] Partial sublation: degree of sublation; a materialist fact that raises the inexistent to its own degree
@@ -58,10 +60,38 @@
 - [x] Points = frame homs to Prop; Ex. 1–2, Lemma 1; positivations; Int satisfies A-int1–4 and is the interior of the point topology
 - [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
 - [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
-- [ ] An explicit atonic classical world (complete atomless Boolean algebra, e.g. regular opens of ℝ)
+- [x] An explicit atonic classical world: regular degrees of the binary tree (`BookVI/Atonic.lean`); classicization kills the tree's points
+- [x] Enough points: atonic worlds never; chains and the tree do; a classical world does iff atomic, and then it is `P(points)` with discrete point space (`BookVI/Spatial.lean`)
+
+## Milestone 10: Book I, the formal theory of the subject (done)
+- [x] Mathemes as a formal language: faithful, reactive, obscure, Furet (`BookI/Matheme.lean`)
+- [x] Dominant instance / unconscious, double bar, destinations, production → denial → occultation
+- [x] Greater Logic semantics: trace, body, present as predicate; negation of the trace (`BookI/Semantics.lean`)
+- [x] Present as the set of treated points; treatment depends only on `T` and the point (`BookI/Present.lean`)
+- [x] Traces of art, science and love as passages between indexings (`BookI/Traces.lean`)
+- [ ] Resurrection (needs truths as generic subsets and maps between worlds)
+- [ ] Political trace (errancy of the state's excess; needs forcing)
+- [ ] Re-test the present under Veilahti's split of the postulate
+
+## Milestone 11: The five conditions for a truth and "What is it to live?" (done)
+- [x] Five conditions (p. 490) defined; decreasing generality proved (`BookI/Conditions.lean`)
+- [x] Independence: a world failing exactly at each condition
+- [x] Under the strict postulate, conditions 3–5 depend only on `T` and the point
+- [x] The p. 491 argument and "some truths are always possible" refuted; classical and linear worlds characterized
+- [x] Living elements (Conclusion): life depends only on degree of existence under the postulate
+- [ ] Characterize treatable points for an arbitrary frame
+
+## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
+- [x] Every core definition compared with the text; counterexamples satisfy the full axioms
+- [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
+- [x] Formula 8 counterexample arises from a genuine event with a strict before-state
+- [x] p. 295 names the category of sheaves: Finding 11 reclassified; Badiou's Kronecker note (pp. 546–548) checked
+- [ ] Formalize the closed world `H` whose cardinality is not a strong limit (Statement 40 on Badiou's definition)
 
 ## Stretch
-- [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
+- [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)
+- [ ] Book VI points = points of the topos `Sh(T)`; atonic worlds are toposes without points
+- [ ] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -95,3 +125,54 @@
 11. **Book VI: Badiou's tensed world `P(E)` is not tensed** (Cantor). No
     finite or classical world is tensed and no world has as many isolates as
     degrees (p. 422); every infinite complete chain is tensed.
+12. **Book VI: atonic worlds exist, but Badiou never exhibits one** (p. 420,
+    Statement 51). `BookVI.Tree.atonic`: the regular degrees of the binary
+    tree (Cohen forcing) form a classical world with no points. The tree's
+    own lower-set transcendental has a point per history
+    (`Tree.classicization_kills_points`): atony is produced by passing to the
+    classical (double-negation) shadow of a world.
+13. **Book VI: points "summarize" a world only if it has enough points**
+    (pp. 414–415). A classical world is faithfully summarized by its points
+    iff it is atomic, and then it is just `P(points)`; its point space is
+    discrete (`classical_Int_eq`), so the distinction between "being in" and
+    "being an element of" (p. 441) collapses in every classical world (it
+    survives in the intuitionistic tree world, `Tree.not_discrete`).
+14. **Book I: the present as a predicate is existence** (p. 453). Since
+   `Eε = M`, "`π = ε → ( )`" gives `π(x) = Ex` for every `x`
+   (`BookI.presentDeg_eq_E`).
+15. **Book I: negating the trace is empty after the event** (pp. 57–61). With
+   the Greater Logic's `⇒` and `¬`, every `¬ε ⇒ X` is maximal; the obscure
+   matheme does not depend on the full body (`BookI.obscure_indep_body`).
+16. **`TreatsPoint` holds vacuously on an empty efficacious part** (p. 489);
+    `BookI.Treats` adds Badiou's nonemptiness (`BookI.treatsPoint_vacuous`).
+17. **Under the strict postulate, treating a point depends only on `T` and the
+    point** (pp. 52, 490). The present is independent of the body
+    (`BookI.treats_iff_of_strict`, `BookI.present_indep`); classical worlds
+    are inactive.
+18. **The traces of art, science and love are empty or impossible inside one
+    world** (pp. 73–77); across an event they are Book V's absolutization, and
+    love abolishes `m ⊥ f` (`BookI.art_trace_isEvent`, `BookI.love_event`).
+19. **Textual slips in Book I**: negation listed twice among the operations
+    (p. 49); the amorous trace written `u ≤ m, f` in the text (p. 74) but
+    `m, f ≤ u` in Table 1.1 (p. 77).
+20. **The body contains the dead** (pp. 490, 581): every inexistent is
+    incorporated, so "inconsequential" and "active element" must exclude
+    them (`BookI.inexistent_mem_body`).
+21. **The p. 491 argument for organs fails at both steps**, and "some truths
+    are always possible" is false: a classical world admits a truth iff it is
+    the four-element algebra; a chain iff its maximum is isolated from below
+    (`BookI.p491_second_step_false`, `BookI.boolean_treatable_iff`,
+    `BookI.linear_treatable_iff`).
+22. **Under the strict postulate, Badiou's conditions 3–5 and "living"
+    depend only on the transcendental** (`BookI.consequential_iff_of_strict`,
+    `BookI.lives_iff_of_strict`).
+23. **"A world is a Grothendieck topos" (p. 295) is true on three of four
+    readings.** Badiou's territories are the canonical topology of `T`
+    (`frameTopology_eq_canonical`). Up to atoms, objects and relations form a
+    category equivalent to sheaves on `T` (`World.equivSheaf`,
+    `world_isGrothendieckTopos`). His category exactly as defined is a topos
+    under the "single a" reading of p. 250, where the strict postulate is
+    Fourman–Scott completeness (`StrictWorld.isGrothendieckTopos`), and not
+    under p. 251's reading (`LitWorld.not_isGrothendieckTopos`). The
+    category of the atom sheaves themselves is all of `Sh(T)`
+    (`atomSheaves_isGrothendieckTopos`).

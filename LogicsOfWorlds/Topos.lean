@@ -20,6 +20,12 @@ one extra inexistent to the target gives a second relation.
 
 The repair, as in `Sheaf.lean`, is to identify elements prescribing the same
 atom; see the paper for discussion.
+
+**AUDIT NOTE** (`paper/notes/audit.md`, §2.2). The text of p. 295 speaks of
+"the category of all the sheaves that go from the transcendental T towards
+all the objects", not of objects and relations. On that wording, with the
+sheaf of atoms in place of `F_A`, the claim is true (`Repair.lean`,
+`Completion.lean`). This file refutes only the objects-and-relations reading.
 -/
 
 universe u
