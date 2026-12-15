@@ -37,6 +37,12 @@ organ (p. 488). Separately, the claim that every world has an inaccessible
 cardinality (p. 334) is false under Badiou's own closure conditions, and his
 example of a "tensed" world (p. 447) has fewer points than degrees.
 
+The formal theory of the subject (Book I) is exact as a notation, and its
+semantics is revealing. Negating the evental trace has content only before
+the event, and under the postulate of materialism, which points a body can
+treat is decided by the world's transcendental alone, so the body plays no
+formal role in what a subject can do.
+
 Every one of these failures can be repaired, and the repairs are
 informative. Working with atoms instead of elements turns the object into a
 sheaf without any appeal to materialism, and shows that the postulate of
@@ -69,7 +75,7 @@ findings depend, the philosophical implications, and what remains open.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–23) are machine-checked. A Lean file states the
+- **Findings** (numbered 1–31) are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
   places where Badiou's wording or citations go wrong, and are not themselves
@@ -78,7 +84,9 @@ Two kinds of result are reported, and they are labelled differently.
 
 The finding numbers are stable identifiers used throughout the repository.
 They follow the order in which the results were obtained, not the order of
-the book, so they appear out of sequence below.
+the book, so they appear out of sequence below. (`ROADMAP.md` keeps a
+shorter running list with its own numbering; this paper's numbers are the
+ones to cite.)
 
 ---
 
@@ -203,8 +211,9 @@ following his own proof.
 | Scholium | Existence of the gluing element in the "complete form of the onto-logy of worlds"; Badiou's coherence condition is exactly the sheaf matching condition | pp. 289–295 |
 | Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism") | pp. 331–352 |
 | Book V | Every line of the Table of the forms of change; the absolutization of the inexistent; destruction under a unique inexistent | pp. 390–396 |
-| Book VI | Points are the frame homomorphisms to `{0, 1}`; positivations form a topology; a classical world without isolates is atonic | pp. 438–447 |
+| Book VI | Points are the frame homomorphisms to `{0, 1}`; positivations form a topology; a classical world is atonic exactly when it has no isolate, and atonic worlds exist; in an atonic world no body treats a point | pp. 420, 438–447, 474 |
 | Book VII | Formulas 1–7 of the theory of the body; every organ is immanent to its region of efficacy | pp. 483–489 |
+| Book I | Every structural claim about the three mathemes (what lies above and below their bars, the destinations, the order production → denial → occultation); incorporation is the production of consequences | pp. 45–63 |
 
 ### 2.2 What does not, and why
 
@@ -221,24 +230,32 @@ analysed in Section 16.
 | 15 | An event need not destroy anything: with two inexistents there is an event with no death. | 379, 395 | False statement | Amphiboly |
 | 17 | Formula 8 of the theory of the body is false; its proof uses antisymmetry of `<` on elements. | 486–487 | False statement | Amphiboly |
 | 23 | Badiou's example of a tensed world, `P(E)`, has fewer points than degrees; no transcendental has as many isolates as degrees. Every infinite complete chain, such as `[0, 1]`, is tensed. | 422, 446–447 | False example | Cantor's theorem |
+| 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. | 52, 490–491 | False statement | Postulate saturates the body |
 | 2 | The transcendental functor is not a presheaf on elements, because restriction is not a function, yet Badiou calls it a sheaf. | 290, 295 | Ill-defined | Amphiboly |
 | 18 | Whether a body "treats a point" depends on which of several envelopes is chosen, so "organ" is not well defined. Repaired by comparing atoms. | 488–490 | Ill-defined | Amphiboly |
+| 27 | The present as a predicate, `π = ε → ( )`, is just existence after the event; it does not track incorporation. | 453 | Ill-defined | — |
 | 13 | The definition of "fact" admits existence `µ`, and such a "fact" sublates the inexistent; it should require `µ < EA < M`. | 392–393 | Definitional gap | Missing hypothesis |
 | 12 | Inside one transcendental indexing every singularity obeys the law that defines a *weak* singularity, and a strong singularity forces `M = µ`. The event needs a second state of the world. | 393–395 | Missing structure | Acknowledged in prose |
+| 28 | With the Greater Logic's `⇒` and `¬`, every `¬ε ⇒ X` is maximal after the event: the obscure matheme ignores its full Body and Furet's formulas are valid *ex falso*. | 57–61 | Missing structure | Needs two states, like 12 |
+| 30 | Inside one world the traces of art, science and love are empty or impossible; across an event they are Book V's absolutization, and the amorous encounter abolishes "no relation". | 73–77 | Missing structure | Needs two states, like 12 |
+| 24 | Atonic worlds are said to be "formally demonstrable", but no example is given; every classical example in the book has points. Supplied: the regular degrees of the binary tree (Cohen forcing). | 420, 444–446 | Missing example, filled | — |
 | 16 | Even with a unique inexistent, what an event destroys can be the site itself. | 379, 395–396 | Overstatement | Missing premise |
 | 3 | P.6 does not need the postulate of materialism, though Badiou says it is built on it. | 262 | Overstatement | — |
 | 10 | P.8 ("a relation does not create difference") silently uses the postulate. | 338 | Hidden premise | Notation `a ⌠ p` |
 | 21 | The verification of interior axiom A-int3 never uses the homomorphism property, which is what makes it true. | 443 | Proof gap, true theorem | — |
 | 22 | The atonic-world theorem never checks that its candidate isolate differs from `µ`. | 446 | Proof gap, filled | — |
 | 20 | Points are said to "conserve the reverse"; they do not in any non-classical world. Harmless. | 439–440 | False remark | — |
+| 26 | The operations are counted as four, with negation named twice; the fifth is extinction. | 49 | Wording slip | — |
+| 31 | The amorous trace is `u ≤ m, f` in the text and `m, f ≤ u` in Table 1.1; these are not equivalent. | 74, 77 | Inconsistent wording | — |
 | 4 | "Real atom" is defined by a *single* prescribing element, contradicting P.2 on the next page. | 250–252 | Inconsistent wording | Amphiboly |
 | 5 | Lemma Ψ cites P.5 for a step that needs P.6. | 264 | Citation slip | — |
 | 19 | `Id(x, ε) ≤ Eε` is credited to P.2; it is P.1. | 484 | Citation slip | — |
 | 6 | The onto-logical order `<` is only a preorder on elements. Badiou flags this himself. | 258–259 | Observation | Amphiboly (flagged) |
 | 8 | The sheaf structure Badiou attributes to objects exists for *every* `T`-set and needs no materialism. The postulate's content is that every section comes from an element. | 289–295 | Reframing | — |
 | 14 | In a non-Boolean world the table's last column gives `µ` for facts and weak singularities alike. | 395 | Observation | — |
+| 25 | Points summarize a world only if it has enough of them; a classical world has enough exactly when it is a power set, and its point space is always discrete, so "being in" and "being an element of" coincide there. | 414–415, 441 | Observation | — |
 
-Of the seven false statements, five come from the amphiboly. Of the two
+Of the eight false statements, five come from the amphiboly. Of the two
 ill-defined notions, both do. Section 16 explains why a single confusion has
 so many consequences, and why a proof assistant finds every instance of it.
 
@@ -1478,6 +1495,89 @@ differs from `µ`. It does (`Point.zeroEnv_ne_top`); the step is filled in
   points. The real interval `[0, 1]`, the most natural scale of intensities,
   is tensed.
 
+**Finding 24: atonic worlds exist, but Badiou never exhibits one.** Book VI
+asserts:
+
+> "A world is said to be atonic when its transcendental is devoid of points.
+> The existence of atonic worlds is both formally demonstrable and
+> empirically corroborated." (p. 420)
+
+The formal demonstration (pp. 444–446) proves only a conditional: a
+classical transcendental *without isolates* is atonic. That establishes
+nothing about existence unless some classical transcendental has no isolate,
+and Badiou gives none. His classical examples are finite Boolean algebras and
+power sets `P(E)`, and all of them have isolates (the singletons), so all of
+them have points. The claim, which carries the weight of his account of
+democratic materialism, rested on an object never shown.
+`BookVI/Atonic.lean` supplies it.
+
+- In any transcendental, the *regular* degrees (those with `¬¬p = p`) form a
+  classical transcendental (`regularCBA`), the standard passage from an
+  intuitionistic world to a classical one.
+- If every nonzero degree splits into two disjoint nonzero degrees, the
+  regular degrees have no isolate, hence no point (`regular_no_isolate`,
+  `regular_atonic`).
+- **The tree.** Take finite yes/no histories, ordered by extension, and as
+  degrees the sets of histories closed under extension: the degree of a
+  statement is the set of histories in which it has become settled. Every
+  history continues in two incompatible ways (`ext_cons_disjoint`), so the
+  regular degrees of the tree form a nontrivial classical world with no
+  points at all (`Tree.World`, `Tree.nontrivial`, `Tree.atonic`).
+- The converse holds in classical worlds: a classical world is atonic exactly
+  when it has no isolate (`atonic_iff_no_isolate`). And "many worlds are
+  neither atonic nor tensed" (p. 423) is easy: `P({0, 1})` has points and,
+  like every classical world, is not tensed (`neither_atonic_nor_tensed`).
+
+The witness is the algebra of Cohen forcing, the tool Badiou uses in *Being
+and Event* (Meditations 33–36) to model the generic. The same object that
+models the being of a truth in the first book is the world without truths in
+the second.
+
+The tree has a further lesson. Its own transcendental, all the lower sets
+and not only the regular ones, is intuitionistic and **full of points**: each
+history gives the point "is this settled along that history?", and distinct
+histories give distinct points (`Tree.historyPoint`,
+`historyPoint_injective`). `Tree.classicization_kills_points` states both
+facts together. Atony here is not a property a world has on its own; it is
+produced by the passage to double negation, which keeps only what nothing
+incompatible can contradict, and in doing so erases every place where a
+yes/no was actually decided.
+
+**Finding 25: points summarize a world only if it has enough of them, and in
+a classical world their space is trivial.** Badiou presents the points as the
+world's topological summary: "points rather naturally provide something like
+the topological summary of the transcendental. They space out the world"
+(p. 415). A summary can lose information. If two different degrees are
+affirmed by the same points, the space of points cannot tell them apart.
+Locale theory calls a frame whose points separate all its degrees *spatial*,
+or a frame with *enough points*, and Badiou never asks whether his worlds
+have them. `BookVI/Spatial.lean` answers.
+
+- A world has enough points exactly when, whenever `p ≰ q`, some point
+  affirms `p` and denies `q` (`enoughPoints_iff`). Every complete chain has
+  enough points (`chain_enoughPoints`), and so does the intuitionistic tree
+  (`Tree.degrees_enoughPoints`). A nontrivial atonic world cannot even tell
+  `M` from `µ` (`not_enoughPoints_of_atonic`). So classicization turns a
+  perfectly summarized world into one summarized by nothing
+  (`Tree.world_not_enoughPoints`).
+- A classical world has enough points exactly when every nonzero degree lies
+  above an isolate (`enoughPoints_iff_atomic`), and then it is isomorphic to
+  the power set of its points (`classicalRepr`). Badiou's `P(E)` is the
+  universal case (`powerset_enoughPoints`).
+- **The point space of every classical world is discrete**: every set of
+  points is a positivation (`pos_surjective`), so `Int(A) = A` for every `A`
+  (`classical_Int_eq`). In the intuitionistic tree it is not
+  (`Tree.Int_singleton_root`, `Tree.not_discrete`): a single history is
+  never an interior point of its own singleton, because what holds at a
+  history also holds at all its continuations.
+
+Badiou values the topology of points because in it "the predicate 'being
+in', in the sense of 'being there', is separate from the predicate 'being an
+element of'" (p. 441). Finding 25 shows that in a classical world the two
+predicates coincide. The topological reading of appearing has content only
+in non-classical worlds, which fits Badiou's own remark that ontology, the
+theory of pure being, is a classical world.
+
 ### 13.4 What it means
 
 The theory of points is mathematically the soundest part of the book after
@@ -1495,6 +1595,20 @@ most as plentiful as isolates. The worlds that *are* tensed are the infinite,
 continuously graded scales, such as `[0, 1]`, in which every threshold is a
 possible decision. A world of pure nuance, with no gaps, is the one in which
 decision is everywhere possible.
+
+Findings 24 and 25 add a second reversal. The atonic world, Badiou's image of
+a world without truths, is obtained here from a world full of decisions by
+imposing classical logic on it. And in classical worlds, where points do
+summarize, the space they form is discrete, so the topology that was meant to
+separate "being there" from "being an element" separates nothing. Points
+have their full philosophical content only in intuitionistic worlds, the
+worlds of nuance.
+
+`BookVI/Bodies.lean` connects Books VI and VII: every Book VI point is a
+point in Book VII's sense (`Point.toPointLike`), and Badiou's first condition
+for a subjectivizable body, "the world must not be atonic" (p. 474), is a
+theorem: in an atonic world no body treats any point
+(`no_treatment_of_atonic`).
 
 ---
 
@@ -1588,6 +1702,14 @@ Badiou's intention that an organ must have, "in the singularity of its
 connection to the point, the wherewithal to realize its own synthesis"
 (p. 488).
 
+*A correction to the repair.* As first stated, `TreatsPoint` holds
+vacuously when the efficacious part is empty: any inexistent element is then
+an envelope of the empty set and prescribes an atom different from `ε`'s
+(`BookI.treatsPoint_vacuous`). Badiou's first case, "Only ε affirms the
+point. The efficacious part Cεφ is empty; the point φ is not treated"
+(p. 489), requires nonemptiness. `BookI.Treats` adds it, and Section 15 uses
+that definition.
+
 **Finding 19.** On p. 484 the inequality `Id(x, ε) ≤ Eε` is credited to P.2.
 It is P.1.
 
@@ -1611,38 +1733,261 @@ meant to capture.
 ### 15.1 What Badiou says
 
 Book I comes first but, as Badiou explains, depends on everything after it:
-"to show from the outset that which is only fully intelligible at the end"
-(p. 45). It presents the *formal theory of the subject*, which needs only an
-event's trace `ε` and a body `C`:
+"The intellectual strategy that governs Book I is the following: to show from
+the outset that which is only fully intelligible at the end" (p. 45). It can
+come first because "the theory of the subject is essentially formal" (p. 46):
 
-> "It is enough for us to suppose that a real rupture has taken place in the
-> world, a rupture which we will call an event, together with a trace of this
-> rupture, ε, and finally a body C, correlated to ε … The formal theory of
-> the subject is then, under condition of ε and C (trace and body), a theory
-> of operations (figures) and destinations (acts)." (p. 50)
+> "The fact that the theory of the subject is formal means that 'subject'
+> designates a system of forms and operations. The material support of this
+> system is a body, and the production of this ensemble—the formalism borne
+> by a body—is either a truth (faithful subject), a denial of truth (reactive
+> subject) or an occultation of truth (obscure subject)." (p. 47)
 
-A subject is "that which imposes the legibility of a unified orientation onto
-the multiplicity of bodies" (pp. 46–47), and it comes in three figures:
-"either a truth (faithful subject), a denial of truth (reactive subject) or
-an occultation of truth (obscure subject)" (p. 47). Each figure is written as
-a matheme built from five operations, "subordination, erasure, implication,
-negation and extinction" (p. 453), applied to the trace, the body and the
-*present* `π` they produce. The faithful subject, for instance, is the
-formula in which the divided body, under the bar of the trace, produces the
-present (p. 53). Badiou calls the theory "axiomatic. It cannot be deduced,
-because it is the affirmation of its own form" (p. 50).
+The theory needs only an event's trace `ε` and a body `C`: "It is enough for
+us to suppose that a real rupture has taken place in the world, a rupture
+which we will call an event, together with a trace of this rupture, ε, and
+finally a body C, correlated to ε" (p. 50). A third letter, the *present* `π`,
+is what the subject produces:
 
-### 15.2 Status of the formalization
+> "We will call present, and write π, the set of consequences of the evental
+> trace, as realized by the successive treatment of points." (p. 52)
 
-Book I is less mathematical than Books II–VII: its mathemes are notations
-for operations that Badiou describes in words, not equations with proofs.
-The formalization of what can be made precise (the operations, the three
-figures, and their link to the theory of the body in Book VII) is in
-progress in a separate part of this project, and its results will be added
-here. The questions it addresses are whether the three figures are
-well defined and mutually exclusive given Book VII's definitions, and
-whether the "present" produced by a faithful subject can be identified with
-a formal object of the Greater Logic.
+The running example is Spartacus's slave revolt of 73 BC, whose trace is the
+statement "We slaves, we want to return home" (p. 51). A *point* is a yes/no
+the situation imposes on the body: "Is it really necessary to march south,
+or to attack Rome?" (p. 51). The body is never wholly in the present; it is
+divided by the points it treats, and this division is marked by *erasure*,
+"under its subjectivated form, the body is therefore inscribed as '¢'"
+(p. 53).
+
+There are five operations, "subordination, erasure, implication, negation
+and extinction" (p. 453), written as a bar (as in a fraction: what is above
+dominates what is below), a slash, `⇒`, `¬` and a strike-through. With them
+Badiou writes three *mathemes*, one per figure of the subject.
+
+- **Faithful subject** (p. 53): the trace `ε` over the divided body `¢`,
+  producing the present: `(ε / ¢) ⇒ π`. "A divided (and new) body becomes,
+  under the bar, something like the active unconscious of a trace of the
+  event" (p. 53). The subject "is not contained in any of the letters of its
+  matheme, but … it is the formula as a whole" (p. 53).
+- **Reactive subject** (p. 56): the negated trace `¬ε` over the *whole*
+  faithful formula, producing an extinguished present `π̶`. Reaction is not
+  the old resisting the new: "every reactive disposition is the contemporary
+  of the present to which it reacts" (p. 54). "When the law of the negation
+  of any trace of the event imposes itself, the form of the faithful subject
+  passes under the bar, and the production of the present exposes its
+  deletion" (p. 56).
+- **Obscure subject** (p. 60): `C ⇒ (¬ε ⇒ ¬¢)` over `π`. It invokes "a full
+  and pure transcendent Body, an ahistorical or anti-evental body (City,
+  God, Race…)" (pp. 59–60), and "it is the present itself that falls under
+  the bar" (p. 59).
+
+The three *destinations* follow: "The faithful subject organizes its
+production, the reactive subject its denial (in the guise of its deletion)
+and the obscure subject its occultation (the passage under the bar)"
+(p. 62). They come in an order, since "it is not because there is reaction
+that there is revolution, it is because there is revolution that there is
+reaction" (p. 62). Book I closes by crossing the three figures with the four
+truth procedures (politics, art, love, science) and writing the trace of
+each as a formula (pp. 72–78).
+
+Later books tie the letters to the Greater Logic. The trace is the former
+inexistent of the site, so that "in the post-evental world, we therefore
+have Eε = M" (p. 596). The body is the set of `x` with `Id(x, ε) = Ex`
+(p. 484). The present is "a predicate attributable to consequences:
+(π = ε →( ))" (p. 453), or, in the dictionary, "the set of consequences in a
+world of an evental trace", unfolding "to the extent that a body is capable
+of holding some points" (p. 592). So Book I can be checked twice: as the
+formal language it is on the page, and through these later definitions.
+
+### 15.2 What the formalization confirms
+
+**The mathemes as a language** (`BookI/Matheme.lean`). The mathemes are terms
+of an inductive type with three letters and five operations, and the three
+figures and Furet's two formulas (p. 57) are defined exactly as printed. One
+syntactic definition, the *principal bar* (the first bar from the top, with
+what is above it the "dominant instance" and what is below it the
+"unconscious"), reproduces every one of Badiou's readings:
+
+- the faithful subject's unconscious is the divided body `¢`; the reactive
+  subject's dominant instance is `¬ε` and its unconscious is the whole
+  faithful formula ("the form of the faithful subject nonetheless remains
+  the unconscious of the reactive subject", p. 56); the obscure subject's
+  unconscious is `π` (`faithful_unconscious`, `reactive_unconscious`,
+  `obscure_unconscious`);
+- `¢` is under two bars in the reactive matheme, "held under a double bar"
+  (p. 56) (`body_double_bar`);
+- the destinations can be read off where the present sits: production, denial
+  and occultation for faithful, reactive and obscure (`destinations`);
+- the order production → denial → occultation holds as containment:
+  reaction contains the whole faithful formula (`faithful_mem_reactive`);
+  occultation contains reaction's `¬ε` but neither the faithful nor the
+  reactive formula (`negTrace_mem`, `obscure_dearticulates`), which is
+  exactly Badiou's contrast between reaction, which "conserves the form of
+  the faithful subject as its articulated unconscious", and the obscure
+  subject, which "de-articulates" it (p. 61).
+
+**Incorporation is the production of consequences** (`BookI/Semantics.lean`).
+With the trace read as in Book V and consequence as Book V's `Ea ⇒ Eb`, an
+element belongs to the body exactly when its identity to the trace equals
+its degree of consequence (`mem_body_iff_conseq`). This is a precise version
+of Badiou's "a subordination of the body to the trace, but solely in view of
+an incorporation into the present, which can also be understood as a
+production of consequences" (p. 52).
+
+### 15.3 What fails, and why
+
+**Finding 26: the operations are miscounted.** "There are four operations:
+the bar, the consequence (or implication), erasure (the diagonal bar) and
+negation. The appearance of a fifth, negation, is a matter of effects more
+than of acts" (p. 49). Negation is named twice. Every other list (pp. 62,
+453, 570) has five distinct operations, the fifth being extinction, and the
+formalization needs all five.
+
+**Finding 27: the present as a predicate is just existence.** Read
+literally, p. 453 makes the present the predicate `π(x) = (Eε ⇒ Ex)`. Since
+`Eε = M` after the event, `π(x) = Ex` for every `x` (`presentDeg_eq_E`).
+Every element that exists after the event is then "a consequence of the
+trace" to exactly the degree it exists, whether or not it belongs to the
+body. In the event `NoDeath` the site is maximally a consequence yet outside
+the body (`NoDeath.site_present_not_body`). So the formula on p. 453 cannot
+be the present Badiou means; the point-based definition (pp. 52, 592) is
+needed.
+
+**Finding 28: after the event, negating the trace says nothing.** Interpret
+the mathemes in the transcendental with the Greater Logic's own `⇒` (Book
+II's dependence) and `¬` (the reverse), leaving bar, erasure and extinction
+as *arbitrary* functions. If `ε` is worth `M`, then `¬ε` is worth `µ`, and
+every formula `¬ε ⇒ X` is worth `M`, whatever `X` is (`eval_negTrace_imp`).
+So the obscure subject's dominant statement `C ⇒ (¬ε ⇒ ¬¢)` is true *ex
+falso* (`obscure_dominant_top`), the obscure matheme does not depend on the
+full Body `C` at all (`obscure_indep_body`), and both of Furet's formulas are
+maximally true (`furet_top`). Before the event the same formulas have
+content: there `¬ε ⇒ X` is worth exactly `X` (`eval_negTrace_imp_before`).
+The reactive and obscure figures therefore make sense only if the negation of
+the trace is read from the *old* state of the world, as a refusal of the
+passage that Book V describes (compare Finding 12). That fits Badiou's prose
+well: the reactive subject "pretends that the present π can be obtained
+without ε" (p. 57), and the obscure subject's full Body is "fictive" (p. 61).
+In the semantics it is fictive in a precise sense: changing it changes
+nothing. It also shows that Book I's connectives are not simply the Greater
+Logic's, which Badiou concedes when he calls the mathemes "sui generis"
+(p. 389).
+
+**Finding 29: what a body can do is fixed by the world, not by the body.**
+This is the main result of the Book I formalization (`BookI/Present.lean`).
+Take the present to be the set of points the body treats, with "treats" as
+in Book VII. Call a point *treatable* if some non-maximal degree affirms it
+and the envelope of all non-maximal degrees affirming it is not `M`, a
+condition on the transcendental and the point alone.
+
+- Under the postulate, the body contains an element of every degree
+  (`exists_body_elem`): the element prescribing the localization `ε ⌠ p`,
+  which the postulate makes real, is incorporated and exists exactly to
+  degree `p`.
+- Hence a treated point is always treatable (`treatable_of_treats`), and if
+  the body has no "clones" of `ε` (other elements existing maximally), every
+  treatable point is treated (`treats_of_treatable`). Under the strict
+  postulate there are no clones (`no_clone_of_strict`), so there the body
+  treats a point exactly when the point is treatable
+  (`treats_iff_of_strict`).
+- **The present does not depend on the body.** Any two events over the same
+  transcendental whose post-evental worlds obey the strict postulate have the
+  same present (`present_eq`, `present_indep`). The hypotheses are always
+  satisfiable (`canonical_strict`).
+- Examples: in a two-valued classical world no body treats any point
+  (`classical_not_treats`), so such worlds are always "inactive". In the
+  Boolean world `P({0, 1, 2})`, the genuine Book VI point "contains 0"
+  (p. 441) is never treated (`Powerset3.not_treats`): its two non-maximal
+  affirmations `{0, 1}` and `{0, 2}` together cover everything, so the
+  efficacious part always synthesizes into the trace. In the chain
+  `0 < 1 < 2`, the point "at least 1" is treated by every strict post-evental
+  body (`Chain3.treats`).
+
+This contradicts Book I's account of a growing body: "the greater the number
+of escaped slaves, the more the Spartacus-subject amplifies and changes in
+kind, and the more its capacity to treat multiple points increases" (p. 52).
+Under the postulate, which Book VII assumes, the body already contains an
+element of every degree, and the set of points it can treat is fixed by the
+transcendental. For the same reason, two of Book VII's five conditions for a
+truth (pp. 490–491), that enough elements of the site be incorporated and
+that elements other than `ε` decide the point, are automatic whenever the
+transcendental has a non-maximal degree affirming the point.
+
+**Finding 30: the traces of the truth procedures are empty inside one
+world** (`BookI/Traces.lean`). The traces in Badiou's typology are written
+with Greater-Logic signs, so one can ask what they say.
+
+- *Art and science*, `¬f ⇒ f`: inside one world this holds exactly when
+  `¬f = µ` (`art_trace_iff`). In a Boolean world that means `f = M`; in a
+  chain it holds of everything that exists at all, so it marks nothing
+  (`art_trace_boolean`, `art_trace_linear`). Read across an event, with `¬f`
+  evaluated before and `f` after, the trace of a formerly inexistent `f` says
+  exactly that `f` now exists maximally (`art_trace_inex`), and for the
+  site's proper inexistent it is equivalent to the event itself
+  (`art_trace_isEvent`). The "spectacular isomorphism between their evental
+  traces" (p. 75) that Badiou notes between art and science is that both are
+  Book V's generic trace.
+- *Love*: if `m` and `f` are absolutely different, `Id(m, f) = µ`, then
+  anything below both inexists (`love_lower_inexists`), and if both exist,
+  nothing is above both (`love_upper_incompatible`). Across an event, an
+  existing element below both makes `m` and `f` identical to at least its
+  degree (`love_event`): **the encounter abolishes the "no relation" it
+  starts from**. Badiou's "there is no relation between the sexes" (p. 73)
+  describes the world before the encounter only.
+
+**Finding 31: two versions of the amorous trace.** The text gives
+`(∃u)[u ≤ f and u ≤ m]` (p. 74); Table 1.1 gives `(∃u)[m ≤ u and f ≤ u]`
+(p. 77). These are the lower and upper readings above, and they are not
+equivalent.
+
+### 15.4 Where Book I resists formalization
+
+- **Bar, erasure and extinction** have no counterpart in the Greater Logic.
+  The syntax captures everything Badiou says about their *positions*, and the
+  semantic results above hold for every choice of their meaning. What they
+  mean is not fixed by the text.
+- **Resurrection**, the reactivation of a truth in a new world (Spartacus,
+  Toussaint-Louverture, the Spartakists), needs a notion of truth as a
+  generic subset and maps between worlds with different transcendentals.
+  Neither is formalized yet.
+- **The political trace** `ε ⇒ (St(A) = α)` (p. 72) fixes "the errant
+  superpower of the state", which in *Being and Event* is the undetermined
+  excess of `|P(A)|` over `|A|`. Formalizing it would need forcing.
+- **The tables of affects and names** (pp. 77–78) are a classification, not a
+  theory; there is nothing to prove.
+
+### 15.5 What it means
+
+The syntax of Book I is exact: every claim Badiou makes about how his
+formulas are built, what lies above and below their bars, and in what order
+the figures presuppose one another, checks out. The semantics is where the
+interest lies, and it says three things.
+
+First, the reactive and obscure subjects only make sense as relations to the
+*passage* between two states of a world. Negating the trace has content
+before the event and none after it. This is the same lesson as Book V's
+Finding 12, now for the subject: the figures of reaction and obscurantism
+are defined by their relation to a change, not by a position inside a world.
+
+Second, the traces of the truth procedures, read inside one world, are empty
+or impossible, and read across an event they are all Book V's
+absolutization of an inexistent. The typology of truths is, formally, one
+structure with four names.
+
+Third, and most consequentially, under the postulate of materialism the body
+plays no formal role in what a subject can do. Which points get treated is
+decided by the transcendental. Badiou's rhetoric of the body, of
+organization, discipline and "specialized detachments" (p. 68), has no
+formal counterpart. Either the postulate must be weakened (the split of the
+postulate proposed by Veilahti is the natural test), or the definition of the
+body must be changed so that it is not automatically saturated by the
+localizations of `ε`, or one accepts that what a body *can* do is decided by
+its world, and that Book I's growing body describes something, perhaps a
+passage between worlds, that the formalism does not yet capture. The result
+also gives a sharp form to Badiou's remark that truths are rare (p. 491): in
+Boolean power-set worlds with three or more atoms, a principal point is never
+treated by any materialist body.
 
 ---
 
@@ -1820,7 +2165,9 @@ depend on the choice.
 | World (Book IV §1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Finding 7 holds for the stated conditions. Under the alternative inaccessibility is standard, but Badiou does not assume it. |
 | Site (p. 366) | An object with a designated element playing the role of `A ∈ A` | Literal self-membership | The literal reading is impossible in ZF, as Badiou says (p. 391). No finding depends on this choice. |
 | Event (p. 394) | A passage between two indexings of the same multiple (Section 12.2) | One indexing, as the table literally reads | Under the alternative there are no events (Finding 12). Findings 15 and 16 concern the two-indexing reading, which p. 484 supports. |
-| Point in Book VII (p. 487) | Any monotone map sending `M` to 1 (`PointLike`) | Book VI's points (frame homomorphisms) | Book VI points are monotone and send `M` to 1, so every Book VII result applies to them. The counterexamples use the identity point, which is a Book VI point on `{0, 1}`. |
+| Point in Book VII (p. 487) | Any monotone map sending `M` to 1 (`PointLike`) | Book VI's points (frame homomorphisms) | Book VI points are such maps (`Point.toPointLike`), so every Book VII result applies to them. The counterexamples use the identity point, which is a Book VI point on `{0, 1}`. |
+| Present (pp. 52, 453, 592) | The set of points the body treats | The predicate `π = ε → ( )` of p. 453 | Under the alternative the present is just existence (Finding 27). Finding 29 concerns our reading. |
+| `⇒` and `¬` in the mathemes (Book I) | The Greater Logic's dependence and reverse; bar, erasure and extinction left arbitrary | Sui generis operations | Finding 28 holds for our reading and every choice of the other three operations. Badiou calls the mathemes "sui generis" (p. 389). |
 
 Findings 3, 5, 7, 13, 14, 16 and 19–23 do not depend on the reading of
 "real atom". Findings 1, 2, 4, 6, 9, 11, 15, 17 and 18 depend on it, and on
@@ -1869,11 +2216,13 @@ Lean checks both branches. Finding 16, the death of the site, survives both.
 Badiou asked the Greater Logic to be read with "a more vigilant tracking of
 consecutions" (p. 39). Read that way, most of it holds: Book II, atomic
 logic, real synthesis, relations, universal exposure, points and most of the
-theory of the body are correct, often in Badiou's own words. Outside two
-separate issues (the size of worlds, Finding 7, and the tensed example,
-Finding 23) the failures cluster at one conceptual point. That is a good
-outcome for a philosophical text of this ambition, and it makes the
-remaining problem easy to state.
+theory of the body are correct, often in Badiou's own words. In the Greater
+Logic and its sequels, outside two separate issues (the size of worlds,
+Finding 7, and the tensed example, Finding 23), the failures cluster at one
+conceptual point. In Book V and Book I a second pattern appears: concepts
+that only make sense across two states of a world are written as if inside
+one (Findings 12, 28, 30). That is a good outcome for a philosophical text of
+this ambition, and it makes the remaining problems easy to state.
 
 **2. The postulate of materialism is a completeness axiom.** It does no work
 in the logic of appearing (Findings 3 and 8). It does not create the
@@ -1919,7 +2268,17 @@ points are decisions, a world rich in nuance is a world rich in possible
 decisions, which sits uneasily with the book's association of nuance with
 democratic materialism and of decision with the Two.
 
-**8. What formalization can and cannot do for philosophy.** The proof
+**8. The subject is decided by the world.** Book I's syntax is exact, but
+its semantics moves the weight of subjectivity from the body to the world.
+Reaction and obscurantism exist only as relations to a passage between
+states of a world (Finding 28), the four truth procedures share one formal
+trace (Finding 30), and under the postulate the points a body can treat are
+fixed by the transcendental (Finding 29). Badiou's theory of organization,
+the claim that "the incorporation into the True is a question of
+organization" (p. 40), has as yet no formal counterpart. This is the most
+serious open problem the formalization raises for the book's philosophy.
+
+**9. What formalization can and cannot do for philosophy.** The proof
 assistant did not decide any philosophical question. It decided which of
 Badiou's sentences follow from which of his definitions, located every place
 where a definition had to be interpreted, and produced, for each failure,
@@ -1936,8 +2295,10 @@ and repaired, in that light.
 
 ### 19.1 What remains to be done
 
-1. **Book I.** Formalize the operations and figures of the subject and their
-   link to the theory of the body (Section 15).
+1. **Make the body matter.** Find a weakening of the postulate, or a
+   revised definition of the body, under which what a subject can do depends
+   on its body (Finding 29). Veilahti's split of the postulate (item 4) is
+   the first test.
 2. **Package the topos theorem.** State the equivalence of Section 11.3 as a
    Mathlib `CategoryTheory.Equivalence` with Mathlib's sheaves on the
    canonical topology of the frame `T`.
@@ -1945,12 +2306,13 @@ and repaired, in that light.
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
    (Remark R4).
-4. **Connect Books VI and VII.** `Body.lean` uses only the two properties of
-   points that Book VII needs; restate it with `BookVI.Point`.
-5. **Split the postulate.** Veilahti argues the postulate bundles two
+4. **Split the postulate.** Veilahti argues the postulate bundles two
    assumptions; test which results need which half.
-6. **A graded theory of change.** Develop the two-parameter typology
+5. **A graded theory of change.** Develop the two-parameter typology
    suggested by partial sublation (Section 12.4).
+6. **Resurrection and truths across worlds.** Book I's fourth destination
+   needs truths as generic subsets (*Being and Event*) and maps between
+   worlds with different transcendentals (Section 15.4).
 
 ### 19.2 Conclusion
 
@@ -1971,6 +2333,15 @@ element. Repairing it is not hard, and the repaired theory is both standard
 mathematics and, we have argued, better philosophy: it says that being
 exceeds appearing even at the level of the atom, which is what a materialism
 of the multiple should say.
+
+One problem is harder. The formal theory of the subject, read through the
+later books, assigns what a subject can do to its world rather than to its
+body (Finding 29). Badiou's materialist dialectic stakes everything on
+bodies that organize themselves to treat points. As the formalism stands, a
+body under the postulate of materialism already contains everything it
+could need, and what it treats is decided by the transcendental. Giving the
+body real work to do, by weakening the postulate or redefining the body, is
+the main open question this formalization leaves for the philosophy.
 
 ---
 
@@ -2027,6 +2398,13 @@ of the multiple should say.
 | Body, incorporation, formulas 1–7 | 483–487 | `Incorporated`, `body`, `incorporated_iff_le`, `body_compat`, `self_isEnvelope_body` | `Body.lean` |
 | Formula 8 | 486–487 | `BodyCounterexample.formula8_false`, `body_max_atom` | `Body.lean` |
 | Efficacious part, organ | 488–490 | `efficacious`, `organ_mem_efficacious`, `organ_ill_defined`, `TreatsPoint`, `treatsPoint_iff_forall` | `Body.lean` |
+| Atonic worlds exist; classicization | 420, 444–446 | `regularCBA`, `regular_atonic`, `Tree.atonic`, `atonic_iff_no_isolate`, `Tree.classicization_kills_points` | `BookVI/Atonic.lean` |
+| Enough points; classical point spaces | 414–415, 441 | `enoughPoints_iff`, `enoughPoints_iff_atomic`, `classical_Int_eq`, `classicalRepr`, `Tree.not_discrete` | `BookVI/Spatial.lean` |
+| Book VI points in Book VII; "the world must not be atonic" | 474 | `Point.toPointLike`, `no_treatment_of_atonic` | `BookVI/Bodies.lean` |
+| Mathemes; dominant instance, unconscious, destinations | 49–63 | `Matheme.faithful`, `reactive`, `obscure`, `body_double_bar`, `destinations`, `faithful_mem_reactive`, `obscure_dearticulates` | `BookI/Matheme.lean` |
+| Present as predicate; negation of the trace | 52–61, 453 | `presentDeg_eq_E`, `mem_body_iff_conseq`, `eval_negTrace_imp`, `obscure_indep_body`, `furet_top` | `BookI/Semantics.lean` |
+| Treating a point; the present | 52, 488–491, 592 | `Treats`, `treatsPoint_vacuous`, `exists_body_elem`, `treats_iff_of_strict`, `present_indep`, `Powerset3.not_treats` | `BookI/Present.lean` |
+| Traces of the truth procedures | 72–77 | `art_trace_iff`, `art_trace_isEvent`, `love_lower_inexists`, `love_event` | `BookI/Traces.lean` |
 
 ## Appendix B. Checking the results yourself
 

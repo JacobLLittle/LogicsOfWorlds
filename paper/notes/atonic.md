@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 13.3 (Finding 24) and 13.4 (2026-12-15).*
+
 # Note for the editor: an explicit atonic world (Book VI)
 
 File: `LogicsOfWorlds/BookVI/Atonic.lean`. Compiles with no `sorry`; the key
