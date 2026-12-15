@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–51; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–53; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -4247,9 +4247,10 @@ it, and the theorem that the generic extension is again a model. That
 machinery comes from a library we did not write.
 
 **Credit.** The forcing core used here is Chucheng Xiang's
-`zfc-forcing-lean` (Lean 4, Apache License 2.0), vendored unchanged in
-substance into the directory `ZFCForcing/` (its provenance, licence and the
-few mechanical changes are recorded in `ZFCForcing/README.md`). It provides
+`zfc-forcing-lean` (Lean 4, Apache License 2.0), vendored into the
+directory `ZFCForcing/` (its provenance, licence and the
+few changes, mechanical ones and the parametrization of Cohen's theorem by
+the cardinal `δ` (Section 27.7), are recorded in `ZFCForcing/README.md`). It provides
 countable models of ZFC as first-order structures in Mathlib's model
 theory, Kunen's forcing relation, the definability and truth lemmas, the
 generic extension as a model of ZFC, the preservation of cardinals by chain
@@ -4547,7 +4548,142 @@ compatibility: `γ₁ = γ̄₀` is compatible with `γ̄₀`, and then `π₂` 
 both `γ̄₀` and its contrary (`TCond.printed_antichain_slip`). With fresh
 triplets the construction works (`TCond.exists_infinite_antichain`).
 
-### 27.6 What it means
+### 27.6 The extension adds no ordinal (Finding 52)
+
+**What Badiou says.** At the opening of the exploration of the generic
+extension, Badiou announces: "the extension S(♀) does not contain any
+supplementary ordinal with respect to S" (p. 384), meaning "the *natural*
+part of a generic extension remains that of the fundamental situation:
+extension via the indiscernible leaves the natural multiples invariant"
+(p. 384). The reason this concerns nature is Section 21: the natural
+multiples are exactly the ordinals. The claim is repeated in the summary of
+Meditation 36 (p. 428, item j), and it is load-bearing in Appendix 11: to
+show that an absented cardinal needs an uncountable antichain, Badiou takes a
+function from an ordinal `α` onto `δ` in `S(♀)` and says "we know that the
+ordinals of S(♀) are the same as those of S (Meditation 34, Section 6).
+Therefore the ordinal α is an ordinal in S" (p. 475). Without it `α` would
+have no canonical name in `S` and the argument would not start.
+
+His proof (p. 385) takes the least ordinal `α` that belongs to `S(♀)` and not
+to `S`. Every `β ∈ α` is in `S` and has a canonical name `μ(β)`, so
+`μ = {⟨μ(β), ∅⟩ / β ∈ α}` has value `α`, and by recurrence its nominal rank is
+at least `α`. Ranks of names in `S` are ordinals of `S`, and `α ∉ S`, so "the
+name μ does not belong to S, and thus the ordinal α is not named in S" and
+cannot belong to `S(♀)`, "because 'belonging to S(♀)' means precisely 'being
+the referential value of a name which is in S'" (p. 385).
+
+**Finding 52: the claim is true, and the proof on p. 385 is incomplete.**
+The supposition "`α` belongs to `S(♀)`" gives *some* name `ν ∈ S` with value
+`α`; it does not say that `ν` is the canonical `μ`. What Badiou shows is
+that `μ ∉ S`, which rules out one candidate. The contradiction needs that
+*every* name whose value is `α` has nominal rank at least `α`, the general
+fact that the rank of the value of a name is bounded by the rank of the
+name; the proof on p. 385 only proves its instance for canonical names. The
+missing lemma is `Subject.ordinal_subset_nameRank`: if some condition forces
+`σ = β̌`, the canonical name of an ordinal `β` of `S`, then `β` is contained
+in the nominal rank of `σ`. The proof is by induction on `β`: for `γ ∈ β` the
+pair `⟨γ̌, ∅⟩` is in `β̌`, so forcing `σ = β̌` supplies a pair `⟨σ', s⟩ ∈ σ`
+with a condition forcing `σ' = γ̌`, and induction applies to `σ'`, whose rank
+is below that of `σ`.
+
+From it, `Subject.ordinals_exactly` says that an element of `S(♀)` is an
+ordinal of `S(♀)` if and only if it is the image `β̌` of an ordinal `β` of `S`
+(`Subject.exists_ordinal_embed` for the hard direction,
+`Subject.ordinals_persist` for the easy one). Write `x = R♀(τ)` with `θ` the
+nominal rank of `τ`. The ordinal `θ + 1` of `S` is neither the value of `τ`
+(that would give `θ + 1 ⊆ θ`) nor the value of any name occurring in `τ`
+(that would give `θ + 1 ⊆ rank π ∈ θ`), so by trichotomy `x` lies below
+`θ + 1` and is some `β̌`. The lemma is used for all names, and minimality of
+`α` is not needed. The statement holds for any model of ZFC, not only a
+countable transitive one (`BeingAndEvent/Ordinals.lean`, on the vendored
+library). For a countable transitive `S` it says literally that `S` and
+`S(♀)` have the same ordinals.
+
+**What it means.** Nature is rigid while quantity is errant. A cardinal of
+`S` can be absented in `S(♀)`, no longer a cardinal (p. 475), but it remains
+an ordinal, and no new ordinal ever appears. What changes is the *state*:
+which parts of `ω₀` exist, how many, which ordinals count as cardinals. This
+is the precise form of Badiou's remark that the extension "is neither more
+complex nor more natural than the situation" (p. 386). It does not touch
+"Nature does not exist": the ordinals of `S(♀)` still form no set.
+
+### 27.7 Cohen's theorem for every cardinal (Finding 53)
+
+**What Badiou says.** The aim of Meditation 36 is the errancy of excess: the
+cardinal of `p(ω₀)` has no fixed value. In his order of choices: "We shall
+show that |p(ω₀)| can, in a generic extension S(♀), surpass an absolutely
+indeterminate cardinal δ given in advance" (p. 420), with `δ` "an
+indeterminate cardinal of S, such that it is superior to ω₀ (in S)" (p. 420).
+First a cardinal of the situation, then an extension. The construction
+(Section 27.3) gives, for each `γ ∈ δ`, a part `γ(♀)` of `ω₀`, pairwise
+different, so `|p(ω₀)|` is "at least equal to δ" (p. 422). The worry is
+whether `δ` is still a cardinal in the extension: "Is it certain that δ is
+still a cardinal in the generic extension?" (p. 423). Cohen's conditions
+have only denumerable antichains (Appendix 12), so "the cardinals are all
+maintained" (p. 426), with the moral that "A generic procedure can reveal the
+errancy of quantity, but it cannot cancel out the being in respect of which
+there is quantitative evaluation" (p. 426). The summary repeats the result:
+"sets of conditions exist which force, in a generic extension, the set of
+parts of ω₀ to surpass any given cardinal of that extension" (p. 428,
+item k).
+
+**What the formalization shows.** The vendored library proved Cohen's theorem
+for one cardinal, `δ = ω₂`. Nothing in its proof uses more than "`δ` is a
+cardinal above `ω₁`", so the Cohen file is now stated for an arbitrary
+`δ`: `cohenPosetAt δ` is the poset of finite partial functions
+`δ × ω ⇀ 2`, `cohenPosetAt_ccc δ` its countable chain condition, and
+`cohenAt_models_not_CH` says that for a cardinal `δ` of `S` with `ω₁ ∈ δ` and
+any generic part, the image of `δ` is a cardinal of `S(♀)`, injects into the
+set of parts of `ω₀` there, and `S(♀) ⊨ ¬CH`. The mathematics is Chucheng
+Xiang's; the parametrization is the only change to his file
+(`ZFCForcing/README.md`). Badiou's statements, in `Subject.lean`:
+
+| Badiou | Lean |
+|---|---|
+| For every cardinal `δ` of a denumerable `S` with `ω₁ ∈ δ`, an extension where `δ` stays a cardinal, `|δ| ≤ |p(ω₀)|` and CH fails (p. 420) | `errancy_of_excess_any` |
+| "The cardinals are all maintained" (p. 426), for conditions over any `δ` | `cohenAt_maintains_cardinals` |
+| Every cardinal of `S(♀)` is the image of a cardinal of `S` (the converse of the principle of inexistents, p. 426) | `cardinals_of_extension` |
+| Strict version: for every cardinal `δ ≥ ω₁` an extension with `|δ| < |p(ω₀)|` (conditions over `δ⁺`) | `errancy_of_excess_surpass` |
+| In every situation some cardinal has no injection into the set of parts of `ω₀` | `no_extension_surpasses_every_cardinal`, `exists_cardinal_not_le_parts` |
+
+The converse in the third row needs Finding 52: an element of `S(♀)` that is
+an ordinal is already an image, so nothing but images of cardinals of `S` can
+be a cardinal of `S(♀)`. Countability of `S` is used only to obtain the
+generic part, as in Badiou's remark that "if the situation is denumerable,
+there exists a generic part" (p. 427, item d).
+
+**What checks out.** Badiou's claim is true in the order of Section 4: for
+every cardinal given in advance there is an extension where the state is at
+least that large, the cardinal survives, and CH is false. The excess of the
+state has no bound that the situation can name. Together with Finding 52,
+Cohen's extension changes neither the natural multiples nor the list of
+cardinals; what changes is where the state sits in that list. This is the
+sense of the sentence of p. 426: the being of quantity is untouched, and its
+evaluation is errant.
+
+**What fails: two slips (Finding 53).**
+
+- *The summary reverses its quantifiers.* "To surpass any given cardinal of
+  that extension" (p. 428, item k), read in the order written (one extension,
+  then all its cardinals), says that one set of conditions makes `p(ω₀)`
+  exceed every cardinal of the extension. That is false in every
+  situation: `p(ω₀)` is a set with a cardinality `c`, and `c⁺` is a cardinal
+  of the extension it does not reach (`no_extension_surpasses_every_cardinal`).
+  Section 4's "given in advance" (p. 420) is the correct order. The point
+  survives, sharper: in each extension the state *has* a definite measure;
+  what errs is that no measure is fixed by `S`.
+- *A strict sign where the construction gives a weak one.* On p. 424 Badiou
+  writes "the conclusion |p(ω₀)| > |δ| possesses the full sense of the
+  veridical errancy of statist excess", while pp. 422, 423, 425 and
+  Appendix 9 prove `≥`. Strictness follows by applying the construction to the
+  next cardinal, which is also maintained (`errancy_of_excess_surpass`).
+
+What is proved is a lower bound, not a value, and Badiou rightly claims no
+more here: the continuum cannot have countable cofinality (König), so it can
+never be `ℵ_ω`. The place where he is loose about this is his statement of
+Easton's theorem (Finding 37), not Meditation 36.
+
+### 27.8 What it means
 
 **The ontological schema of the subject stands.** Badiou's claim that
 ontology can think "the type of being to which the fundamental law of the
@@ -4575,6 +4711,13 @@ on that power: a truth can make a positive statement true or falsify a
 qualification, but it can never make a non-existence appear that was not
 already there.
 
+**The extension changes the state, not nature or the cardinals.** No new
+ordinal appears (Finding 52, whose proof Badiou leaves incomplete), the
+cardinals of `S(♀)` are exactly the images of those of `S` from `ω₁` on, and
+Cohen's theorem holds for every cardinal given in advance (Finding 53).
+Quantity errs in where the state sits among the cardinals, not in which
+cardinals there are.
+
 **The appendices are mostly sound, with local slips.** Appendices 8, 9, 10
 and 12 check out, and Appendix 12's induction on length is an elegant
 correct proof. Appendix 7's recapitulated definition and Appendix 11's
@@ -4596,6 +4739,8 @@ construction need repairs, and both repairs are small.
 | 45 | Appendix 11: the antichain criterion | 474–476 | Construction wrong, conclusion right by counting | `CCond.appendix11_gap`, `card_le_mul_of_cover` |
 | 46 | Appendix 12: every antichain is denumerable | 477–479 | **Confirmed** (non-standard proof by length); example needs fresh triplets | `TCond.antichain_countable`, `TCond.printed_antichain_slip` |
 | 47 | Negation in forcing is modal | 415 | Observation: true for strong forcing only; for density-closed forcing `¬¬A` is forced exactly where `A` is | `Subject.forces_not_not_iff` |
+| 52 | The generic extension adds no ordinal | 384–386, 428, 475 | True; the proof on p. 385 only excludes the canonical name of a would-be new ordinal, and the rank bound for arbitrary names is the missing step | `Subject.ordinal_subset_nameRank`, `Subject.ordinals_exactly` |
+| 53 | Cohen's theorem for every cardinal `δ > ω₁` in Badiou's order (`δ` first, then the extension); every cardinal of `S(♀)` comes from `S` | 420–428 | **Confirmed**; two slips: the summary's "any given cardinal of that extension" (p. 428, k) reverses its quantifiers, and p. 424 prints `>` where the construction gives `≥` | `Subject.errancy_of_excess_any`, `cohenAt_maintains_cardinals`, `cardinals_of_extension`, `errancy_of_excess_surpass`, `no_extension_surpasses_every_cardinal` |
 | — | The void, nature does not exist, infinity as a second decision, no event, the indiscernible exists and is not in `S`, names, nothing disappears, principle of inexistents, Appendices 8–10 | various | Verified as stated (Remarks R8, R9 for small slips) | Sections 21–27 |
 
 **What it means.** The mathematics of *Being and Event* is in better shape
@@ -4739,6 +4884,8 @@ appear in the worlds of the second (Section 19.1).
 | Appendix 7: rank-0 names | 462–466 | `ref_eq_of_forcesEq`, `converse_empty`, `printed_proof_step_fails`, `ref_eq_iff_exists_forcesEq`, `Series.printed_converse_fails`, `Series.bot_not_forces_self` | `RankZero.lean` |
 | Appendix 8: quasi-completeness of `S(♀)` | 466–470 | `Name.countable_image_ref`, `Name.isTransitive_image_ref`, `Name.ref_unionName`, `Name.sna_slip`, `Name.exists_sna_of_mem_ref` | `Extension.lean` |
 | Appendices 9–12: Cohen's conditions, the collapse, antichains | 420–426, 471–479 | `TCond.incompatible_iff`, `TCond.exists_generic_parts`, `CCond.exists_generic_onto`, `CCond.appendix11_gap`, `card_le_mul_of_cover`, `TCond.antichain_countable`, `TCond.printed_antichain_slip`, `TCond.exists_infinite_antichain` | `CohenConditions.lean` |
+| The generic extension adds no ordinal; ordinals of `S(♀)` are the images of those of `S` | 384–386, 428, 475 | `Subject.ordinal_subset_nameRank`, `Subject.ordinals_exactly`, `Subject.exists_ordinal_embed`, `Subject.ordinals_persist` | `Ordinals.lean` |
+| Cohen's theorem for every cardinal; cardinals maintained and exactly those of `S`; strict version; no extension exceeds all its cardinals | 420–428 | `cohenPosetAt`, `cohenPosetAt_ccc`, `cohenAt_models_not_CH`, `errancy_of_excess_any`, `cohenAt_maintains_cardinals`, `cardinals_of_extension`, `errancy_of_excess_surpass`, `no_extension_surpasses_every_cardinal`, `exists_cardinal_not_le_parts` | `Subject.lean`, `ZFCForcing/Cohen/CohenForcing.lean` |
 | Forcing library (not ours): countable models of ZFC, Kunen's forcing, truth lemma, Cohen and `L` | — | `Forces`, `ForcingExt`, `ZFC_consistent` | `ZFCForcing/` (Chucheng Xiang, `zfc-forcing-lean`, Apache 2.0) |
 
 ## Appendix B. Checking the results yourself
