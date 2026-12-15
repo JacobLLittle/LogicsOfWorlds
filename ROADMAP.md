@@ -122,6 +122,7 @@
 - [x] First-order formulas in a world: their topos meaning is computed by forcing, and for Badiou's objects by his operations with existence written in; `(∀x)(∃y)(∀z)ℜ` evaluated (p. 182); read literally, his clauses invert "everything exists" and "something does not exist" (`WorldFormulas.lean`)
 - [x] Equality in a world: the truth value of `a = b` is Badiou's `Id(a, b)`; existence is self-identity and is definable; Leibniz's law holds, graded, for every formula; the subobjects of `1` are `T` as orders (`WorldEquality.lean`)
 - [x] Relations between different objects: many-sorted formulas over several objects, computed by forcing and by Badiou's operations (`WorldSorts.lean`); Badiou's relations (p. 337) are exactly the predicates the world's logic counts as total and functional, up to atoms, when the target obeys the postulate (`WorldRelations.lean`)
+- [x] Universal exposure and the closure of worlds (pp. 340–352): the source of every relation is a universal exponent, so every world is logically complete whatever its size; for every uncountable strong limit `κ` a closed world of size `κ` lacks products and graphs (Lemmas 1–2), repaired exactly by pairing (`Exposure.lean`)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -386,3 +387,31 @@
     Read with Badiou's literal clause for `∀` (p. 181), "every `x` has an
     image" would be `µ` for every predicate, because of the inexistent of
     `A` (`literal_totality`).
+
+43. **Universal exposure is trivial, and the closure of worlds does not give
+    products** (pp. 316–321, 340–341, 345–346). As defined on p. 340, a
+    universal exponent of `ρ : A → B` is a limit of the one-arrow diagram
+    `ρ`, and the source `A` with `id` and `ρ` is always one
+    (`Relation.domain_isUniversalExposition`): an exponent `(C, l, m)`
+    factors through it by `l`, and only by `l`. So every world is logically
+    complete, whatever its objects and its size (`logicallyComplete`), and
+    the "second fundamental thesis of materialism" needs no inaccessibility.
+    Every universal exponent is isomorphic to the source
+    (`IsUniversalExposition.exists_inverse`); Badiou's graph `F_ρ` is the
+    source in disguise (`toGraph`, `toGraph_comp_fst`). Read as categorical
+    completeness, the thesis holds too, again for every world
+    (`World.hasLimits`). The set-theoretic half fails: Lemma 1 uses binary
+    union, which the closure conditions of pp. 332–333 do not give. For every
+    strong limit `κ > ℵ₀` there is a closed world with exactly `κ` elements,
+    the union of the world of Zermelo numerals and the worlds of the ordinals
+    below `κ`, containing sets `A`, `B` such that no element of the world
+    contains a pair `(a, b)` with `a ∈ A`, `b ∈ B`; so `A × B` and the graph
+    of every function `A → B` are missing
+    (`Exposure.exists_closedWorld_without_products`). This covers Badiou's
+    own "inaccessible" (`ℶ_ω`, `badiouInaccessible_world_without_products`)
+    and the standard one (`inaccessible_world_without_products`). A closed
+    world has all products iff it is closed under pairs
+    (`prod_closed_iff_pair_closed`), and then it has every graph. Badiou's
+    pair `{a, {a, b}}` is injective by foundation, as he says (`bpair_inj`),
+    but Lemma 1 separates it from `A ∪ P(A ∪ B)`, one power set too low
+    (`bpair_not_mem_badiouSet`). Note `paper/notes/exposure.md`.
