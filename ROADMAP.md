@@ -92,9 +92,19 @@
 - [x] Conditions, correct parts, dominations, generic parts; the generic is not in S; existence for denumerable S (`Generic.lean`)
 - [x] Badiou's 0/1 series: every example on p. 371 checked; the generic determines a new real (`Series.lean`)
 - [x] Names, referents, canonical names, the name of the indiscernible (`Names.lean`)
-- [ ] Forcing relation and truth lemma (Meditations 35–36) over a countable transitive model
-- [ ] Cohen: `2^ℵ₀ > ℵ₁` in a generic extension (Meditation 36)
-- [ ] Constructible universe and Gödel's `L` (Meditations 27–29)
+- [x] Forcing relation and truth lemma (Meditations 35–36) over a countable model of ZFC (see Milestone 13)
+- [x] Cohen: `2^ℵ₀ > ℵ₁` in a generic extension (Meditation 36; see Milestone 13)
+- [ ] Constructible universe and Gödel's `L` (Meditations 27–29): the vendored library proves `L ⊨ ZFC + CH`; Badiou's own claims there are not yet checked one by one
+
+## Milestone 13: Being and Event, forcing and the subject (done)
+- [x] Vendored a sorry-free Lean 4 forcing library (Xiang's `zfc-forcing-lean`, Apache 2.0): countable models of ZFC, Kunen's forcing, definability and truth lemmas, the generic extension is a model of ZFC, Cohen's `Add(ω, ω₂)` gives `¬CH`, `L ⊨ CH` (`ZFCForcing/`)
+- [x] Fundamental law of the subject in both of Badiou's forms; forcing is definable in `S`; negation; the three cases with converses (`BeingAndEvent/Subject.lean`)
+- [x] Consistency, "theorem or undecidable", independence of CH; Meditation 35: veracity in `S` can change, the "undecidable" outcome is impossible, nothing disappears, principle of inexistents
+- [x] Appendix 7: forcing of equality for names of rank 0; the printed definition against the one the proof uses (`RankZero.lean`)
+- [x] Appendix 8: the extension is denumerable, transitive and closed under union; the separation step (`Extension.lean`)
+- [x] Appendices 9–12: Cohen's triplet conditions, `δ` distinct generic parts, the collapse, the antichain criterion (repaired by counting), every antichain is denumerable (`CohenConditions.lean`)
+- [ ] Cohen's theorem for an arbitrary cardinal `δ` of `S` inside the library (it has `δ = ω₂`)
+- [ ] "The ordinals of `S(♀)` are those of `S`" (p. 475): the converse direction
 
 ## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
 - [x] Every core definition compared with the text; counterexamples satisfy the full axioms
@@ -261,3 +271,55 @@
     (`iInf_property_eq_bot`); "everything exists" is `M` in the topos and `µ`
     on his reading (`forallGlobal_existence`). The two agree when every
     constant exists absolutely, as in Book II's examples.
+33. **The fundamental law of the subject is a theorem** (pp. 410–412). Over
+    any countable model of ZFC (not only a transitive one), a condition `π`
+    forces a statement iff the statement is veridical in every generic
+    extension through `π` (`Subject.forces_iff_forall_generic`), and the
+    statement is veridical in `S(♀)` iff some condition of `♀` forces it
+    (`Subject.fundamental_law`). "π forces λ" is decidable inside `S`, as
+    Badiou says (`Subject.forces_definable`); the axioms are forced by `∅`
+    and `S(♀)` is again a model (`Subject.generic_extension_models_ZFC`);
+    a veridical statement is either a theorem or undecidable
+    (`Subject.theorem_or_undecidable`), and CH is undecidable
+    (`Subject.CH_independent`), on the vendored `ZFCForcing/` library.
+34. **The third of Badiou's three cases is false as printed** (pp. 414,
+    416): a statement forced by a condition `π` can be veridical in an
+    extension whose generic part does not contain `π`
+    (`Subject.printed_case_three_fails`; the same for his 0/1 series in
+    `Series.forced_true_without_forcing_condition`). The correct third case:
+    forceable but not forced by `∅` iff veridical in some generic extensions
+    and erroneous in others (`Subject.forceable_not_forced_iff`).
+35. **A truth can modify the veracity of a statement in the situation**
+    (p. 406, against Meditation 35's "it is not possible to modify the
+    established veracity of a statement"): CH holds in `L` and fails in its
+    Cohen extension (`Subject.veracity_modified`). It cannot modify what
+    ontology proves. The outcome "nothing forces it in the truth" (p. 407)
+    never happens: the conditions deciding a statement are dense, so every
+    generic part decides it (`Subject.generic_decides`).
+36. **Appendix 7's recapitulated definition breaks the fundamental
+    equivalence** (pp. 462–466). With the case split printed on p. 465 the
+    forcing of `μ₁ ⊂ μ₂` fails the converse of the equivalence
+    (`Series.printed_converse_fails`); Badiou's proof on p. 466 uses the disjunctive
+    relation, for which both directions hold (`converse_sub`,
+    `ref_eq_iff_exists_forcesEq`). Even repaired, the relation is strong
+    forcing: `∅` does not force `μ = μ` (`Series.bot_not_forces_self`).
+37. **Appendix 11's construction does not give an antichain** (pp. 474–476):
+    the sets `©(βγ)` are incompatible only for the same `β` and compatible
+    across `β` in the collapse of Appendix 10 (`CCond.appendix11_gap`). The
+    criterion itself is right and follows by counting:
+    `|δ| ≤ |α| · ω₀` when each `β` has a denumerable antichain
+    (`card_le_mul_of_cover`, `not_cover_of_countable_antichains`).
+38. **Appendix 12 is a correct proof of the countable chain condition**
+    (pp. 477–479), by induction on the length of conditions, formalized as
+    written (`TCond.antichain_countable`). Its example of an infinite
+    antichain needs fresh triplets, not merely compatible ones
+    (`TCond.printed_antichain_slip`, `TCond.exists_infinite_antichain`).
+39. **Negation is not modal for Kunen's forcing** (p. 415). Badiou's clause
+    "no condition dominating `π` forces `λ`" is the definition
+    (`Subject.forces_not_iff`), but for density-closed forcing `¬¬λ` is
+    forced exactly where `λ` is (`Subject.forces_not_not_iff`). Badiou's
+    modal reading fits strong forcing, which is what his Appendix 7 relation
+    is. Appendix 8's denumerability, transitivity and union check out
+    (`Name.countable_image_ref`, `Name.isTransitive_image_ref`,
+    `Name.ref_unionName`); its separation step "μ₃ ∈ Sna(μ₁)" (p. 470) does
+    not follow as stated and is repaired by `Name.exists_sna_of_mem_ref`.
