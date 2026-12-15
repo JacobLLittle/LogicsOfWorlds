@@ -227,6 +227,7 @@ following his own proof.
 | Book II | The transcendental's axioms are exactly those of a *frame* (complete Heyting algebra); reverse and dependence are Heyting negation and implication; the three characterizations of a classical world are equivalent | pp. 153–190 |
 | Book III | P.1–P.7, including the fundamental theorem of atomic logic (P.7, real synthesis) | pp. 243–276 |
 | Scholium | Existence of the gluing element in the "complete form of the onto-logy of worlds"; Badiou's coherence condition is exactly the sheaf matching condition | pp. 289–295 |
+| Scholium | "A world … is a Grothendieck topos": the sheaves of atoms of a world's objects are all the sheaves on `T`, whose canonical topology has Badiou's territories as covers; objects and relations form a topos up to atoms, or literally under the strict postulate (the Fourman–Scott theorem) | pp. 294–295, 538, 548 |
 | Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism") | pp. 331–352 |
 | Book V | Every line of the Table of the forms of change; the absolutization of the inexistent; destruction under a unique inexistent | pp. 390–396 |
 | Book VI | Points are the frame homomorphisms to `{0, 1}`; positivations form a topology; a classical world is atonic exactly when it has no isolate, and atonic worlds exist; in an atonic world no body treats a point | pp. 420, 438–447, 474 |
@@ -272,7 +273,7 @@ analysed in Section 16.
 | 19 | `Id(x, ε) ≤ Eε` is credited to P.2; it is P.1. | 484 | Citation slip | — |
 | 6 | The onto-logical order `<` is only a preorder on elements. Badiou flags this himself. | 258–259 | Observation | Amphiboly (flagged) |
 | 8 | The sheaf structure Badiou attributes to objects exists for *every* `T`-set and needs no materialism. The postulate's content is that every section comes from an element. | 289–295 | Reframing | — |
-| 11 | "A world … is a Grothendieck topos" is true on the text's own wording (the category of sheaves, p. 295) once the sheaf of Finding 2 is repaired. It is false on the tempting alternative reading, objects with Book IV relations as morphisms, which has no initial object. | 295, 548 | Two readings: true on the text's wording | Amphiboly (alternative reading) |
+| 11 | "A world … is a Grothendieck topos" is true on the text's own wording (the category of sheaves, p. 295) once the sheaf of Finding 2 is repaired. For objects with Book IV relations as arrows it is false under the existence reading of the postulate (no initial object) and true under the strict reading or up to atoms. | 295, 548 | True on the text's wording; one of four readings fails | Amphiboly (that reading) |
 | 14 | In a non-Boolean world the table's last column gives `µ` for facts and weak singularities alike. | 395 | Observation | — |
 | 25 | Points summarize a world only if it has enough of them; a classical world has enough exactly when it is a power set, and its point space is always discrete, so "being in" and "being an element of" coincide there. | 414–415, 441 | Observation | — |
 
@@ -1102,7 +1103,9 @@ rise from nothing, and something else to take its place.
 
 ### 11.1 What Badiou says
 
-The scholium ends with the book's most ambitious mathematical claim:
+The scholium ends with the book's most ambitious mathematical claim. First
+the functor: "Mathematicians, those unconscious ontologists, will say that
+the transcendental functor FA is a 'sheaf'" (p. 295). Then the world:
 
 > "Therefore, considering the world as a whole, we have the category of all
 > the sheaves that go from the transcendental T towards all the objects of
@@ -1110,114 +1113,240 @@ The scholium ends with the book's most ambitious mathematical claim:
 > the 'Grothendieck topos'. A world, as a site of being-there, is a
 > Grothendieck topos." (p. 295)
 
-This sentence is the hinge between the Preface's announcement that the book
-stands "under the condition of the Grothendieck-event" (p. 38) and the
-mathematics. Two precise readings are possible, and they give opposite
-verdicts.
+This sentence is the hinge between the Preface, which places the whole
+book "under the condition of the Grothendieck-event (or of Eilenberg, or
+Mac Lane, or Lawvere. . .) and of the logical theory of sheaves" (p. 38),
+and the mathematics. Badiou's notes say where that mathematics comes from.
+He asks for "accessible expositions of the theory of complete Ω-sets"
+(p. 538) and names the founding article, Fourman and Scott's "Sheaves and
+Logic" of 1979 (p. 539).
 
-### 11.2 Two readings (Finding 11)
+Two of his notions matter for what follows. A **territory** of a degree `p`
+is "every subset of T of which p is the envelope" (p. 294): a family of
+smaller degrees that together make up `p`. And the gluing theorem of
+Section 7 glues compatible elements over a territory.
 
-**The text's own wording: a category of sheaves.** Badiou speaks of "the
-category of all the sheaves that go from the transcendental T towards all
-the objects". Its objects are the sheaves `F_A`, one per object, and its
-arrows are morphisms of sheaves. On this reading the claim is *true*, once
-`F_A` is replaced by the sheaf of atoms of Section 8 (Finding 2 shows `F_A`
-itself is not a sheaf). Section 11.3 proves that the sheaves of atoms of
-Badiou's objects are, up to isomorphism, all the sheaves on `T`, and the
-sheaves on a frame form a Grothendieck topos. Badiou's own note on the
-objection about the postulate points the same way: it speaks of "an
-isomorphism between the universe (the topos, in effect) of sets indexed with
-no regard for the postulate of materialism and the universe (the topos) of
-the sets indexed with the postulate of materialism" (p. 548), which is
-exactly the content of `Completion.lean`.
+**What the claim requires.** A *Grothendieck topos* is a category
+equivalent to the category of sheaves of sets on a small *site*: a small
+category together with a rule (a Grothendieck topology) saying which
+families of arrows count as *covers*. So p. 295 bundles three claims:
+(a) there is a site, presumably built from `T`; (b) each object gives a
+sheaf on it, functorially (the "transcendental functor"); and (c) the
+category of the world's objects is equivalent to the category of all
+sheaves on that site.
 
-**The tempting reading: objects and relations.** A reader who takes the
-world to be the category whose objects are Badiou's objects and whose arrows
-are his relations (Book IV) gets a category that is *not* a topos, because it
-has no initial object, and every topos has one. `no_initial_object`
-(`Topos.lean`) proves this for every transcendental: for every object `I`
-there is an object `B` with two distinct relations from `I` to `B`.
+### 11.2 Four readings, four verdicts (Finding 11)
 
-The argument is short. By the postulate, `I` has an inexistent element `z`.
-Let `B` be `I` with one extra inexistent point `∗` added (`withInexistent`);
-it still satisfies the postulate. The inclusion of `I` into `B` is a
-relation. So is the map that agrees with the inclusion except that it sends
-`z` to `∗`. Both inexistents prescribe the same null atom, so no condition on
-relations can tell the two maps apart, yet they are different functions. In
-a topos, the "empty" object must have exactly one way of mapping into
-anything; Badiou's objects always contain an inexistent, and inexistents can
-be duplicated without any trace in appearing.
+The sentence can be read in four ways, and each is now settled by a theorem
+(`WorldTopos.lean`). Reading A is the sentence's own wording. Readings B1
+to B3 take the world to be the category whose objects are Badiou's objects
+and whose arrows are his Book IV relations, which is how one naturally
+reads it once Book IV has supplied arrows between objects.
 
-An earlier version of this paper took the second reading and counted
+| Reading of p. 295 | Objects | Arrows | Verdict | Lean |
+|---|---|---|---|---|
+| A. The text's wording: "the category of all the sheaves … towards all the objects" | The sheaves of atoms of objects | All morphisms of sheaves | **A topos**: it is all of `Sh(T)` | `atomSheaves_isGrothendieckTopos` |
+| B1. Objects and relations, with the postulate as existence (as p. 251 requires) | Materialist `T`-sets | Relations, as functions | **Not a topos**, for any `T` | `LitWorld.not_isGrothendieckTopos` |
+| B2. Objects and relations, with the postulate as uniqueness (the "single a" of p. 250) | Strictly materialist `T`-sets | Relations, as functions | **A topos** | `StrictWorld.isGrothendieckTopos` |
+| B3. Objects and relations up to atoms (either reading of the postulate) | Materialist `T`-sets | Relations, identified when they agree up to atoms | **A topos**, equivalent to sheaves on `T` | `world_isGrothendieckTopos`, `World.equivSheaf` |
+
+**Reading A: the text's wording.** Badiou's category has *sheaves* as its
+objects. Since `F_A` itself is not a sheaf (Finding 2), take for each
+object its sheaf of atoms (Section 8). `AtomSheaves T` is the category of
+these sheaves with all sheaf morphisms between them. Every sheaf on `T` is
+isomorphic to one of them (Section 11.3), so this category is all of
+`Sh(T)` and is a topos. On this reading the sentence is **true as
+written**, after the repair of the scholium: the sheaves have to be sheaves
+of atoms, not of elements.
+
+**Reading B1: objects and relations, as defined.** `LitWorld T` is the
+category of Badiou's objects with his relations as arrows, exactly as
+defined. It has no initial object (`no_initial_object`, `Topos.lean`), and
+every topos has one, so for every transcendental it is not a Grothendieck
+topos. The argument is short. By the postulate, every object `I` has an
+inexistent element `z`. Let `B` be `I` with one extra inexistent point `∗`
+added (`withInexistent`); it still satisfies the postulate. The inclusion of
+`I` into `B` is a relation, and so is the map that agrees with it except
+that it sends `z` to `∗`. Both inexistents prescribe the same null atom, so
+no condition on relations can tell the two maps apart, yet they are
+different functions. An initial object must have exactly one arrow into
+anything, and Badiou's objects always contain an inexistent that can be
+duplicated without leaving a trace in appearing. This is the amphiboly
+again, at the level of arrows.
+
+**Reading B2: the strict postulate.** `StrictWorld T` has as objects the
+`T`-sets in which every atom is prescribed by exactly one element, with
+relations as arrows and no identification. Here "appear identical" and "are
+identical" coincide (`strict_injective`), and every sheaf is still realized
+inside this category (`FrameSheaf.strict`, Section 11.3). So
+`StrictWorld T` is equivalent to `Sh(T)`. This is precisely the classical
+theorem Badiou cites. In Fourman and Scott's theory, Badiou's atoms are
+called *singletons* (Ax. α.1 and α.2 are their two axioms), and an Ω-set
+is *complete* when every singleton is represented by exactly one element.
+The strict postulate is completeness, word for word, and the central
+theorem of "the theory of complete Ω-sets" (p. 538) is that complete Ω-sets
+form a category equivalent to sheaves on Ω. `StrictWorld.isGrothendieckTopos`
+is that theorem, proved for Badiou's own definitions with his relations as
+arrows.
+
+**Reading B3: up to atoms.** Keep the postulate as existence, as p. 251
+insists, but count two relations as the same arrow when they send each
+element to elements that appear absolutely identical (`Relation.Equiv`).
+The category is then a topos, and it is equivalent to the category of
+reading A.
+
+**Badiou's own note on p. 548.** Discussing an objection about the
+postulate, Badiou writes that "the more arcane aspects of this affair
+involve the existence of an isomorphism between the universe (the topos, in
+effect) of sets indexed with no regard for the postulate of materialism and
+the universe (the topos) of the sets indexed with the postulate of
+materialism" (p. 548). Here he calls the universe of objects "the topos"
+and states the Fourman–Scott fact that imposing the postulate does not
+change it. The results above give this a precise content. Every `T`-set,
+materialist or not, has a sheaf of atoms (Finding 8), and every sheaf is
+the sheaf of atoms of a materialist object, even a strict one. So the two
+universes are equivalent, to `Sh(T)` and to each other, provided their
+arrows are morphisms of atom sheaves. (Book IV relations cannot serve as
+the arrows of sets indexed without the postulate, because P.8 needs it.)
+
+**Verdict.** An earlier version of this paper took reading B1 and counted
 Finding 11 as a false statement. The fidelity audit pointed out that p. 295
-speaks of sheaves, not relations. We now classify Finding 11 as **true on
-the text's wording, given the repair of Finding 2**, and keep the
-no-initial-object theorem as a warning: relations, Book IV's own notion of
-arrow, see differences that sheaves of atoms do not, and the two categories
-coincide only after identifying relations that agree up to atoms.
+speaks of sheaves, not relations, and `WorldTopos.lean` now settles every
+reading. Finding 11 is therefore classified as **true on the text's
+wording, given the repair of Finding 2**. For objects with relations it is
+false under the existence reading of the postulate (B1) and true under the
+strict reading (B2) or up to atoms (B3). The split between B1 and B2 is
+decided by the inconsistency between pp. 250 and 251 (Finding 4).
 
-### 11.3 The repaired claim, proved
+### 11.3 The proof
 
-Both readings meet once two relations are identified whenever they agree up
-to atoms (`Relation.Equiv`), that is, whenever corresponding elements
-prescribe the same atoms. The repository proves this in elementary form.
+**The site: Badiou's territories are the canonical topology.**
+`FrameSite.lean` turns `T` into a site. The transcendental becomes a
+category whose arrows `q ⟶ p` are the inequalities `q ≤ p`. A family of
+degrees below `p`, closed downward, **covers** `p` when its envelope is
+`p`, that is, exactly when it is a territory of `p` (`frameTopology`,
+`mem_frameTopology`, `generate_mem_frameTopology`). The three axioms of a
+Grothendieck topology are checked. And this topology **is** the canonical
+topology of `T` (`frameTopology_eq_canonical`), the largest one for which
+every representable presheaf is a sheaf. A frame carries many Grothendieck
+topologies, so one might think Badiou's choice of territories as covers is
+a choice. It is not: the territories are the topology the transcendental
+carries by itself, determined by its order alone. The word "site" in "a
+world, as a site of being-there" can be taken in the technical sense of
+Grothendieck's school, and the site is canonical.
 
-From `Repair.lean`:
+**The functor: an object goes to its sheaf of atoms.**
+`Appearing.atomSheaf` is the sheaf of atoms of extent `p` of an object, as
+an object of Mathlib's category of sheaves. Restriction is localization
+(`α ↦ α ∩ q`) and gluing is the pointwise envelope; no postulate is needed
+(Finding 8). `World.toSheaf` is the repaired transcendental functor. It
+sends a relation `ρ` to the sheaf morphism "send the atom of `a` to the atom
+of `ρ(a)`" (`Relation.sheafHom`), and preserves identities and composition
+(`sheafHom_idRel`, `sheafHom_comp`). This rests on the elementary results of
+`Repair.lean`: relations respect "prescribes the same atom", a consequence
+of P.8 (`atom_congr`), and induce maps of atoms preserving extent and
+localization (`toAtomMap`, `toAtomMap_comp`).
 
-- every relation induces a morphism between the sheaves of atoms of
-  Section 8, preserving extent and localization (`toAtomMap`), using the fact
-  that relations respect "prescribes the same atom", a consequence of P.8
-  (`atom_congr`);
-- **full**: every morphism of atom sheaves comes from a relation
-  (`AtomMap.toRelation`);
-- **faithful up to atoms**: the two constructions are inverse up to
-  equivalence (`toRelation_toAtomMap`, `toAtomMap_toRelation`);
-- **functorial**: composition of relations goes to composition of sheaf
-  morphisms (`toAtomMap_comp`);
-- the one-point inexistent object is initial up to equivalence
-  (`point_initial_up_to_atoms`).
+**The equivalence.** `World T` is the category of materialist objects over
+`T`, with relations identified up to atoms. **`World.equivSheaf`** is an
+equivalence between `World T` and Mathlib's `Sheaf (frameTopology T)`. Its
+three parts are:
 
-From `Completion.lean`:
+- *faithful* (`Relation.equiv_of_sheafHom_eq`): two relations that give the
+  same sheaf morphism agree up to atoms;
+- *full* (`Relation.exists_sheafHom_eq`, built on `AtomMap.toRelation` of
+  `Repair.lean`): every morphism of atom sheaves comes from a relation,
+  obtained by choosing, for each element, an element that prescribes the
+  image atom, which the postulate of the target provides;
+- *essentially surjective* (`World.ofSheaf`, `World.ofSheafIso`, built on
+  `Completion.lean`): every sheaf `F` on `T` is isomorphic to the sheaf of
+  atoms of an object. The object's elements are all local sections `(p, s)`
+  of `F`, and the identity of two sections is the largest degree on which
+  they agree (`FrameSheaf.toAppearing`, satisfying Ax. Id.1–2), so its
+  existence function is the degree of the section (`E_eq`). **The postulate
+  holds for this object** (`FrameSheaf.materialist`): every atom is
+  prescribed by a section, obtained by *gluing* the restrictions of the
+  sections the atom touches. This is the precise sense in which "every atom
+  is real" *is* the sheaf gluing condition. Its atoms correspond naturally to
+  the sections of `F` (`toSec_injective`, `toSec_surjective`). It even
+  satisfies the **strict** postulate (`FrameSheaf.strict`): two sections
+  that prescribe the same atom have the same degree and the same
+  restrictions, hence are equal. That is what makes reading B2 work.
 
-- **essentially surjective**: every sheaf `F` on `T` comes from one of
-  Badiou's objects. The object's elements are all local sections `(p, s)`,
-  and the identity of two sections is the largest degree on which they agree
-  (`FrameSheaf.toAppearing`, satisfying Ax. Id.1–2). Its existence function
-  is the degree of the section (`E_eq`).
-- **The postulate of materialism holds for this object**
-  (`FrameSheaf.materialist`): every atom is prescribed by a section, obtained
-  by *gluing* the restrictions of the sections the atom touches. This is the
-  precise sense in which "every atom is real" *is* the sheaf gluing
-  condition.
-- The atoms of this object correspond bijectively and naturally to the
-  sections of `F` (`toSec_injective`, `toSec_surjective`, `toSec_res`), so
-  its sheaf of atoms is isomorphic to `F`.
-
-Together these say that the category of sheaves of atoms of Badiou's
-objects is the whole category of sheaves on `T`, so it is a Grothendieck
-topos, and that Badiou's objects and relations, *after identifying what
-appearing cannot distinguish*, form a category equivalent to the
-category of sheaves on `T`, which is a Grothendieck topos. The equivalence is
-proved as its components; packaging it as a Mathlib
-`CategoryTheory.Equivalence` with Mathlib's sheaves on the canonical topology
-is in progress.
+Hence `world_isGrothendieckTopos` and `world_equiv_canonical`: a world up to
+atoms is a Grothendieck topos, on the canonical site of its transcendental.
+`IsGrothendieckTopos` is defined in the repository, since Mathlib has sites
+and sheaves but no name for the predicate: a category is one when it is
+equivalent to the sheaves on some small site. Two consequences are drawn in
+Lean to show that the topos structure is really there.
+`World.isInitialPt`: the world has an initial object, the one-element object
+whose only element does not exist. This is exactly what reading B1 lacks;
+it reappears once relations are taken up to atoms.
+`World.hasSubobjectClassifier`: the world has an object of truth values,
+transported along the equivalence from Mathlib's sheaf categories.
 
 ### 11.4 What it means
 
-Badiou's culminating claim is true as he words it, once his transcendental
-functor is replaced by the sheaf of atoms, and false for the category of
-objects and relations that Book IV invites one to form. The distance between
-the two readings is exactly the distance between elements and atoms.
-The theorem he wants is the classical Fourman–Scott equivalence between
-complete Ω-sets and sheaves, and his postulate of materialism is exactly its
-completeness hypothesis. The construction in `Completion.lean` also runs the
-other way from Badiou's: it starts from a sheaf (a pure structure of
-appearing) and *builds* a materialist object whose elements are its sections.
-So every structure of appearing has a being that realizes it. That is a
-striking converse to the postulate. The postulate says that every "one" in
-appearing has a being behind it; the completion theorem says that for every
-consistent structure of appearing, one can always find beings to put behind
-it.
+**On its own wording the claim is right, and the mathematics behind it is
+exactly the mathematics Badiou cites.** The topos claim is not a loose
+analogy. Read as the text states it, as a category of sheaves, it is true
+once the sheaves are sheaves of atoms. Read as a claim about objects and
+relations, it is the Fourman–Scott theorem, with the postulate of
+materialism as its completeness hypothesis.
+
+**For objects and relations, the text is inconsistent at exactly the point
+that decides the question.** With the "single a" of p. 250, objects with
+relations form a topos. With the correction of p. 251, which Badiou's
+philosophy of appearing requires, they do not. Badiou cannot have both a
+topos of objects and relations and the freedom of two beings to appear as
+one, unless he takes arrows up to atoms or, as p. 295 literally does,
+passes to the sheaves.
+
+**The repair uses Badiou's own principle.** The identification that
+restores the topos is "two relations are the same arrow when they send each
+element to elements that appear identical". That is Badiou's maxim on
+p. 251: "'Atom' is a concept of objectivity, hence of appearing, and its
+laws of difference are not the same as those of ontological difference."
+The topos is the place where "appear identical" legitimately becomes "are
+identical", either by fiat (the strict postulate) or by quotient (the world
+up to atoms). Section 16 returns to this.
+
+**The site is canonical.** Badiou's territories are not one choice among
+many: they are the canonical topology of the transcendental. The "site of
+being-there" is the transcendental itself, with the covers its own order
+determines.
+
+**Retroaction, in a stronger form than Badiou claims.** Badiou wants the
+functor to guarantee "the intelligibility of reascending from the
+transcendental synthesis in appearing back to the real synthesis in
+multiple-being" (p. 289). The equivalence gives more. Not only can each
+object's appearing be traced back to its elements: *every* coherent
+structure of appearing, every sheaf on `T`, is the appearing of some object,
+and that object can be chosen to satisfy the strict postulate. The postulate
+says that every "one" in appearing has a being behind it; the completion
+theorem says that for every consistent structure of appearing one can
+always find beings to put behind it. The price is that the topos sees
+beings only up to isomorphism: it cannot tell an object from the object
+obtained by merging elements that appear identical. What the topos knows of
+a world is its appearing.
+
+**The world's empty object is an inexistent, not the empty set.** The
+initial object of the world up to atoms is a single element that does not
+exist. The empty set is not an object at all, since nothing prescribes its
+null atom. So in the topos that a world is, "nothing" is represented by a
+single inexistent, which fits Book IV's thesis that every object has a
+proper inexistent.
+
+**What topos theory adds (standard facts, not yet formalized).** Since a
+world up to atoms is the topos of sheaves on the frame `T`, its object of
+truth values is the sheaf `p ↦ {q | q ≤ p}`: the transcendental, appearing
+as an object, and the internal logic of the topos is the logic of `T`. That
+is the precise sense in which the transcendental is "the logic" of a world.
+The points of the topos correspond to Book VI's points, and the topos has
+enough points exactly when `T` does (Section 13). So Badiou's atonic worlds
+are toposes without points, and the explicit atonic world of Section 13,
+the regular degrees of the binary tree, is the textbook example of such a
+topos: sheaves on an atomless complete Boolean algebra.
 
 ---
 
@@ -2451,7 +2580,7 @@ depend on the choice.
 | "Real atom" (p. 250) | Prescribed by *some* element | Prescribed by a *unique* element, as worded | See 17.2. Under the alternative, Findings 1, 9, 11 and 15 disappear and p. 251 becomes false. |
 | `b = a ⌠ p` (p. 254), `ρ(a ⌠ p) = ρ(a) ⌠ p` (p. 337) | Statements about atoms: any element realizing the left side is sent to one realizing the right | A *chosen* element `a ⌠ p` | Under the alternative one needs a choice function Badiou never specifies. Findings 1, 9 and 11 do not depend on this; Finding 10 does. |
 | "Element" in "only one element ε" (p. 294), "the proper inexistent" (p. 324) | An element of the underlying set | An atom, i.e. an element up to "appears identical" | Under the alternative, Findings 1 and 9 become correct statements, which we prove (`complete_form`, `inexistent_atom`). But the alternative contradicts p. 349, where Badiou argues from atom equality to element uniqueness. |
-| The category of p. 295 | Sheaves on `T` with sheaf morphisms, as p. 295 words it | Objects with Book IV relations as morphisms | On the text's wording the topos claim is true once the sheaf of Finding 2 is repaired (Section 11). Finding 11's negative half concerns only the alternative, where there is no initial object. |
+| The category of p. 295 | Sheaves on `T` with sheaf morphisms, as p. 295 words it | Objects with Book IV relations as morphisms | On the text's wording the topos claim is true once the sheaf of Finding 2 is repaired. Under the alternative it is false with the existence reading of the postulate and true with the strict one or up to atoms (Section 11.2, all four readings proved). |
 | World (Book IV §1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Badiou states only the closure conditions, so we use them. Nothing in Finding 7 depends on this. |
 | "Inaccessible" (pp. 334, 581) | Badiou's dictionary definition: not reached from a smaller cardinal by union or power set, so an infinite strong limit, with `ℵ₀` included | The textbook notion: uncountable, regular, strong limit | Under the textbook notion `V_(ω+ω)` refutes Statement 40. Under Badiou's own notion it does not, and only the element-level bound is proved (Finding 7, Section 9.3). |
 | Site (p. 366) | An object with a designated element playing the role of `A ∈ A` | Literal self-membership | The literal reading is impossible in ZF, as Badiou says (p. 391). No finding depends on this choice. |
@@ -2481,7 +2610,8 @@ the literal reading, the **strict postulate**: every atom is prescribed by
 - the proper inexistent is unique (`strict_inexistent_unique`), so Finding 9
   disappears;
 - the one-point inexistent object is initial among strict objects
-  (`strict_initial`), so the obstruction behind Finding 11 disappears;
+  (`strict_initial`), and objects with relations form a Grothendieck topos
+  (`StrictWorld.isGrothendieckTopos`), so Finding 11 disappears entirely;
 - an event destroys something (`IsEvent.destruction_of_strict`), so
   Finding 15 disappears;
 - `<` becomes antisymmetric on elements, restriction in the transcendental
@@ -2542,14 +2672,16 @@ this thesis rather than the strict postulate that would remove it.
 **4. The topos claim is true as Badiou words it.** On p. 295 the category of
 a world is "the category of all the sheaves" on its transcendental, and
 with the sheaf of atoms in place of Badiou's ill-defined `F_A` (Finding 2)
-that category is, up to equivalence, the topos of sheaves on `T`
-(Section 11). The claim fails only on a tempting rereading that takes
-Book IV's relations as the morphisms. The "Grothendieck event" under whose
-condition Badiou places the book is vindicated, with one clarification the
-formalization makes precise: the topos is the topos of appearing, of what
-can be distinguished in a world, not of beings, and the postulate of
-materialism is what guarantees that every object of it is realized by
-beings.
+that category is the topos of sheaves on `T`, on a site whose covers are
+exactly his territories (Section 11). Read as a claim about objects and
+relations, it is the Fourman–Scott theorem that Badiou cites, with the
+postulate of materialism as its completeness hypothesis: true under the
+strict postulate or up to atoms, false under the existence reading that
+p. 251 requires. The "Grothendieck event" under whose condition Badiou
+places the book is vindicated, with one clarification the formalization
+makes precise: the topos is the topos of appearing, of what can be
+distinguished in a world, not of beings, and the postulate of materialism
+is what guarantees that every object of it is realized by beings.
 
 **5. Change is more graded, and destruction less necessary, than Badiou
 says.** The event becomes a coherent notion only as a passage between two
@@ -2618,9 +2750,11 @@ and repaired, in that light.
    revised definition of the body, under which what a subject can do depends
    on its body (Finding 29). Veilahti's split of the postulate (item 4) is
    the first test.
-2. **Package the topos theorem.** State the equivalence of Section 11.3 as a
-   Mathlib `CategoryTheory.Equivalence` with Mathlib's sheaves on the
-   canonical topology of the frame `T`.
+2. **The topos and its points.** The equivalence of Section 11.3 is now a
+   Mathlib equivalence of categories. Still to formalize are the standard
+   facts it opens up: the subobject classifier is the transcendental as an
+   object, the points of the topos are Book VI's points, and atonic worlds
+   are toposes without points.
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -2710,7 +2844,10 @@ the main open question this formalization leaves for the philosophy.
 | World as topos: no initial object | 295 | `withInexistent`, `no_initial_object` | `Topos.lean` |
 | Strict reading of the postulate | 250–251 | `StrictMaterialist`, `strict_injective`, `strict_complete_form_unique`, `strict_inexistent_unique`, `strict_initial` | `Strict.lean` |
 | Repaired topos claim: full, faithful, functorial | — | `toAtomMap`, `AtomMap.toRelation`, `toRelation_toAtomMap`, `toAtomMap_comp`, `point_initial_up_to_atoms` | `Repair.lean` |
-| Repaired topos claim: essentially surjective | — | `FrameSheaf`, `toAppearing`, `E_eq`, `materialist`, `toSec_injective`, `toSec_surjective` | `Completion.lean` |
+| Repaired topos claim: essentially surjective | — | `FrameSheaf`, `toAppearing`, `E_eq`, `materialist`, `toSec_injective`, `toSec_surjective`, `FrameSheaf.strict` | `Completion.lean` |
+| Territories are the canonical topology | 291, 294 | `frameTopology`, `mem_frameTopology`, `generate_mem_frameTopology`, `frameTopology_eq_canonical` | `FrameSite.lean` |
+| "A world … is a Grothendieck topos": the four readings | 295, 538, 548 | `IsGrothendieckTopos`, `atomSheaves_isGrothendieckTopos`, `LitWorld.not_isGrothendieckTopos`, `StrictWorld.isGrothendieckTopos`, `World.equivSheaf`, `world_isGrothendieckTopos`, `world_equiv_canonical` | `WorldTopos.lean` |
+| The functor and the topos structure | 289, 295 | `Appearing.atomSheaf`, `World.toSheaf`, `Relation.sheafHom`, `World.ofSheaf`, `World.isInitialPt`, `World.hasSubobjectClassifier` | `WorldTopos.lean` |
 | Site, `A ∈ A` impossible | 366, 391 | `no_site`, `no_evental_multiple`, `site_not_stable` | `BookV/Site.lean` |
 | Modification, consequence, real affection | 359, 370, 390–392 | `RegistersModification`, `conseq`, `ReallyAffects` | `BookV/Change.lean` |
 | Fact, singularity, strong singularity | 372, 392–394 | `IsFact`, `IsSingularity`, `IsStrongSingularity`, `no_strong_singularity` | `BookV/Change.lean` |

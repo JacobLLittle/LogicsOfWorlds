@@ -1,3 +1,5 @@
+*Folded into paper.md, Sections 2, 11 and 18 (2026-12-15).*
+
 # Note for the editor: "a world is a Grothendieck topos", proved (Book III scholium, p. 295)
 
 Files: `LogicsOfWorlds/FrameSite.lean` and `LogicsOfWorlds/WorldTopos.lean`,
