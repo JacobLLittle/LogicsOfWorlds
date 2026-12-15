@@ -79,6 +79,13 @@
 - [x] Living elements (Conclusion): life depends only on degree of existence under the postulate
 - [ ] Characterize treatable points for an arbitrary frame
 
+## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
+- [x] Every core definition compared with the text; counterexamples satisfy the full axioms
+- [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
+- [x] Formula 8 counterexample arises from a genuine event with a strict before-state
+- [x] p. 295 names the category of sheaves: Finding 11 reclassified; Badiou's Kronecker note (pp. 546–548) checked
+- [ ] Formalize the closed world `H` whose cardinality is not a strong limit (Statement 40 on Badiou's definition)
+
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break

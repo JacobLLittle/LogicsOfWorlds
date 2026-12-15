@@ -23,6 +23,13 @@ closure conditions, but its cardinality `ℶ_ω` is singular, hence not
 inaccessible. What Badiou's argument actually shows is closer to "strong
 limit" than to "inaccessible"; regularity would need a further closure
 condition such as replacement, which he does not impose.
+
+**AUDIT NOTE** (`paper/notes/audit.md`, §2.1). Badiou defines "inaccessible"
+himself (dictionary, p. 581) as "cannot be obtained, on the basis of a smaller
+cardinal", by union or power set, and counts `ℵ₀` as inaccessible. That is
+an infinite strong limit cardinal, and `V_(ω+ω)` *does* meet it
+(`Audit.omega_omega_badiouInaccessible`). The counterexample below refutes
+only the standard reading.
 -/
 
 namespace LogicsOfWorlds
