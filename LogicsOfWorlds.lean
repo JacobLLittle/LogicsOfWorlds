@@ -18,3 +18,4 @@ import LogicsOfWorlds.BookVI.Points
 import LogicsOfWorlds.BookVI.Tensed
 import LogicsOfWorlds.BookVI.Atonic
 import LogicsOfWorlds.BookVI.Spatial
+import LogicsOfWorlds.BookVI.Bodies
