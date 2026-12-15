@@ -11,6 +11,7 @@ import LogicsOfWorlds.BookV.Change
 import LogicsOfWorlds.BookV.Event
 import LogicsOfWorlds.Repair
 import LogicsOfWorlds.Body
+import LogicsOfWorlds.Completion
 import LogicsOfWorlds.BookV.Graded
 import LogicsOfWorlds.BookV.Recast
 import LogicsOfWorlds.BookVI.Points
