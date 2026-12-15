@@ -55,6 +55,9 @@ proof. Every result reported below compiles that way. The command
 | 14 | In a non-Boolean transcendental the table's last column gives `µ` for facts as well as weak singularities. | p. 395 | Observation |
 | 15 | "Another element … whose value of existence was p ≠ µ" must die after an event (pp. 379, 395) only if the proper inexistent was unique as an element. With two inexistents there is an event with no death at all. | pp. 379, 395 | Real gap; same root as Finding 9; disappears under the strict postulate (§9.1) |
 | 16 | Even with a unique inexistent, the death forced by an event can be the site's own; destruction of anything else needs an extra premise. | pp. 379, 395–396 | Overstatement |
+| 17 | Formula 8 of the theory of the body ("no element of the body other than ε exists maximally") is false; the proof uses antisymmetry of `<` on elements. | pp. 486–487 | Real error; same root as Finding 1 |
+| 18 | Whether a body "treats a point" (has an organ) depends on which of several envelopes is chosen, so the organ/inorganic distinction is not well defined. Repaired by comparing atoms. | pp. 488–490 | Real gap in a key definition; same root |
+| 19 | "Id(x, ε) ≤ Eε" is credited to P.2; it is P.1. | p. 484 | Typo-level |
 
 Findings 1, 4, 6, 9, 11 and 15 share one root. Badiou repeatedly treats two
 elements that prescribe the same atom as if they were the same element. He
@@ -869,7 +872,81 @@ destruction may be nothing more than the vanishing of the site.
 
 ---
 
-## 11. Next steps
+## 11. Bodies and organs (Book VII)
+
+### 11.1 What Badiou means
+
+Book VII asks what it takes for an event to have lasting consequences. After
+an event, the site's former proper inexistent `ε` exists maximally,
+`Eε = M`. An element `x` *incorporates itself into the evental present* when
+it is as identical to `ε` as its own existence allows:
+
+> "We will therefore say that an x incorporates itself into the evental
+> present if and only if Id(x, ε) = Ex." (p. 484)
+
+The *body* `C_ε` is the set of incorporated elements (p. 485). A body
+*treats a point* (a binary decision, from Book VI) when the part of the body
+that affirms the point, other than `ε` itself, has its own envelope distinct
+from `ε`. That envelope is the *organ* (p. 488). This is the formal core of
+Badiou's account of how a truth gets built: through a body with organs
+adequate to particular decisions.
+
+### 11.2 What we proved
+
+`Body.lean` treats a point through the only two properties Book VII uses:
+it is monotone and sends `M` to 1 (Book VI is formalized separately).
+
+- Incorporation is `x < ε` (`incorporated_iff_le`, formula 3, p. 487).
+- Body elements are pairwise compatible (`body_compat`, via P.5).
+- `ε ∈ C_ε`, and `ε` is the envelope of the body (`self_mem_body`,
+  `self_isEnvelope_body`, formulas 6–7).
+- `ε` affirms every point (`self_affirms`).
+- The envelope of the efficacious part lies in the body
+  (`envelope_mem_body`), affirms the point when the part is nonempty
+  (`envelope_affirms`), and if distinct from `ε` belongs to the efficacious
+  part (`organ_mem_efficacious`). This is Badiou's "every organ is immanent
+  to its own region of efficacy" (p. 489), and it is correct.
+
+### 11.3 Finding 17: formula 8 is false
+
+Badiou's eighth formula says that an element of the body other than `ε`
+cannot exist maximally (p. 487). His proof derives `x < ε` and `ε < x`, then
+concludes `x = ε` "by dint of anti-symmetry" (p. 486). But `<` is
+antisymmetric only up to prescribing the same atom (Finding 6), which Badiou
+himself warned about on p. 258.
+
+`BodyCounterexample.formula8_false` uses the same three-element object as
+Finding 1: two elements `0` and `1` that exist maximally and appear
+absolutely identical, plus an inexistent. With `ε = 0`, the element `1` is
+in the body, differs from `ε`, and exists maximally. The true statement is
+`body_max_atom`: such an element prescribes the same atom as `ε`.
+
+### 11.4 Finding 18: "organ" is not well defined
+
+The envelope of the efficacious part is only unique up to atoms. In the same
+example with the identity point, both `0 = ε` and `1 ≠ ε` are envelopes of
+the efficacious part `{1}` (`organ_ill_defined`). By Badiou's definition,
+the body has an organ and treats the point if we pick `1`, and is
+"inorganic" if we pick `0`. Since his whole classification of worlds (atonic,
+stable, inconsequential, inactive, inorganic, p. 491) rests on this
+distinction, the gap matters.
+
+**Repair.** Say the body treats the point when some envelope of the
+efficacious part prescribes an atom different from `ε`'s (`TreatsPoint`).
+Envelopes always prescribe the same atom (`envelope_atom_unique`), so
+"some" and "every" agree (`treatsPoint_iff_forall`), and the notion is well
+defined. In the example, the repaired verdict is that the point is *not*
+treated: the would-be organ `1` is indistinguishable from `ε` in
+appearing, which matches Badiou's own idea that an organ must have "the
+wherewithal to realize its own synthesis" (p. 488).
+
+### 11.5 Finding 19
+
+On p. 484 the inequality `Id(x, ε) ≤ Eε` is credited to P.2. It is P.1.
+
+---
+
+## 12. Next steps
 
 1. **Formalize the remaining alternative readings** in the table above
    (the strict postulate is done; see §9.1).
@@ -927,3 +1004,5 @@ destruction may be nothing more than the vanishing of the site.
 | Only the site dies (example) | — | `BookV.Swap.only_site_dies` |
 | Destruction under the strict postulate | 395 | `IsEvent.destruction_of_strict` |
 | Repaired topos claim | — | `toAtomMap`, `AtomMap.toRelation`, `point_initial_up_to_atoms` |
+| Body, incorporation, organ | 483–491 | `body`, `self_isEnvelope_body`, `organ_mem_efficacious`, `TreatsPoint` |
+| Formula 8 and organ counterexamples | 486–488 | `BodyCounterexample.formula8_false`, `organ_ill_defined` |

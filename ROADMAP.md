@@ -44,8 +44,12 @@
 - [x] One-point inexistent object is initial up to atoms
 - [ ] Essential surjectivity: every sheaf on T comes from an object (Fourman–Scott completion)
 
-## Milestone 9: Book VII (bodies)
-- [ ] Read the formal sections and formalize bodies, organs, efficacy
+## Milestone 9: Book VII (bodies) (done)
+- [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
+- [x] Efficacious part, organ immanent to its part
+- [x] Counterexamples: formula 8 false; organ depends on choice of envelope
+- [x] Repaired, well-defined notion of "treats a point"
+- [ ] Connect to Book VI's actual points once that formalization lands
 
 Book VI (points) and Book V follow-ups are handled by a separate thread.
 
