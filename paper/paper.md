@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–49; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–50; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -253,7 +253,7 @@ following his own proof.
 | Book III, Scholium | `Id(a, b)` is the truth value of `a = b` in the world's topos, for every `T`-set; `a = a` is `Ea`, existence is definable as `∃y (y = a)`, the law of identity `∀x (x = x)` is `M` though reflexivity fails, and Ax. α.1 holds for every formula (Section 11.8) | pp. 243–259 |
 | Book IV, Scholium | Relations between objects are exactly, up to atoms, the total functional predicates of the world's many-sorted logic; the converse direction is one use of the postulate on the target (Section 11.9) | pp. 301, 327–342 |
 | Notes | Badiou's "isomorphism" between the universes of sets indexed with and without the postulate of materialism holds, as an equivalence of categories; his Kronecker tactic is an isomorphism in that topos | pp. 546–548 |
-| Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism") | pp. 331–352 |
+| Book IV | Every element of a world is smaller than the world; every world is infinite; P.8–P.10; every relation is universally exposed (the "second constitutive thesis of materialism"), trivially and in every world, whatever its size; every world has all small limits | pp. 331–352 |
 | Book V | Every line of the Table of the forms of change; the absolutization of the inexistent; destruction under a unique inexistent | pp. 390–396 |
 | Book VI | Points are the frame homomorphisms to `{0, 1}`; positivations form a topology; a classical world is atonic exactly when it has no isolate, and atonic worlds exist; in an atonic world no body treats a point | pp. 420, 438–447, 474 |
 | Book VII | Formulas 1–7 of the theory of the body; every organ is immanent to its region of efficacy | pp. 483–489 |
@@ -275,6 +275,7 @@ analysed in Section 16.
 | 23 | Badiou's example of a tensed world, `P(E)`, has fewer points than degrees; no transcendental has as many isolates as degrees. Every infinite complete chain, such as `[0, 1]`, is tensed. | 422, 446–447 | False example | Cantor's theorem |
 | 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. | 52, 490–491 | False statement | Postulate saturates the body |
 | 34 | "Some truths are … always possible" is false. A classical world admits a treatable point only if it is the four-element algebra; a linear world only if its maximum is isolated from below. | 491, 513–514 | False statement | Postulate saturates the body |
+| 50 | Lemma 1 of the Book IV appendix, "if A and B appear in a world, their product also appears within it", is false for worlds closed under Badiou's conditions: for every strong limit `κ > ℵ₀`, inaccessible ones included, there is a closed world of size `κ` with two sets whose product, and the graph of every function between them, is missing. The lemma slides from dissemination `∪A` to binary union; pairing must be added. The derivation of logical completeness from the size of worlds (p. 341) fails with it, though its conclusion holds trivially in every world. | 320, 341, 345–346 | False statement | Closure conditions omit pairing |
 | 33 | The argument for the possibility of an organ fails at both steps: its first step is formula 8 again, and a supremum of non-maximal degrees can be maximal. | 491 | Invalid argument | Amphiboly; order theory |
 | 2 | The transcendental functor is not a presheaf on elements, because restriction is not a function, yet Badiou calls it a sheaf. | 290, 295 | Ill-defined | Amphiboly |
 | 18 | Whether a body "treats a point" depends on which of several envelopes is chosen, so "organ" is not well defined. Repaired by comparing atoms. | 488–490 | Ill-defined | Amphiboly |
@@ -305,9 +306,10 @@ analysed in Section 16.
 | 14 | In a non-Boolean world the table's last column gives `µ` for facts and weak singularities alike. | 395 | Observation | — |
 | 25 | Points summarize a world only if it has enough of them; a classical world has enough exactly when it is a power set, and its point space is always discrete, so "being in" and "being an element of" coincide there. | 414–415, 441 | Observation | — |
 
-Of the eight false statements (1, 7, 9, 15, 17, 23, 29, 34), four come from
-the amphiboly and two from the way the postulate of materialism saturates a
-body with elements of every degree. Of the three ill-defined notions, two
+Of the nine false statements (1, 7, 9, 15, 17, 23, 29, 34, 50), four come
+from the amphiboly, two from the way the postulate of materialism saturates
+a body with elements of every degree, and one from closure conditions on
+worlds that are too weak for the proofs that use them. Of the three ill-defined notions, two
 come from the amphiboly. A fidelity audit (`Audit.lean`, Section 17)
 reclassified four earlier findings: 11 used to be listed as a false
 statement, 10 as a hidden premise and 13 as a definitional gap, and 7 is
@@ -974,6 +976,13 @@ the standard notion and false of Badiou's. `ℶ_ω` is an uncountable strong
 limit whose existence is provable in ordinary set theory, and it meets his
 definition. So Badiou defines one notion and describes the other.
 
+**Inaccessibility and products.** The appendix to Book IV draws a further
+consequence from inaccessibility: that a world contains the product of any
+two of its sets. This fails on both readings of the word. For every strong
+limit `κ > ℵ₀`, `ℶ_ω` and genuinely inaccessible cardinals included, there
+is a closed world of size exactly `κ` without products (Section 10.5,
+Finding 50).
+
 ### 9.4 What it means
 
 The conclusion that every world is infinite survives, and with it Badiou's
@@ -1062,10 +1071,13 @@ names an atom.
 - Under the postulate, every object has an element of existence `µ`
   (`exists_inexistent`), and all such elements prescribe the same null atom
   (`inexistent_atom`).
-- **Universal exposure is a theorem.** The graph with identity `α ∩ β`
-  (`graphApp`) is an object (`graph_materialist`, Lemma 4); the projections
-  are relations (`fst`, `snd`, Lemma 5); every exponent factors through it by
-  a unique relation (`universal`, Lemma 6).
+- **Universal exposure is a theorem, and a trivial one.** The graph with
+  identity `α ∩ β` (`graphApp`) is an object (`graph_materialist`, Lemma
+  4); the projections are relations (`fst`, `snd`, Lemma 5); every exponent
+  factors through it by a unique relation (`universal`, Lemma 6). But the
+  source of the relation is already a universal exponent, and the graph is
+  isomorphic to it, so every world is logically complete whatever its size
+  (Section 10.5).
 - **Badiou's answer to an objection about the proper inexistent is right.**
   In the notes (pp. 546–547) Badiou reprints a message from a reader,
   Guillaume Destivère, who objected that a pure set `A`, indexed in the
@@ -1125,27 +1137,138 @@ postulate by definition (p. 251). What remains is a remark about notation.
 Writing `ρ(a ⌠ p)` treats an atom as if it were an element, and the proof
 goes through only because the postulate makes the atom realized.
 
-### 10.5 What fails: the derivation from inaccessibility (Remark R4)
+### 10.5 What fails: the derivation from inaccessibility (Remark R4, Finding 50)
 
-Badiou presents logical completeness as a *consequence* of ontological
-closure. In the appendix, Lemma 1 (p. 345) obtains the product `A × B` by
-appeal to "an inaccessible infinite level of multiple-being", which "is
-closed for the fundamental operations of set theory, namely ∪ (union), P
-(set of parts), as well as the separation … of the elements of this set which
-have a given property". Two of these operations, binary union and
-separation, are not among the closure conditions of pp. 332–333, and the
-"inaccessible level" from which they are drawn is the notion discussed in
-Section 9.3, whose definition (p. 581) does not mention separation either.
+**What Badiou says.** Universal exposure is presented as a fact about the
+size of worlds. A relation is "exposed" when a third object "composes a
+commutative triangular diagram with the two initial objects" (p. 316), and
+universally exposed when there is "an object of this world from which the
+relation in question is seen as closely as possible" (p. 318). For the
+relation between the earth and the sun, "One may for example maintain that
+this 'universal' exponent is, in 'our' galaxy, the star Proxima Centauri"
+(p. 318), because "I must be far enough away to 'see' the totality of the
+relation without thereby leaving the world" (p. 319). Hence "The universal
+exposition of a relation is clearly an index of the dimension of the world"
+(p. 319), and "The connection between the dimension of a world and its
+logical completeness is in fact entirely rigorous" (p. 320): "from the fact
+that every world contains—in an ontological sense—an inaccessible infinity
+of objects, it follows that every relation is universally exposed within it"
+(p. 320). This is "the second fundamental thesis of materialism", by which
+"we can affirm here too the subordination of the main properties of
+appearing to the deepest determinations of multiple-being" (p. 320).
 
-The Lean formalization separates the two halves of the argument. The
-logical content of universal exposure (Lemmas 3–6) holds for *every* pair of
-objects with no cardinality hypothesis at all: in Lean the graph is simply a
-subtype of `A × B`. What depends on the size and closure of the world is only
-whether the set `F_ρ` is itself a member of `m`. We have not formalized that
-set-theoretic half; it is a natural next target (Section 19). But the
-formalization already shows that the "deduction" Badiou emphasizes is not
-where the substance lies. The second thesis of materialism is a fact about
-the logic of objects, not a consequence of the size of worlds.
+The appendix's proof (pp. 345–352) builds the graph `F_ρ` and needs it to
+be a set of the world. Lemma 1 supplies the product `A × B`: the level of
+an inaccessible "is closed for the fundamental operations of set theory,
+namely ∪ (union), P (set of parts), as well as the separation, within a
+set, of the elements of this set which have a given property", and
+"Consequently, there exists on this level the union A ∪ B, the set
+constituted by all the elements of A and all the elements of B" (p. 345).
+Pairs are coded as `{a, {a, b}}` and separated "within the set
+A ∪ (P(A ∪ B))", with injectivity left as an exercise: "I leave the
+demonstration of this point to the inquisitive reader. It is very
+instructive" (p. 346). The closure conditions of a world (pp. 332–333),
+however, are transitivity, dissemination `∪A` ("the set of the elements of
+the elements", p. 332) and totalization `P(A)`. The `∪` of Lemma 1 is first
+named as dissemination and then used as *binary* union, a different
+operation.
+
+**The logical half is trivial** (`Exposure.lean`). On the precise
+definition of p. 340, an exponent of `ρ : A → B` is an object `C` with
+relations `f : C → A` and `g : C → B` such that `ρ ∘ f = g`, and a universal
+exponent is one through which every other factors by "a single relation
+that commutes the diagram" (p. 340). In categorical terms the exponents are
+the cones over the one-arrow diagram `ρ`, and a universal exponent is its
+limit. The limit of a single arrow is its source: `(A, id, ρ)` is an
+exponent, any other `(C, l, m)` factors through it by `k = l`, and by
+nothing else, since `id ∘ k = l` forces `k = l`
+(`Relation.domain_isUniversalExposition`). Nothing about the world is used:
+not its size, not its other objects, not even the postulate. So **every
+world is logically complete, whatever its size** (`logicallyComplete`; for
+Badiou's objects `objects_logicallyComplete`). Limits are unique up to
+isomorphism, so every universal exponent is the source in disguise
+(`IsUniversalExposition.exists_inverse`). Badiou's graph is an instance:
+`a ↦ (a, ρ(a))` is a relation from `A` to `F_ρ` (`Relation.toGraph`), inverse
+to the first projection (`fst_comp_toGraph`, `toGraph_comp_fst`), and under
+it the second projection is `ρ` (`snd_comp_toGraph`); Lemmas 3–6, restated
+in the terms of p. 340, say the graph is a universal exposition
+(`graph_isUniversalExposition`). If "logically complete" is read more
+ambitiously, as the existence of all small limits, it still holds in every
+world, because a world is equivalent to a sheaf category
+(`World.hasLimits`, Section 11.3).
+
+**The set-theoretic half is false** (Finding 50). Separation costs nothing:
+a subset of an element `X` of a closed world is an element of `P(X)`, hence
+of the world by transitivity (`IsClosedWorld.mem_of_subset`). Binary union
+is the problem. A closed world contains `A × B` for all its elements `A`,
+`B` exactly when it contains `{a, b}` for all its elements `a`, `b`
+(`Exposure.prod_closed_iff_pair_closed`), and Badiou's three conditions do
+not give pairs:
+
+> **Theorem** (`Exposure.exists_closedWorld_without_products`). For every
+> strong limit cardinal `κ > ℵ₀` there is a closed world with exactly `κ`
+> elements, and two of its sets `A`, `B`, such that no element of the world
+> contains an ordered pair `(a, b)` with `a ∈ A`, `b ∈ B`, whether pairs are
+> Kuratowski's or Badiou's `{a, {a, b}}`. So `A × B` is not in the world,
+> and neither is the graph of any function from `A` to `B`.
+
+The construction places two closed worlds side by side. For a transitive
+set `x`, let `L(x)` be the union of `x, P(x), P(P(x)), …` (`Exposure.L`),
+a closed world (`isClosedWorld_L`). Take `L(Z)`, where `Z` is the set of
+Zermelo's numerals `∅, {∅}, {{∅}}, …` (`zermelo`), and `M(κ)`, the union of
+`L(α)` over the ordinals `α < κ` (`Exposure.M`). The union of two closed
+worlds is closed (`IsClosedWorld.union`), but a pair with one foot in each
+lies in neither (`pair_not_mem_union`). With `A = {Z, {Z}}` and
+`B = {ω, {ω}}`, the two halves never meet where it matters: `ω` contains the
+von Neumann numerals and `Z` the Zermelo numerals, and a membership chain
+can climb only one power set at a time (`chain_mem`), so neither can be
+built inside the other's half. The world has exactly `κ` elements
+(`card_world`), and `graph_not_mem_world` puts objects and a relation on
+`A` and `B` whose graph is not in the world.
+
+The theorem covers both readings of "inaccessible" (Section 9.3). Badiou's
+own, an infinite strong limit, includes `ℶ_ω`
+(`badiouInaccessible_world_without_products`). The standard one,
+uncountable, regular and a strong limit, gives a closed world of
+inaccessible size without products (`inaccessible_world_without_products`),
+so the hypothesis cannot be rescued by taking the word in its textbook
+sense. The one Badiou-inaccessible size not covered is `ℵ₀`, where the only
+nonempty closed world is the hereditarily finite sets, which has pairs
+(argued, not formalized). Add closure under pairs to the three conditions
+and the appendix goes through (`graphSet_mem_of_pair_closed`,
+`bprod_mem_of_pair_closed`).
+
+Two details of Lemma 1. Badiou's pair is injective (`bpair_inj`), and the
+exercise is "instructive" because it needs foundation: the bad cases would
+give `a ∈ c ∈ a`. But the set from which he separates the pairs is one power
+set too low. A pair `{a, {a, b}}` is a *subset* of `A ∪ P(A ∪ B)`, so an
+element of `P(A ∪ P(A ∪ B))` (`bpair_mem_powerset`), and in general not an
+element of `A ∪ P(A ∪ B)`: already for `A = B = {∅}`, the pair `{∅, {∅}}`
+is not (`bpair_not_mem_badiouSet`). The slip is harmless once `P` is applied
+once more.
+
+**What it means.** Badiou offers the second thesis of materialism as the
+global companion of the first: the postulate ties each atom of appearing to
+an element of being, and the second thesis was to tie the completeness of a
+world's logic to the size of its being. The formalization undoes the second
+tie twice over. On the side of logic, completeness costs nothing. The
+closest point from which the earth–sun relation can be "seen", in Badiou's
+exact sense, is the earth itself: from the earth one sees the earth by the
+identity and the sun by the relation, and every other viewpoint that sees
+the relation, Proxima Centauri included, sees it through the earth in
+exactly one way. There is no need to be "far enough away", and the
+"overabundance" of a world (p. 321) plays no role. On the side of being, the
+ontological closure Badiou does impose is too weak to deliver even the sets
+his proof uses. A world closed under dissemination and totalization can
+contain two beings without containing anything that pairs them, and such a
+world is not exotic: it is two ordinary worlds side by side, of any
+uncountable strong-limit size, inaccessible ones included. What the
+appendix needs is pairing, an axiom about the *co-presence* of beings in one
+world, not about its size. If anything the subordination runs the other way:
+the logic of appearing guarantees universal exposure by itself, and what
+being must supply, if relations are to exist as sets of the world, is that
+any two beings of a world can be counted together as one. That is a
+requirement of unity, not of infinity.
 
 ### 10.6 What it means
 
@@ -3524,7 +3647,10 @@ weak sense of "inaccessible" (Section 9.3): a world can exceed all of its
 beings by more than one power-set step. His remark that the size of a
 world is "gigantic" and "indemonstrable" fits only the textbook notion
 (Remark R7). The second thesis of materialism, which he derives from the
-size of worlds, holds anyway, for logical reasons independent of size.
+size of worlds, holds anyway, for logical reasons independent of size: the
+universal exponent of a relation is its own source. And the closure of
+worlds, which his proof does need, is too weak to give products, at any
+uncountable size (Section 10.5, Finding 50).
 
 **7. Decision lives in continua.** The worlds with as many points as degrees
 are the continuously graded ones such as `[0, 1]`, not Boolean ones. If
@@ -3583,10 +3709,11 @@ and repaired, in that light.
    (Section 11.9). This line is complete. What it leaves is a general
    theorem, not needed for Badiou: that in every topos maps are the
    functional relations, which we prove directly for Badiou's objects.
-3. **The set-theoretic half of universal exposure.** Determine whether the
-   graph `F_ρ` of a relation belongs to every world satisfying Badiou's
-   closure conditions, or whether binary union and separation must be added
-   (Remark R4).
+3. **The set-theoretic half of universal exposure.** Done (Section 10.5,
+   Finding 50): the graph `F_ρ` need not belong to a closed world, even of
+   inaccessible size; separation is automatic, and pairing must be added.
+   Left open, and only argued: the countable case, where the hereditarily
+   finite sets have pairs.
 4. **Split the postulate.** Veilahti argues the postulate bundles two
    assumptions; test which results need which half.
 5. **A graded theory of change.** Develop the two-parameter typology
@@ -3604,7 +3731,8 @@ and repaired, in that light.
 theory of appearing is a piece of mathematics, with definitions, axioms and
 proofs. We took that claim at its word and checked the mathematics by
 machine. The claim survives. The transcendental is a frame, atomic logic and
-real synthesis are correct, relations are universally exposed, points form a
+real synthesis are correct, relations are universally exposed (trivially, in
+every world), points form a
 space, and once Badiou's sheaf is replaced by the sheaf of atoms, a world
 is, as he says, a Grothendieck topos.
 
@@ -4435,6 +4563,8 @@ appear in the worlds of the second (Section 19.1).
 | Relation, P.8–P.10 | 336–339 | `Relation`, `P8`, `P9`, `P10` | `Relation.lean` |
 | Proper inexistent | 341–343 | `exists_inexistent`, `inexistent_atom`, `map_inexistent`, `twoInexistents_spec` | `Relation.lean` |
 | Universal exposure (Lemmas 3–6) | 345–352 | `graphApp`, `graph_materialist`, `fst`, `snd`, `universal` | `Relation.lean` |
+| Universal exposure is trivial: the source is a universal exponent, every universal exponent (the graph included) is isomorphic to it; every world is logically complete and has all small limits | 316–321, 340–341 | `Relation.domain_isUniversalExposition`, `logicallyComplete`, `objects_logicallyComplete`, `IsUniversalExposition.exists_inverse`, `Relation.toGraph`, `fst_comp_toGraph`, `toGraph_comp_fst`, `snd_comp_toGraph`, `graph_isUniversalExposition`, `World.hasLimits` | `Exposure.lean` |
+| Lemma 1 fails: separation is free, products iff pairs, a closed world of any strong-limit size `κ > ℵ₀` without products; the repair by pairing; Badiou's pair is injective but separated from too small a set | 332–333, 345–346, 581 | `IsClosedWorld.mem_of_subset`, `Exposure.prod_closed_iff_pair_closed`, `Exposure.L`, `isClosedWorld_L`, `Exposure.M`, `IsClosedWorld.union`, `pair_not_mem_union`, `chain_mem`, `card_world`, `Exposure.exists_closedWorld_without_products`, `badiouInaccessible_world_without_products`, `inaccessible_world_without_products`, `graph_not_mem_world`, `graphSet_mem_of_pair_closed`, `bprod_mem_of_pair_closed`, `bpair_inj`, `bpair_mem_powerset`, `bpair_not_mem_badiouSet` | `Exposure.lean` |
 | World as topos: no initial object | 295 | `withInexistent`, `no_initial_object` | `Topos.lean` |
 | Strict reading of the postulate | 250–251 | `StrictMaterialist`, `strict_injective`, `strict_complete_form_unique`, `strict_inexistent_unique`, `strict_initial` | `Strict.lean` |
 | Repaired topos claim: full, faithful, functorial | — | `toAtomMap`, `AtomMap.toRelation`, `toRelation_toAtomMap`, `toAtomMap_comp`, `point_initial_up_to_atoms` | `Repair.lean` |
