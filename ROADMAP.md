@@ -104,7 +104,7 @@
 - [x] Appendix 8: the extension is denumerable, transitive and closed under union; the separation step (`Extension.lean`)
 - [x] Appendices 9–12: Cohen's triplet conditions, `δ` distinct generic parts, the collapse, the antichain criterion (repaired by counting), every antichain is denumerable (`CohenConditions.lean`)
 - [ ] Cohen's theorem for an arbitrary cardinal `δ` of `S` inside the library (it has `δ = ω₂`)
-- [ ] "The ordinals of `S(♀)` are those of `S`" (p. 475): the converse direction
+- [x] The ordinals of `S(♀)` are exactly those of `S` (Meditation 34 §6, p. 385; used on pp. 428 and 475): `BeingAndEvent/Ordinals.lean`; Badiou's proof has a gap, the claim is true
 
 ## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
 - [x] Every core definition compared with the text; counterexamples satisfy the full axioms
@@ -437,3 +437,13 @@
     plane and Cantor space admit none. The grid `Fin 3 × Fin 3`, neither
     Boolean nor linear, admits one (`Grid.treatable`). Note
     `paper/notes/truth-worlds.md`.
+45. **The generic extension adds no ordinal: true, but Badiou's proof is
+    incomplete** (Meditation 34 §6, p. 385; repeated pp. 428 and 475, where
+    Appendix 11 needs it). He shows that the canonical name `μ` of a would-be
+    new ordinal `α` has nominal rank at least `α`, so `μ ∉ S`, and concludes
+    that "the ordinal α is not named in S". That rules out one name, not every
+    name whose value is `α`. The missing step is the rank bound for arbitrary
+    names (`Subject.ordinal_subset_nameRank`: a name forced equal to `β̌` has
+    nominal rank containing `β`). With it, for any model `S ⊨ ZFC`, an element
+    of `S(♀)` is an ordinal iff it is the image of an ordinal of `S`
+    (`Subject.ordinals_exactly`); minimality of `α` is not needed.

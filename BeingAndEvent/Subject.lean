@@ -395,7 +395,8 @@ theorem principle_of_inexistents {G : Set M} (hG : IsGenericFilter ℙ G) {κ : 
   embedG_isCardinalM_down ℙ hG hκ
 
 /-- Ordinals of `S` remain ordinals in `S(♀)`, and conversely for the multiples
-of `S`. -/
+of `S`. (That *every* ordinal of `S(♀)` comes from `S` is `ordinals_exactly`, in
+`BeingAndEvent/Ordinals.lean`.) -/
 theorem ordinals_persist {G : Set M} (hG : IsGenericFilter ℙ G) {α : M} :
     IsOrdinalM (embedG ℙ hG α) ↔ IsOrdinalM α :=
   embedG_isOrdinalM ℙ hG

@@ -554,9 +554,9 @@ With fresh triplets the construction works (`TCond.exists_infinite_antichain`).
 
 * Cohen's theorem for an arbitrary cardinal `δ` of `S` inside the library
   (the library has `δ = ω₂`).
-* "The ordinals of S(♀) are the same as those of S" (p. 475): the library has
-  that ordinals of `S` stay ordinals; the converse direction needs a rank
-  argument.
+* "The ordinals of S(♀) are the same as those of S" (p. 475): done, see
+  `paper/notes/forcing-ordinals.md` (`Ordinals.lean`). The library had only that
+  ordinals of `S` stay ordinals; the converse needed a rank argument.
 * Meditations 27–29 (the constructible universe) claim by claim: the library
   supplies `L ⊨ ZFC + CH`, but Badiou's own statements there are not yet
   checked one by one.
