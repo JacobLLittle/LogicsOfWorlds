@@ -42,7 +42,8 @@
 ## Milestone 8: The repaired topos claim
 - [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
 - [x] One-point inexistent object is initial up to atoms
-- [ ] Essential surjectivity: every sheaf on T comes from an object (Fourman–Scott completion)
+- [x] Essential surjectivity: every sheaf on T comes from an object, and that object satisfies the postulate (`Completion.lean`)
+- [ ] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology
 
 ## Milestone 9: Book VII (bodies) (done)
 - [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
