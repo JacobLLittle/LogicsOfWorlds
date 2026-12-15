@@ -206,7 +206,7 @@ condition for veracity, not a necessary one: `λ` may be forced, in the same
 way, by other conditions incompatible with `π`. Counterexample
 (`Subject.printed_case_three_fails`): over any denumerable situation whose
 conditions satisfy Badiou's principle d ("every condition is dominated by two
-incompatible conditions", p. 364), take three pairwise incompatible conditions
+incompatible conditions", p. 365), take three pairwise incompatible conditions
 `π₁, π₂, ρ` and the statement "`π₁ ∈ ♀` or `π₂ ∈ ♀`" (on the canonical names
 of `π₁`, `π₂` and the name of `♀`). Then `π₁` forces it; `∅` does not (it
 fails in any extension through `ρ`), so it falls under Badiou's third case;
