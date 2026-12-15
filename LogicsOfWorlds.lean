@@ -18,6 +18,7 @@ import LogicsOfWorlds.BookVI.Points
 import LogicsOfWorlds.BookVI.Tensed
 import LogicsOfWorlds.BookVI.Atonic
 import LogicsOfWorlds.BookVI.Spatial
+import LogicsOfWorlds.BookVI.Bodies
 import LogicsOfWorlds.BookI.Matheme
 import LogicsOfWorlds.BookI.Semantics
 import LogicsOfWorlds.BookI.Present

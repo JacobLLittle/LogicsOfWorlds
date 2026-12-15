@@ -29,6 +29,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookVI/Tensed.lean` | Book VI: every infinite complete chain is tensed |
 | `LogicsOfWorlds/BookVI/Atonic.lean` | Book VI: an explicit atonic classical world (regular degrees of the binary tree) |
 | `LogicsOfWorlds/BookVI/Spatial.lean` | Book VI: when points summarize a world (enough points); classical point spaces are discrete |
+| `LogicsOfWorlds/BookVI/Bodies.lean` | Book VI points plugged into Book VII bodies; no body treats a point in an atonic world |
 | `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
 | `LogicsOfWorlds/Body.lean` | Book VII bodies and organs; formula 8 and organ counterexamples; repaired organ |
 | `LogicsOfWorlds/Completion.lean` | Every sheaf on T comes from a materialist object (Fourman–Scott completion) |

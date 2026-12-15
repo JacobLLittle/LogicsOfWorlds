@@ -1,5 +1,5 @@
 import LogicsOfWorlds.BookI.Semantics
-import LogicsOfWorlds.BookVI.Points
+import LogicsOfWorlds.BookVI.Bodies
 import Mathlib.Data.Fintype.Order
 import Mathlib.Tactic.FinCases
 
@@ -335,12 +335,9 @@ end Chain3
 /-! ## Book VI points
 
 The Book VI formalization (`BookVI/Points.lean`) defines points as surjective
-`∩`-`Σ` maps to `{0, 1}`. Each gives a point in the weaker sense used by
-Book VII, so the results above apply to them. -/
-
-/-- A Book VI point, seen through the two properties Book VII uses. -/
-def _root_.LogicsOfWorlds.BookVI.Point.toPointLike (x : BookVI.Point T) : PointLike T :=
-  ⟨x.φ, fun _ _ h => x.mono h, x.top⟩
+`∩`-`Σ` maps to `{0, 1}`; `BookVI/Bodies.lean` sends each to a point in the
+weaker sense used by Book VII (`BookVI.Point.toPointLike`), so the results
+above apply to them. -/
 
 /-- No materialist body in a classical two-valued world treats any Book VI
 point. -/
