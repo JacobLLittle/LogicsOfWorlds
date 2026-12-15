@@ -99,7 +99,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–39; 35–39 concern *Being and Event*) are
+- **Findings** (numbered 1–40; 35–39 concern *Being and Event*) are
   machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -242,7 +242,7 @@ following his own proof.
 
 | Part | Result | Where |
 |------|--------|-------|
-| Book II | The transcendental's axioms are exactly those of a *frame* (complete Heyting algebra); reverse and dependence are Heyting negation and implication; the three characterizations of a classical world are equivalent | pp. 153–190 |
+| Book II | The transcendental's axioms are exactly those of a *frame* (complete Heyting algebra); reverse and dependence are Heyting negation and implication; the three characterizations of a classical world are equivalent; in the topos of a world, the object of truth values is the transcendental, "and", "or", "implies", "not" and "there exists" are Badiou's operations (taken within existence), and classical worlds are exactly the Boolean toposes | pp. 153–190 |
 | Book III | P.1–P.7, including the fundamental theorem of atomic logic (P.7, real synthesis) | pp. 243–276 |
 | Scholium | Existence of the gluing element in the "complete form of the onto-logy of worlds"; Badiou's coherence condition is exactly the sheaf matching condition | pp. 289–295 |
 | Scholium | "A world … is a Grothendieck topos": the sheaves of atoms of a world's objects are all the sheaves on `T`, whose canonical topology has Badiou's territories as covers; objects and relations form a topos up to atoms, or literally under the strict postulate (the Fourman–Scott theorem) | pp. 294–295, 538, 548 |
@@ -274,6 +274,7 @@ analysed in Section 16.
 | 18 | Whether a body "treats a point" depends on which of several envelopes is chosen, so "organ" is not well defined. Repaired by comparing atoms. | 488–490 | Ill-defined | Amphiboly |
 | 27 | The present as a predicate, `π = ε → ( )`, is just existence after the event; it does not track incorporation. | 453 | Ill-defined | — |
 | 32 | Every inexistent element is incorporated into the body, including what died in the event; "consequential" and "active element" have to exclude the dead. | 491, 508, 581 | Definitional gap | — |
+| 40 | "For all" is not the counter-envelope `ΠA_P`: with elements that have degrees of existence, that formula is `µ` for every property of every object, because the proper inexistent counts as a counterexample. The world's own value is `Π_a (Ea ⇒ P(a))`; "there exists" as the envelope is exactly right. | 179–181 | Missing clause (existence) | Elements vs. degrees of existence |
 | 13 | The definition of "fact" omits `EA ≠ µ`; without it a "fact" sublates the inexistent. Badiou's argument on p. 393 supplies the clause. | 392–393 | Omitted clause, supplied by the argument | — |
 | 12 | Inside one transcendental indexing every singularity obeys the law that defines a *weak* singularity, and a strong singularity forces `M = µ`. The event needs a second state of the world. | 393–395 | Confirmed; Badiou says so himself | — |
 | 28 | With the Greater Logic's `⇒` and `¬`, every `¬ε ⇒ X` is maximal after the event: the obscure matheme ignores its full Body and Furet's formulas are valid *ex falso*. | 57–61 | Missing structure | Needs two states, like 12 |
@@ -1576,9 +1577,102 @@ value `µ`. This gives a precise sense to the nullity of the inexistent of
 Book IV: in the logic of the world nothing at all can be said of it, neither
 its properties nor their negations.
 
-Only the quantifiers remain unformalized. "There exists" as the envelope
-(p. 175) is the image of a subobject along a projection, and "for all" is
-its dual; both are standard topos theory for sheaves on a frame.
+The quantifiers are treated next.
+
+### 11.6 The quantifiers (Finding 40)
+
+**What Badiou says.** On p. 175 Badiou says that "the existential quantifier
+[is represented] by the envelope (in its complete sense)", and promises a
+universal quantifier that "can be deduced from originary transcendental
+operations". A predicate `P` evaluated at the constants of the language, the
+names of what appears in the world, gives a set of values, "let's call it
+A_P" (p. 178). Then:
+
+> "We will therefore pose that the value of 'there exists an x such that
+> P(x)' is ΣA_P." (p. 179)
+
+For "for all", he forms the largest lower bound `ΠA` of a set of degrees,
+the *counter-envelope* (p. 180), and concludes: "We can therefore argue
+that the truth-value of ∀x P(x) is set by ΠA_P" (p. 181). His justification
+uses the autumn world: if `P(a) = µ` for a single constant, then `ΠA_P = µ`,
+because "a single case (here named by the constant a, the ivy) counts as an
+objection to the universal totalization" (p. 181). He calls this treatment
+"still a very informal fashion" (p. 179).
+
+**The question.** Inside a topos the quantifiers are defined without
+mentioning degrees, as adjoints (Lawvere's "quantifiers are adjoints").
+Pulling a property back along a map `f : G → H` gives a property of `G`.
+Then `∃_f A` is the *smallest* property of `H` whose pullback contains `A`,
+and `∀_f A` is the *largest* property of `H` whose pullback is contained in
+`A`. Taking `H` to be the terminal object, these are "some `x` satisfies
+`A`" and "every `x` satisfies `A`", and their values are degrees of `T`
+(Section 11.5). So pp. 179 and 181 become two precise claims.
+
+**What the formalization shows** (`WorldQuantifiers.lean`).
+
+- *Both quantifiers exist along any map, with explicit formulas.*
+  Substitution is pullback of subobjects (`chiMap_pullback`). Its left
+  adjoint (`existsMap_le_iff`) takes the envelope of the values over the
+  preimage, and it is exactly Mathlib's image of subobjects
+  (`chiMap_exists`). Its right adjoint (`le_forallMap_iff`,
+  `le_subobjectForall_iff`) takes the counter-envelope of `s ⇒ φ(x)` over the
+  preimage, where `s` is the degree over which `x` lives. This covers the
+  projections of products, from which nested quantifiers over relations are
+  built (pp. 181–182).
+- *Properties, in Badiou's own terms* (`propertyEquiv`). For an object that
+  obeys the postulate of materialism, the properties (maps to the object of
+  truth values) are exactly the assignments `a ↦ P(a)` with
+  **`P(a) ≤ Ea`** and **`P(a) ∩ Id(a, b) ≤ P(b)`**: a property cannot be
+  truer of `a` than `a` exists, and it cannot tell apart elements that are
+  identical, to the degree that they are identical (`eltVal_inf_Id`).
+  Badiou does not state these conditions on p. 178; the topos forces them,
+  and under the postulate nothing else is forced.
+- **"There exists" checks out.** "There exists an `x` such that `P(x)`" has
+  the value `Σ_a P(a)` (`existsGlobal_property`). This is p. 179 exactly.
+- **"For all" does not.** "For every `x`, `P(x)`" has the value
+  `Π_a (Ea ⇒ P(a))` (`forallGlobal_property`): every element has the
+  property *to the extent that it exists*. Badiou's counter-envelope
+  `Π_a P(a)` is `µ` for **every** property of every object
+  (`iInf_property_eq_bot`). The reason is the proper inexistent, which the
+  postulate puts into every object: `P(Ø_A) ≤ EØ_A = µ`, so by Badiou's own
+  argument on p. 181 the inexistent is "a single case [that] counts as an
+  objection to the universal totalization", whatever the property. Even
+  "everything exists" would come out absolutely false, while in the topos
+  it has the value `M` (`forallGlobal_existence`).
+
+**Finding 40: the universal quantifier of p. 181 omits existence.** The
+formula `ΠA_P` is correct when every constant exists absolutely, since
+`M ⇒ q = q`, and that is the situation of every example in Book II: the
+hills, the motorcycle and the ivy all appear in the autumn world with full
+intensity. But once Book III gives elements degrees of existence and puts
+an inexistent into every object, the formula makes every universal
+statement about every object absolutely false. (If only the absolutely
+existing elements are named as constants, `ΠA_P` is an upper bound for the
+right value, not the value.) The repair is small and standard. It is the
+universal quantifier of Scott's logic of partial elements for Ω-sets, and
+it uses only Badiou's own operations, dependence (p. 177) and the
+counter-envelope (p. 180). So the claim of p. 175, that "for all" can be
+deduced from the originary operations, survives. Only the formula of p. 181
+needs the existence of each element written into it.
+
+**What it means.** All of first-order logic now has its value in the
+transcendental, and one pattern runs through it. Three of the six logical
+operations are exactly Badiou's: "and", "or" and "there exists". The other
+three are his operations *taken within existence*: implication and negation
+are cut to the region where the element exists (Section 11.5), and "for
+all" weighs each element by its existence. At absolutely existing elements
+the difference disappears, which is why Book II's examples never show it.
+At the inexistent it is total. Under Badiou's literal rules, "not `P(Ø_A)`"
+is absolutely true for every `P`, and `Ø_A` refutes every universal
+statement about its object. In the world's own logic the inexistent
+satisfies every universal statement vacuously, since its term is
+`µ ⇒ µ = M`: what does not appear in a world cannot object to a universal
+judgment about that world. Nothing in Badiou's account gives the
+inexistent the role of universal counterexample; in Book V it is something
+else entirely, the point at which an event changes the logic of an object.
+And the condition `P(a) ∩ Id(a, b) ≤ P(b)` is the formal content of the
+idea that identity in a world is identity of appearing: no property can
+distinguish what appears identical.
 
 ---
 
@@ -3041,8 +3135,10 @@ and repaired, in that light.
    a Mathlib equivalence of categories, the points of the topos are Book
    VI's points (Section 13.5), and the subobject classifier is the
    transcendental, with conjunction, union, dependence and reverse as the
-   connectives (Section 11.5). Still to formalize are the quantifiers as
-   internal operations (envelope as "there exists").
+   connectives (Section 11.5) and the quantifiers as adjoints
+   (Section 11.6). What remains is the order isomorphism between subobjects
+   of `1` and `T`, and a worked example of nested quantifiers over a
+   product.
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -3563,6 +3659,7 @@ appear in the worlds of the second (Section 19.1).
 | Atonic worlds exist; classicization | 420, 444–446 | `regularCBA`, `regular_atonic`, `Tree.atonic`, `atonic_iff_no_isolate`, `Tree.classicization_kills_points` | `BookVI/Atonic.lean` |
 | Enough points; classical point spaces | 414–415, 441 | `enoughPoints_iff`, `enoughPoints_iff_atomic`, `classical_Int_eq`, `classicalRepr`, `Tree.not_discrete` | `BookVI/Spatial.lean` |
 | The connectives are conjunction, union, dependence and reverse; classical worlds are Boolean toposes; nothing can be said of an inexistent | 175–178 | `TruthMap`, `subobjectOrderIso`, `himp_val`, `compl_val`, `chiMap_inf`, `chiMap_sup`, `chiMap_subobjectHImp`, `chiMap_subobjectCompl`, `connectives_val`, `chiMap_val_of_bot`, `excludedMiddle_iff`, `excludedMiddle_val` | `WorldLogic.lean` |
+| Quantifiers: "there exists" is the envelope; "for all" is `Π_a (Ea ⇒ P(a))`, not `ΠA_P` | 175, 178–181 | `existsMap_le_iff`, `le_forallMap_iff`, `chiMap_exists`, `le_subobjectForall_iff`, `existsGlobal`, `forallGlobal`, `propertyEquiv`, `existsGlobal_property`, `forallGlobal_property`, `iInf_property_eq_bot`, `forallGlobal_existence` | `WorldQuantifiers.lean` |
 | The world's object of truth values is its transcendental | 171–176, 537 | `transcendentalSheaf`, `closedSieveEquiv`, `transcendentalIso`, `omegaIso`, `truth_comp_omegaIso`, `transcendentalClassifier`, `le_χ_iff`, `χ_eq_top_iff`, `χ_inter`, `globalTruthValues`, `World.truthValues`, `transcendentalSheaf_Id`, `dependenceAppearing_not_materialist` | `TruthValues.lean` |
 | Points of the topos are Book VI's points; enough points | 416, 438–439, 444 | `SitePoint.toPoint`, `SitePoint.ofPoint`, `SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`, `SitePoint.isEmpty_iff`, `SitePoint.hasEnoughPoints_iff`, `Tree.site_isEmpty_point`, `Tree.world_not_hasEnoughPoints`, `chain_hasEnoughPoints`, `classical_hasEnoughPoints_iff` | `ToposPoints.lean` |
 | Book VI points in Book VII; "the world must not be atonic" | 474 | `Point.toPointLike`, `no_treatment_of_atonic` | `BookVI/Bodies.lean` |

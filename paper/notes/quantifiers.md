@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 11.6 (Finding 40), with edits to Sections 2, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: the quantifiers of a world
 
 File: `LogicsOfWorlds/WorldQuantifiers.lean`, building on `TruthValues.lean`
