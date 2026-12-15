@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 15.7 (Findings 66–70), with edits to Sections 2.2, 11.7, 15.5, 17.1, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: what travels from world to world
 
 Files: `LogicsOfWorlds/WorldProtocol.lean`, `WorldTranslation.lean`,

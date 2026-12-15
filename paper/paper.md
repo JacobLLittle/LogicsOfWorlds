@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–65; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–70; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -306,6 +306,11 @@ analysed in Section 16.
 | 63 | Without existence the body matters in both directions, at the price of depending on presentation; the first answer to whether any weakening of the postulate makes the body matter. | 52, 534 | Observation | — |
 | 64 | Book I's negative results ("no truth in this world") need only that the trace can be restricted to every degree. | 491 | Observation | — |
 | 65 | Veilahti's two halves (Grothendieck, atomistic) both hold automatically in Badiou's format; the cut that bites is existence against uniqueness, p. 251 against pp. 534–535. (Our reading of Veilahti rests on paraphrases; two statements as reported fail.) | 250–251, 534–535 | Observation | Existence vs uniqueness |
+| 66 | Badiou's protocol of evaluation needs no postulate of materialism: it computes the topos value for every object. The logic of a world does not depend on the postulate; the postulate matters for relations and points. | 181–182, 548 | Observation (sharpens 11 and 40) | — |
+| 67 | Geometric statements (and, or, exists) travel exactly along every change of world; positive ones (also for all, implies and not with a geometric hypothesis) can only gain. | 66, 171–172 | Observation | — |
+| 68 | Denials, double denials and infinite "for all" do not travel: "not" gains, "not not" loses an absolute truth, and a point affirms every instance of a universal statement but not the statement. | 107, 168, 181 | Observation | World-relative reverse |
+| 69 | A change of world keeps the whole logic exactly when it is a complete Heyting homomorphism (an open map of locales); every one out of a Boolean transcendental is. | 171, 181 | Observation | — |
+| 70 | The invariants (geometric content, our reading of pp. 76, 521) travel; the present does not. Refines 59 and 60: "no truth is lost" is right for invariants, "only an act suspends" is wrong for the present. | 65–67, 76, 520–521 | Observation | Change of logic vs act |
 | 48 | Of the inexistent, "from the point of view of appearing x is absolutely non-identical to itself": under the literal clause for negation this makes "something is not identical to itself" `M` and the law of identity `µ` in every world. In the topos both are reversed; Badiou's self-correction in the same sentence ("it does not let any identity to another appear") matches the topos. | 247 | Inconsistent wording (self-corrected) | Elements vs. degrees of existence |
 | 4 | "Real atom" is defined by a *single* prescribing element, contradicting P.2 on the next page. | 250–252 | Inconsistent wording | Amphiboly |
 | 5 | Lemma Ψ cites P.5 for a step that needs P.6. | 264 | Citation slip | — |
@@ -1899,7 +1904,7 @@ proper inexistent is "in the world a being whose being is attested, but
 whose existence is not" (p. 343). The literal clauses would make the logic
 of a world assert, with maximal truth, that something does not exist, which
 conflates being and existence, exactly what Badiou says must not be done.
-On this point the topos is more faithful to Badiou than his own clauses.
+On this point the topos is more faithful to Badiou than his own clauses. (That the protocol needs no postulate of materialism at all is Finding 66, Section 15.7.)
 And "everything exists" is maximally true, as it should be in a logic of
 appearing, where to be counted at all is to exist to some degree.
 
@@ -3603,7 +3608,9 @@ responsible for occultation), which the model cannot test, since acts have no
 semantics here (`BookI/Matheme.lean` has their syntax only). What the model
 does show is that acts are not needed to explain the suspension. The claim
 holds in the weak sense of Finding 59 (eternity) and fails in the strong one
-(only an act suspends).
+(only an act suspends). (Refined by Finding 70: what a change of logic cannot
+suspend is the geometric content of a truth, its invariants; it suspends only
+the present and the negative and infinite universal content.)
 
 **What it means.** One logic, not two: the Heyting algebra of *Logics of
 Worlds* and the forcing relation of *Being and Event* are one structure seen
@@ -3783,7 +3790,184 @@ whose post-evental world has a clone of the trace, so that the literal present
 is empty and the repaired one is not, is easy to build from `thicken` but not
 built. The converse of `Materialist.localizes` and `.envelopes` is not proved.
 
-### 15.7 What it means
+### 15.7 What travels from world to world (Findings 66–70)
+
+*Lean:* `WorldProtocol.lean`, `WorldTranslation.lean`,
+`WorldTranslationExamples.lean` and `BookI/TranslationPoints.lean`.
+
+Section 15.5 asked what happens to a *truth* when the world changes and
+answered with points: every point can be carried, and whether the new world
+can *treat* it depends on the new logic alone. This section asks the matching
+question about *statements*. A truth that has arrived in a new world meets new
+objects, and the protocol of evaluation of Section 11.7 says what is true of an
+object. What does the carried truth say about the objects of the world it has
+arrived in?
+
+**What Badiou says.** On eternity: "every truth is eternal; of no truth can it
+be said, under the pretext that its historical world has disintegrated, that it
+is lost forever. That which suspends the consequences of a truth cannot simply
+amount to a change in the rules of appearing. An act is needed, of denial or
+occultation" (p. 66), the schema being "a circulation of the present, which is
+to say an empirical historicization of the eternity of truths" (p. 67). In
+politics, resurrection "brings to light the egalitarian invariants of every
+sequence" (p. 76). In the notes, the state revolutionary rests on "subjective
+invariants (constituted here by the conjunction of four predicates: equality,
+confidence, will and terror)" (p. 521), and what secures the eternity of truths
+"is precisely the fact that they result from a singular process, in a world
+disjoined from every other" (p. 520). The text defines neither an invariant nor
+a map between worlds. On logic: dependence is `p ⇒ q = Σ{t | p ∩ t ≤ q}`
+(p. 171), absolutely true when `p ≤ q`, and for the quantifiers "the operator Π
+(the global union, or counter-envelope)" gives "for all" (p. 181). The reverse
+of a degree is `Σ{q | p ∩ q = µ}` (p. 168), and "the reverse of the reverse of
+a degree of appearance is not necessarily identical to that degree" (p. 107).
+
+**Choices that are ours.** A change of world is a frame homomorphism
+`g : T₂ → T₁` from the new transcendental to the old (the choice of Section
+15.5): points go forward by `x ↦ x ∘ g`, and an object `(A, Id)` of the new world
+is read in the old one as `(A, g ∘ Id)` (`Appearing.translate`; this is, as we
+understand it, Fourman and Scott's change of base of `Ω`-sets, not proved in
+Lean). There are two readings of what a truth says of a statement in the new
+world: *evaluate in the new world* and read the result through `g`, or *bring
+the data over* and evaluate with the old logic. The theorems compare the two.
+And an **invariant** is read as a *geometric* statement, one built from atomic
+predicates by "and", "or" and "there exists", with "the conjunction of four
+predicates" (p. 521) as the model case. This reading is ours; the converse (that
+only geometric statements are carried) is not proved. If worlds are disjoined
+in the strong sense of p. 520 there is nothing to translate and this section has
+nothing to say.
+
+**Finding 66: Badiou's protocol of evaluation needs no postulate of
+materialism.** Section 11.7 proved that the protocol computes the topos value
+of a formula for objects that obey the postulate, which was used at the "there
+exists" and "for all" steps, where the topos quantifies over all sections and
+the protocol only over elements. The translated objects need not obey the
+postulate (a two-element object with distinct, fully existing elements, read
+through `{µ, M} → T₁`, is the constant object over `T₁`, and for `p` strictly
+between `µ` and `M` the pair "`a` over `p`, nothing elsewhere" is an atom no
+element prescribes; checked by hand). So the hypothesis was removed. For any
+function of appearing every atom is the join of the real atoms localized to its
+own degrees, `α(x) = Σ_a (α(a) ∩ Id(a, x))` (`isAtom_apply_eq_iSup`), a truth map
+respects localization (`TruthMap.val_res`), and a section that is not an
+element's atom is covered by sections that are. The conclusion is that the
+protocol computes the topos value for *every* object (`force_eltTuple'`,
+`sentence_val'`). The *logic* of a world does not depend on the postulate; what
+the postulate buys is that every section is an element, which matters for
+relations between objects (Section 11.9) and for points, not for the truth of a
+statement about elements. This fits Badiou's remark that the universes of sets
+indexed with and without the postulate are isomorphic (p. 548), checked for the
+topos in Section 8 and now for the logic. It is Fourman and Scott's `Ω`-set
+semantics in the library's packaging: a sharpening of Findings 11 and 40, not a
+discovery about `Ω`-sets.
+
+**Finding 67: geometric statements travel, positive ones can only gain.**
+Fix `g`, an object of the new world and an interpretation of the predicates;
+`evalR` is the protocol with existence written in, with the degrees of the
+predicates given directly on elements.
+
+| Statement | The two readings | Lean |
+|---|---|---|
+| atomic, "and", "or", "there exists" (*geometric*) | equal: `‖φ‖' = g ‖φ‖` | `evalR_translate_of_geom` |
+| also "for all", and "implies" or "not" with a geometric hypothesis (*positive*) | `g ‖φ‖ ≤ ‖φ‖'` | `le_evalR_translate_of_pos` |
+| "not", "not not", infinite "for all", "implies" with a non-geometric hypothesis | no relation in general | Finding 68 |
+
+(In the topos, for predicates given as subobjects, the same are
+`force_translate_of_geom`, `le_force_translate_of_pos` and, for sentences,
+`sentence_translate_of_geom`, via `translateInterp`. The standard name for the
+first class is *coherent*; we say geometric, as the Lean name `IsGeom` does.)
+Consequences: dependences between geometric statements travel (`dependence_carried`,
+p. 171's `p ⇒ q = M` carried across); absolutely true positive sentences stay
+absolutely true (`sentence_carried_of_pos`), so "all `A` are `B`" for geometric
+`A` and `B`, Badiou's man and mortals (p. 172), survives any translation; and
+translation is functorial on objects (`translate_id`, `translate_comp`), so a
+chain of changes of world composes.
+
+**Finding 68: denials, double denials and infinite "for all" do not travel.**
+Two small translations and a remark show that nothing more can be said.
+
+- *A chain into a classical world* (`chainHom : {0 < m < M} → Set Bool`,
+  `m ↦ {true}`). In the chain a proposition `R` of degree `m` has the reverse
+  `0`, so "not `R`" holds nowhere. After translation `R` holds at `true` and
+  "not `R`" at `false`: "not" *gains* (`neg_not_kept`, a strict inequality).
+  "Not not `R`" is absolutely true in the chain, since the reverse of `0` is
+  `M`, but holds only at `true` after translation (`double_neg_truth_lost`):
+  something absolutely true is no longer, and the inequality of the positive
+  case is reversed.
+- *An infinite chain into the two-valued world* (`finiteHom : ℕ∞ᵒᵈ → Prop`,
+  `x ↦ (x ≠ µ)`), which is a *point* of the chain, so a truth in Book VI's
+  sense. For the countable object with all elements fully existing and fully
+  distinct and the predicate "`n` is large" of degree `n`, "every `n` is large"
+  has the value `µ` in the chain (the meet of the degrees is the point at
+  infinity, `forall_not_kept`), while through the point every instance is true.
+  A truth affirms every instance and not the universal statement. This is not a
+  defect of the example but of the notion: Book VI's definition of a point
+  preserves `∩` and `Σ` only, which makes a point a model of the geometric
+  fragment and no more.
+- *"Implies".* "`R` implies `S`", both atomic, is carried one way for any `g`,
+  and with equality iff `g(a ⇨ b) = g a ⇨ g b` (`PreservesLogic.map_himp`).
+
+This follows from Badiou's own definition of the reverse (p. 168): the reverse
+of a degree depends on all the degrees there are, so it is world-relative. A
+world with more places has more ways for a predicate to fail, so a denial can
+gain content and a double denial can lose it.
+
+**Finding 69: a translation keeps the whole logic exactly when it is an open
+map, and every translation out of a classical world is one.** `g` keeps the
+whole logic (`PreservesLogic g`) when for every object, interpretation and
+formula the translated value is `g` of the old one. This holds exactly when `g`
+is a complete Heyting homomorphism, preserving also dependence `⇨` and arbitrary
+meets (`preservesLogic_iff`; `evalR_translate_of_completeHeyting` is the easy
+direction). The hard direction uses two witnesses: "`R` implies `S`" on the
+one-element object forces `g(a ⇨ b) = g a ⇨ g b` (`PreservesLogic.map_himp`), and
+"for all `x`, `R(x)`" on the object `discreteFull T₂ ι` (all elements fully
+existing, distinct elements fully distinct), with `R(i)` of degree `x_i`, forces
+`g(⨅ x_i) = ⨅ g(x_i)` (`PreservesLogic.map_iInf`). A complete Heyting
+homomorphism is, by the standard definition (nLab, "open morphism"), the frame
+homomorphism of an *open* map of locales; we cite that equivalence and do not
+formalize it. So a change of world loses nothing precisely when it is an open
+map. And **out of a classical world nothing is lost**
+(`isCompleteHeyting_of_boolean`): if `T₂` is a complete Boolean algebra, every
+frame homomorphism out of it preserves complements, `a ⇨ b` is `¬a ∪ b`, and
+"for all" is "not, for some, not". The losses of Finding 68 need a non-Boolean
+world. A bare set, with the two-element transcendental, can be read in every
+world without loss.
+
+**Finding 70: the invariants travel, the present does not.** Let `x` be a point
+of `T₁` and `carry g x = x ∘ g` its image. The *stalk* of an object at a point
+`y` is the set of elements that exist at `y`, identified when `y` affirms their
+identity (`Stalk`). The stalk of the translated object at `x` is the stalk of
+the new object at the carried truth (`stalk_translate`, `identified_iff`), by
+definition. The carried truth decides geometric statements as the old truth
+decides their translations (`stalk_geom`), and the implication from left to
+right holds for positive ones (`stalk_pos`); these are Finding 67 read at a
+point. And along the translation of the two-place world `Opens Bool` into the
+three-place world `Opens (Fin 3)` of Section 15.5, for every object of the
+three-place world and every geometric statement about it, the carried truth
+decides exactly as the old truth decides the translation, while
+`no_resurrection_into_three_places` still holds: no body of the new world can
+treat it (`invariants_travel_but_not_the_present`). This refines Findings 59 and
+60. Badiou's "no truth is lost" is true in the sense in which invariants,
+read as geometric content, cross every change of world; his claim that only an
+act suspends the consequences is false in the sense in which the present, the
+negative content and the infinite universal content are decided by the new
+logic. The word "act" remains outside the model.
+
+**What it means.** An invariant that *asserts* (equality, confidence, will and
+terror as predicates of the elements) is portable, and one that asserts by
+*excluding* is not; we do not claim that Badiou's political invariants are of
+one kind or the other, only that the model draws the line there. The loss is an
+intuitionistic phenomenon: if the new world is classical every translation out
+of it is open, so the only way to lose a truth by a change of logic is for the
+new logic to be non-Boolean.
+
+**Not done.** That a statement carried by every translation is equivalent to a
+geometric one; the many-sorted version (it should go through the same way); that
+`translate` extends to a functor agreeing with the inverse image of sheaves
+(cited from Fourman and Scott); the identification of complete Heyting
+homomorphisms with open locale maps (cited); restriction to a region
+`a ↦ a ∩ p` as an example; the opposite direction of translation `T₁ → T₂`; and
+any real example (Spartacus, Archimedes) rather than abstract translations.
+
+### 15.8 What it means
 
 The syntax of Book I is exact: every claim Badiou makes about how his
 formulas are built, what lies above and below their bars, and in what order
@@ -3999,6 +4183,7 @@ depend on the choice.
 | Present (pp. 52, 453, 592) | The set of points the body treats | The predicate `π = ε → ( )` of p. 453 | Under the alternative the present is just existence (Finding 27). Finding 29 concerns our reading. |
 | `⇒` and `¬` in the mathemes (Book I) | The Greater Logic's dependence and reverse; bar, erasure and extinction left arbitrary | Sui generis operations | Finding 28 holds for our reading and every choice of the other three operations. Badiou calls the mathemes "sui generis" (p. 389). |
 | "Every atom is real" (p. 250) | Existence only: the map `a ↦ Id(a, ·)` is onto (`Materialist`) | Existence and uniqueness (`StrictMaterialist`), as Destivère asks (pp. 534–535) | Finding 61 (the present is `treatable ∧ NoClone` under existence); under the alternative Finding 29's one bit disappears. Finding 62 shows the repaired reading of "other than `ε`" removes the dependence. |
+| An invariant (pp. 76, 521) | A geometric statement: built from atomic predicates by "and", "or" and "there exists" | No definition in the text; alternatives: also negative clauses | Findings 67, 68 and 70. Under a reading with negative clauses invariants do not travel (Finding 68). The converse (only geometric statements travel) is unproved. |
 | `⇒`, the trace and "change of world" (pp. 65–72) | `⇒` is the forcing relation of the vendored library; the trace is a condition; a change of world is a frame homomorphism `T₂ → T₁` | Book V's trace picture alone; no map between worlds | Findings 56–60 are about this reading. The text names the mathematics (Gödel, Cohen, p. 357) but never forcing, and gives no map between worlds. |
 | Condition 3 for a truth (p. 491) | "Enough elements … incorporated" means some *existing* incorporated element other than `ε` | Any incorporated element other than `ε` | The alternative is empty, because every inexistent element is incorporated (Finding 32). Our reading is the charitable one. |
 | "To live" (p. 508) | To be an active element of the body for some point it treats (`Lives`) | No formal definition; the passage is not technical | Our definition paraphrases p. 508. The results in Section 14.6 are about this paraphrase, not about a definition Badiou gives. |
@@ -4194,9 +4379,12 @@ and repaired, in that light.
 6. **Resurrection and truths across worlds.** Done on our own reading
    (Section 15.5, Findings 56–60): truths as points of the world of
    conditions, worlds related by frame homomorphisms. What stays open is
-   whether Badiou's text supports that reading, an ethics of acts that the
-   model cannot see, and the family of worlds on which "egalitarian
-   invariants" (p. 76) would be defined.
+   whether Badiou's text supports that reading, and an ethics of acts that
+   the model cannot see. Section 15.7 gives a partial answer for the
+   "egalitarian invariants" of p. 76, read as geometric statements (Findings
+   66–70); open are the converse (that only geometric statements are carried
+   by every change of world), the many-sorted and functorial versions, and
+   real examples.
 7. **Which transcendentals admit a truth?** Done (Finding 51, Section
    14.5): a point is treatable iff its non-maximal affirmations lie under
    one affirmed coatom; no coatom or three coatoms rule out a truth in every
@@ -5386,6 +5574,10 @@ appear in the worlds of the second (Section 19.1).
 | `⇒` is forcing; the world of conditions; regular degrees and atonicity; a truth is a point of the information; one trace is not generic; the event does not fix the measure; errancy needs infinite `A` | 69–72, 586 | `value_imp`, `value_not`, `value_all`, `nameEq_self`, `namesAppearing`, `filterPoint`, `filterPoint_value`, `trace_imp_eq_top_iff`, `veridical_of_trace`, `trace_imp_before`, `trace_imp_after`, `errant_iff`, `value_isRegular`, `split_of_choice`, `regular_world_atonic`, `generic_point_not_a_statement_point`, `principal_filter_not_generic`, `generic_not_named`, `cohen_value_not_CH`, `cohen_value_CH`, `cohenAt_value_not_CH`, `cohen_trace_fixes_measure`, `cohen_point_fixes_measure`, `forcing_notions_differ`, `state_exceeds`, `finite_measure`, `measure_cofinality`, `measure_ne_aleph_omega` | `BookI/PoliticalTrace.lean` |
 | Resurrection: carrying a point along a change of world, the coatom criterion, the new event is irrelevant, the three-place counterexample and the cycle | 62–67 | `carry`, `carry_id`, `carry_comp`, `resurrects_iff_coatom`, `reincorporates_iff`, `reincorporates_indep`, `no_resurrection_of_truthless`, `no_resurrection_of_three_coatoms`, `no_resurrection_of_no_coatom`, `twoPlace_treatable`, `no_resurrection_into_three_places`, `occultation_and_return`, `occultation_and_return_treats`, `canonical_treats_iff`, `generic_not_named` | `BookI/Resurrection.lean` |
 | The postulate's two halves, clones of the trace, the present under existence alone, the repaired reading, doubling, bodies without existence, restriction and gluing, atomism by construction | 250–251, 487, 534–535 | `Separated`, `strictMaterialist_iff`, `NoClone`, `noClone_iff`, `noClone_of_treats`, `not_treats_of_clone`, `treats_iff_of_materialist`, `organic_iff_of_materialist`, `active_iff_of_materialist`, `consequential_iff_of_materialist`, `present_dichotomy`, `life_possible_iff_of_materialist`, `efficaciousR`, `TreatsR`, `treatsR_iff`, `thicken_not_separated`, `thickenIso`, `doubled_chain`, `not_treats_thicken`, `treated_not_treatable`, `treatable_not_treated`, `treatable_of_treats_of_localizes`, `not_lives_of_localizes`, `classical_nobody_lives_of_localizes`, `World.hom_ext_atoms` | `BookI/PostulateSplit.lean` |
+| The protocol needs no postulate | 181–182, 548 | `isAtom_apply_eq_iSup`, `res_atom_eq`, `TruthMap.val_res`, `force_eltTuple'`, `sentence_val'` | `WorldProtocol.lean` |
+| Translation along a frame homomorphism: geometric statements travel, positive ones gain, denials and infinite "for all" do not; complete Heyting homomorphisms keep the logic; Boolean sources are complete Heyting | 66–67, 107, 168, 171–172, 181 | `Appearing.translate`, `translate_id`, `translate_comp`, `evalR_translate_of_geom`, `le_evalR_translate_of_pos`, `force_translate_of_geom`, `le_force_translate_of_pos`, `sentence_translate_of_geom`, `dependence_carried`, `sentence_carried_of_pos`, `PreservesLogic.map_himp`, `PreservesLogic.map_iInf`, `preservesLogic_iff`, `evalR_translate_of_completeHeyting`, `isCompleteHeyting_of_boolean` | `WorldTranslation.lean` |
+| The counterexamples: "not", "not not", infinite "for all" | 107, 168, 181 | `chainHom`, `neg_not_kept`, `double_neg_truth_lost`, `finiteHom`, `forall_not_kept` | `WorldTranslationExamples.lean` |
+| The stalk of a translated object; carried truths decide geometric statements; invariants travel, the present does not | 65–67, 76, 520–521 | `Stalk`, `stalk_translate`, `identified_iff`, `stalk_geom`, `stalk_pos`, `invariants_travel_but_not_the_present` | `BookI/TranslationPoints.lean` |
 | Which worlds admit a truth: the coatom criterion, the two obstructions, finite worlds, `T₁` spaces, the grid | 433, 488–491, 513–514 | `treatable_iff_coatom`, `not_treatable_of_no_coatom`, `not_treatable_of_three_coatoms`, `coatom_sup_eq_top`, `coatom_eq_of_affirmed`, `nobody_lives_of_three_coatoms`, `nobody_lives_of_no_coatom`, `treatable_of_isolated`, `treatable_of_two_coatoms`, `truth_iff_of_enoughPoints`, `exists_point_of_not_le`, `enoughPoints_of_wellFoundedLT`, `finite_truth_iff`, `finite_life_possible_iff`, `placePoint`, `isCoatom_coPlace`, `coPlace_injective`, `t1_no_truth`, `t1_truth_iff`, `Grid.treatable` | `BookI/TruthWorlds.lean` |
 
 **Being and Event** (pages of the Feltham translation; files in
