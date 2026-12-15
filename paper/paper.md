@@ -29,19 +29,27 @@ definitions two distinct elements can prescribe the same atom of appearing.
 Each time he then speaks of "the" element, "a single" element or "the"
 proper inexistent, the claim fails, and Lean produces a small, explicit
 counterexample. This one slide falsifies the uniqueness clause of the
-"complete form of the onto-logy of worlds" (p. 294), the claim that a world
-is a Grothendieck topos (p. 295), the uniqueness of the proper inexistent
-(pp. 324, 342), the necessity of destruction after an event (p. 395),
-formula 8 of the theory of the body (p. 487) and the well-definedness of the
-organ (p. 488). Separately, the claim that every world has an inaccessible
-cardinality (p. 334) is false under Badiou's own closure conditions, and his
-example of a "tensed" world (p. 447) has fewer points than degrees.
+"complete form of the onto-logy of worlds" (p. 294), the uniqueness of the
+proper inexistent (pp. 324, 342), the necessity of destruction after an
+event (p. 395), formula 8 of the theory of the body (p. 487) and the
+well-definedness of the organ (p. 488). It also makes the obvious reading
+of "A world … is a Grothendieck topos" (p. 295) false, although Badiou's own
+wording, once his sheaf is repaired, is true. Separately, his example of a
+"tensed" world (p. 447) has fewer points than degrees, and his proof that
+every world is "inaccessible" (p. 334) covers only the elements of a world,
+not the world itself.
 
 The formal theory of the subject (Book I) is exact as a notation, and its
 semantics is revealing. Negating the evental trace has content only before
 the event, and under the postulate of materialism, which points a body can
 treat is decided by the world's transcendental alone, so the body plays no
-formal role in what a subject can do.
+formal role in what a subject can do. The same holds for Badiou's "five
+conditions" for a truth (p. 491). They are five independent conditions in
+the order he gives, but his claim that "some truths are … always possible"
+(p. 491) is false: a classical world admits a truth only if it has exactly
+four degrees, and a linear world only if its maximum is isolated from
+below. In every other such world, nobody "lives" in the sense of his
+Conclusion.
 
 Every one of these failures can be repaired, and the repairs are
 informative. Working with atoms instead of elements turns the object into a
@@ -75,7 +83,7 @@ findings depend, the philosophical implications, and what remains open.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–31) are machine-checked. A Lean file states the
+- **Findings** (numbered 1–34) are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
   places where Badiou's wording or citations go wrong, and are not themselves
@@ -196,6 +204,16 @@ the interpretive choices are collected in Section 17, and for the most
 consequential choice (how to read "real atom") *both* readings are
 formalized, so that the reader can see exactly what each one costs.
 
+We also ran a separate fidelity audit (`Audit.lean`). It reread every core
+definition against the text, looked for readings Badiou would reject, and
+formalized the strongest alternative where there was one. The definitions
+held up, but the audit changed the status of four findings. Badiou's own
+definition of "inaccessible" is not the textbook one, which removed a
+counterexample (Finding 7). His topos claim is about sheaves, not about the
+relations of Book IV, which makes it true on his wording (Finding 11). And
+two supposed gaps turn out to be covered by his text (Findings 10 and 13).
+This paper reports the findings as the audit left them.
+
 ## 2. Results at a glance
 
 ### 2.1 What checks out
@@ -224,24 +242,26 @@ analysed in Section 16.
 | # | Finding | Pages | Kind | Source |
 |---|---------|-------|------|--------|
 | 1 | The "complete form of the onto-logy of worlds" claims a *unique* gluing element. It is unique only up to prescribing the same atom; a three-element counterexample is machine-checked. | 294 | False statement | Amphiboly |
-| 7 | "Every world is measured by an inaccessible cardinal" is false under Badiou's closure conditions: `V_(ω+ω)` is a counterexample. | 333–335 | False statement | Missing regularity |
 | 9 | "The" proper inexistent is not unique; Lemma 4 of the Book IV appendix infers uniqueness from "appear identical". | 324, 342, 349 | False statement | Amphiboly |
-| 11 | "A world … is a Grothendieck topos" fails for Badiou's category of objects and relations: it has no initial object, in any world. | 295 | False statement | Amphiboly |
 | 15 | An event need not destroy anything: with two inexistents there is an event with no death. | 379, 395 | False statement | Amphiboly |
 | 17 | Formula 8 of the theory of the body is false; its proof uses antisymmetry of `<` on elements. | 486–487 | False statement | Amphiboly |
 | 23 | Badiou's example of a tensed world, `P(E)`, has fewer points than degrees; no transcendental has as many isolates as degrees. Every infinite complete chain, such as `[0, 1]`, is tensed. | 422, 446–447 | False example | Cantor's theorem |
 | 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. | 52, 490–491 | False statement | Postulate saturates the body |
+| 34 | "Some truths are … always possible" is false. A classical world admits a treatable point only if it is the four-element algebra; a linear world only if its maximum is isolated from below. | 491, 513–514 | False statement | Postulate saturates the body |
+| 33 | The argument for the possibility of an organ fails at both steps: its first step is formula 8 again, and a supremum of non-maximal degrees can be maximal. | 491 | Invalid argument | Amphiboly; order theory |
+| 7 | Badiou's proof that every world is "inaccessible" (in his own sense, p. 581: an infinite strong limit) covers only the elements of a world, not the world's own cardinality. The earlier counterexample `V_(ω+ω)` meets his definition and is withdrawn; whether a closed world can fail it is open. | 333–335, 581 | Proof covers less than the statement | Elements vs. the whole |
 | 2 | The transcendental functor is not a presheaf on elements, because restriction is not a function, yet Badiou calls it a sheaf. | 290, 295 | Ill-defined | Amphiboly |
 | 18 | Whether a body "treats a point" depends on which of several envelopes is chosen, so "organ" is not well defined. Repaired by comparing atoms. | 488–490 | Ill-defined | Amphiboly |
 | 27 | The present as a predicate, `π = ε → ( )`, is just existence after the event; it does not track incorporation. | 453 | Ill-defined | — |
-| 13 | The definition of "fact" admits existence `µ`, and such a "fact" sublates the inexistent; it should require `µ < EA < M`. | 392–393 | Definitional gap | Missing hypothesis |
-| 12 | Inside one transcendental indexing every singularity obeys the law that defines a *weak* singularity, and a strong singularity forces `M = µ`. The event needs a second state of the world. | 393–395 | Missing structure | Acknowledged in prose |
+| 32 | Every inexistent element is incorporated into the body, including what died in the event; "consequential" and "active element" have to exclude the dead. | 491, 508, 581 | Definitional gap | — |
+| 13 | The definition of "fact" omits `EA ≠ µ`; without it a "fact" sublates the inexistent. Badiou's argument on p. 393 supplies the clause. | 392–393 | Omitted clause, supplied by the argument | — |
+| 12 | Inside one transcendental indexing every singularity obeys the law that defines a *weak* singularity, and a strong singularity forces `M = µ`. The event needs a second state of the world. | 393–395 | Confirmed; Badiou says so himself | — |
 | 28 | With the Greater Logic's `⇒` and `¬`, every `¬ε ⇒ X` is maximal after the event: the obscure matheme ignores its full Body and Furet's formulas are valid *ex falso*. | 57–61 | Missing structure | Needs two states, like 12 |
 | 30 | Inside one world the traces of art, science and love are empty or impossible; across an event they are Book V's absolutization, and the amorous encounter abolishes "no relation". | 73–77 | Missing structure | Needs two states, like 12 |
 | 24 | Atonic worlds are said to be "formally demonstrable", but no example is given; every classical example in the book has points. Supplied: the regular degrees of the binary tree (Cohen forcing). | 420, 444–446 | Missing example, filled | — |
 | 16 | Even with a unique inexistent, what an event destroys can be the site itself. | 379, 395–396 | Overstatement | Missing premise |
 | 3 | P.6 does not need the postulate of materialism, though Badiou says it is built on it. | 262 | Overstatement | — |
-| 10 | P.8 ("a relation does not create difference") silently uses the postulate. | 338 | Hidden premise | Notation `a ⌠ p` |
+| 10 | The proof of P.8 ("a relation does not create difference") goes through the notation `a ⌠ p`, which names an atom and is realized by an element only under the postulate. The postulate is a stated hypothesis (P.8 is about objects), so nothing is hidden. | 338 | Notational remark | Notation `a ⌠ p` |
 | 21 | The verification of interior axiom A-int3 never uses the homomorphism property, which is what makes it true. | 443 | Proof gap, true theorem | — |
 | 22 | The atonic-world theorem never checks that its candidate isolate differs from `µ`. | 446 | Proof gap, filled | — |
 | 20 | Points are said to "conserve the reverse"; they do not in any non-classical world. Harmless. | 439–440 | False remark | — |
@@ -252,11 +272,16 @@ analysed in Section 16.
 | 19 | `Id(x, ε) ≤ Eε` is credited to P.2; it is P.1. | 484 | Citation slip | — |
 | 6 | The onto-logical order `<` is only a preorder on elements. Badiou flags this himself. | 258–259 | Observation | Amphiboly (flagged) |
 | 8 | The sheaf structure Badiou attributes to objects exists for *every* `T`-set and needs no materialism. The postulate's content is that every section comes from an element. | 289–295 | Reframing | — |
+| 11 | "A world … is a Grothendieck topos" is true on the text's own wording (the category of sheaves, p. 295) once the sheaf of Finding 2 is repaired. It is false on the tempting alternative reading, objects with Book IV relations as morphisms, which has no initial object. | 295, 548 | Two readings: true on the text's wording | Amphiboly (alternative reading) |
 | 14 | In a non-Boolean world the table's last column gives `µ` for facts and weak singularities alike. | 395 | Observation | — |
 | 25 | Points summarize a world only if it has enough of them; a classical world has enough exactly when it is a power set, and its point space is always discrete, so "being in" and "being an element of" coincide there. | 414–415, 441 | Observation | — |
 
-Of the eight false statements, five come from the amphiboly. Of the two
-ill-defined notions, both do. Section 16 explains why a single confusion has
+Of the seven false statements (1, 9, 15, 17, 23, 29, 34), four come from
+the amphiboly and two from the way the postulate of materialism saturates a
+body with elements of every degree. Of the three ill-defined notions, two
+come from the amphiboly. A fidelity audit (`Audit.lean`, Section 17)
+reclassified four earlier findings: 7 and 11 used to be listed as false
+statements, 10 as a hidden premise and 13 as a definitional gap. Section 16 explains why a single confusion has
 so many consequences, and why a proof assistant finds every instance of it.
 
 ## 3. A reader's guide to the mathematics
@@ -299,7 +324,8 @@ arrows between them that compose. A *Grothendieck topos* is a category
 equivalent to the sheaves on some space-like structure. Every topos has, in
 particular, an *initial object*: an object with exactly one arrow to every
 other object, as the empty set has exactly one function to every set. That
-single requirement is enough to refute Badiou's topos claim as stated
+single requirement is enough to refute the topos claim on its most
+tempting reading, where the arrows of a world are Badiou's relations
 (Section 11).
 
 **Counterexamples.** To refute "for every object, there is exactly one `ε`
@@ -837,42 +863,75 @@ the world, that every world is infinite, and finally:
   the world. Badiou's Cantor argument (pp. 333–334) is correct.
 - `two_pow_card_lt`: even `2^|A|` stays below `|m|`.
 - `aleph0_le_card`: a nonempty closed world is infinite. Correct.
+- `closedWorld_element_bounds` (`Audit.lean`): what the demonstration on
+  pp. 333–334 actually establishes holds in every closed world. No element of
+  the world, no power set of an element and no union of an element reaches
+  the cardinality of the world.
 
-### 9.3 What fails: inaccessibility (Finding 7)
+### 9.3 What "inaccessible" means here (Finding 7)
 
-`not_inaccessible_vonNeumann` shows that the set `V_(ω+ω)` (all sets built
-in fewer than `ω + ω` stages of the cumulative hierarchy) is transitive and
-closed under `⋃` and `P`, but its cardinality `ℶ_ω` is not inaccessible.
+The word "inaccessible" has a standard meaning in set theory: an uncountable
+cardinal that is both a *strong limit* (below it, `2^κ` never catches up) and
+*regular* (it is not the limit of a shorter sequence of smaller cardinals).
+An earlier version of this paper read Badiou's claim that way and refuted it:
+the set `V_(ω+ω)`, all sets built in fewer than `ω + ω` stages of the
+cumulative hierarchy, is transitive and closed under `⋃` and `P`, but its
+cardinality `ℶ_ω` is the limit of the countable sequence `ℶ_0, ℶ_1, …`, so
+it is not regular (`not_inaccessible_vonNeumann`).
 
-An inaccessible cardinal has two properties. It is a *strong limit*: below
-it, `2^κ` never catches up. And it is *regular*: it is not the limit of a
-shorter sequence of smaller cardinals. Badiou's argument establishes
-something like the first property; nothing in his closure conditions gives
-the second. `ℶ_ω` is the limit of the countable sequence
-`ℶ_0, ℶ_1, ℶ_2, …`, so it is reached "from below" in countably many steps,
-exactly what inaccessibility forbids. Regularity would need a further
-condition, such as the axiom of replacement holding inside the world, which
-Badiou does not impose. His gloss, that one cannot "construct (or attain)
-the cardinality of the world on the basis of the cardinalities available in
-the world" (p. 334), describes strong limits, not inaccessibles.
+A fidelity audit of the definitions (`Audit.lean`) showed that this refutes
+a claim Badiou does not make. He defines the word himself, in the dictionary:
 
-Badiou also calls `ℵ0` inaccessible (p. 335). That is a matter of
-convention (most authors require inaccessibles to be uncountable) and we do
-not count it as an error. It does not rescue the theorem: `ℶ_ω` is
-uncountable and singular, so it fails under either convention.
+> "Among the infinite cardinals, we will call 'inaccessible' those cardinals
+> that cannot be obtained, on the basis of a smaller cardinal, by either of
+> the two fundamental constructions of set theory: union … and the
+> collection of parts" (p. 581)
+
+and adds that "the infinite cardinal ℵ0 … is nevertheless inaccessible"
+(p. 581; also p. 335). The standard notion excludes `ℵ0`, so this is not the
+standard notion. It is an infinite strong limit, with no regularity
+requirement (`IsBadiouInaccessible`). On this definition `ℵ0` qualifies
+(`aleph0_badiouInaccessible`), every standard inaccessible qualifies
+(`IsInaccessible.badiou`), and so does `V_(ω+ω)`
+(`omega_omega_badiouInaccessible`). The counterexample is withdrawn.
+
+What remains is narrower, and it has two parts.
+
+**The proof covers less than the statement.** Badiou's statement is that the
+cardinality of every world cannot be reached from any *smaller cardinal* by
+union or power set. His demonstration covers only the cardinalities of
+*elements* of the world (`closedWorld_element_bounds`). A world can contain
+no large elements and still be much larger than all of them. The audit gives
+an argument that this gap is real: a closed world `H`, built from the sets
+whose iterated unions all stay below `ℶ_ω`, whose elements are all smaller
+than `ℶ_ω` but whose size is at least `ℶ_ω^ℵ0`, which by König's theorem
+exceeds `ℶ_ω`. If correct, `ℶ_ω` reaches `|H|` by one power set, and
+Statement 40 fails on Badiou's own definition. **This argument is not
+machine-checked**, and we report it as open.
+
+**Remark R7: two notions of "inaccessible" in one entry.** The same
+dictionary entry ends: "An inaccessible cardinal greater than ℵ0 is instead
+absolutely gigantic and its existence is indemonstrable: it must be
+prescribed by a special axiom" (p. 581; similarly p. 335). That is true of
+the standard notion and false of Badiou's. `ℶ_ω` is an uncountable strong
+limit whose existence is provable in ordinary set theory, and it meets his
+definition. So Badiou defines one notion and describes the other.
 
 ### 9.4 What it means
 
 The conclusion that every world is infinite survives, and with it Badiou's
-argument against finitude. What fails is the stronger claim that the
-infinity of a world has a specific, very large type. Philosophically Badiou
-uses inaccessibility as the mark of a world's "operational immanence": "no
-transcendence governs the intelligibility of these worlds" (p. 334). The
-formalization shows that his conditions of immanence are weaker than he
-thinks. A world closed "from below" and "from above" can still be reached
-"from the side", by a countable sequence of stages. Section 10.5 shows that
-this matters for the second thesis of materialism, which Badiou derives
-from inaccessibility.
+argument against finitude. So does the element-level form of "inaccessible
+closure": nothing that appears in a world, nor anything built from it by
+union or power set, is as large as the world. That is what Badiou's
+philosophical gloss actually needs. He uses inaccessibility as the mark of a
+world's "operational immanence", meaning that "no transcendence governs the
+intelligibility of these worlds" and that "it is clearly impossible to
+construct in a world, either from below (dissemination) or from above
+(totalization), anything whatsoever that may attain the numerical power of
+that world" (p. 334). The machine-checked part of the theory delivers
+exactly that. What it does not deliver is the stronger, cardinal-arithmetic
+claim, and the "almost unrepresentable power of infinity" (p. 335) that
+Badiou attaches to it belongs to a notion he did not define.
 
 ---
 
@@ -946,6 +1005,19 @@ names an atom.
   (`graphApp`) is an object (`graph_materialist`, Lemma 4); the projections
   are relations (`fst`, `snd`, Lemma 5); every exponent factors through it by
   a unique relation (`universal`, Lemma 6).
+- **Badiou's answer to an objection about the proper inexistent is right.**
+  In the notes (pp. 546–547) Badiou reprints a message from a reader,
+  Guillaume Destivère, who objected that a pure set `A`, indexed in the
+  two-valued world of ontology by the Kronecker symbol (`Id(x, y) = 1`
+  exactly when `x = y`), has no proper inexistent: the constant-zero atom is
+  prescribed by no element, so "the Kronecker symbol does not verify the
+  axiom of materialism" (p. 547). Badiou admits to "some very difficult
+  moments" (p. 547) and replies with the "canonical classical exposition"
+  `A* = {∅} ∪ {{x} | x ∈ A}`, where two sets are identical when they share
+  an element. Both halves check out. The objection is correct
+  (`Kronecker.kronecker_not_materialist`), and so is the reply:
+  `A*` satisfies even the strict postulate, with `∅` as its unique proper
+  inexistent (`Kronecker.star_strict`).
 
 ### 10.3 What fails: "the" proper inexistent (Finding 9)
 
@@ -977,15 +1049,18 @@ is that nullity of existence characterizes the proper inexistent's *atom*.
 The true statement is `map_inexistent`: relations send inexistents to
 inexistents.
 
-### 10.4 What fails: a hidden premise in P.8 (Finding 10)
+### 10.4 A remark on the proof of P.8 (Finding 10)
 
 Badiou's proof of P.8 begins "`a ⌠ α(a, b) = b ⌠ α(a, b)` (lemma A)" and
 then applies `ρ` to both sides (p. 337). But `ρ` is a function on elements,
 and `a ⌠ α(a, b)` is an atom. To apply `ρ` one needs an element realizing
-that atom, which only the postulate of materialism supplies. The Lean proof
-(`P8`) needs the hypothesis that the source object is materialist. Since
-Badiou's relations are always between objects, the theorem stands, but the
-notation `ρ(a ⌠ p)` hides the dependence.
+that atom, which the postulate of materialism supplies. The Lean proof
+(`P8`) therefore uses the postulate for the source object. An earlier version
+of this paper called this a hidden premise. It is not: a relation goes "from an
+object (A, α) to an object (B, β)" (p. 337), and an object satisfies the
+postulate by definition (p. 251). What remains is a remark about notation.
+Writing `ρ(a ⌠ p)` treats an atom as if it were an element, and the proof
+goes through only because the postulate makes the atom realized.
 
 ### 10.5 What fails: the derivation from inaccessibility (Remark R4)
 
@@ -996,7 +1071,8 @@ closed for the fundamental operations of set theory, namely ∪ (union), P
 (set of parts), as well as the separation … of the elements of this set which
 have a given property". Two of these operations, binary union and
 separation, are not among the closure conditions of pp. 332–333, and the
-inaccessibility from which they are drawn is the claim refuted in Finding 7.
+"inaccessible level" from which they are drawn is the notion discussed in
+Section 9.3, whose definition (p. 581) does not mention separation either.
 
 The Lean formalization separates the two halves of the argument. The
 logical content of universal exposure (Lemmas 3–6) holds for *every* pair of
@@ -1036,35 +1112,55 @@ The scholium ends with the book's most ambitious mathematical claim:
 
 This sentence is the hinge between the Preface's announcement that the book
 stands "under the condition of the Grothendieck-event" (p. 38) and the
-mathematics. The most natural precise reading is: the category whose objects
-are Badiou's objects (materialist `T`-sets) and whose arrows are his
-relations (Book IV) is a Grothendieck topos.
+mathematics. Two precise readings are possible, and they give opposite
+verdicts.
 
-### 11.2 What fails as stated (Finding 11)
+### 11.2 Two readings (Finding 11)
 
-As defined, this category is not a topos, because it has no initial object,
-and every topos has one. `no_initial_object` (`Topos.lean`) proves this for
-every transcendental: for every object `I` there is an object `B` with two
-distinct relations from `I` to `B`.
+**The text's own wording: a category of sheaves.** Badiou speaks of "the
+category of all the sheaves that go from the transcendental T towards all
+the objects". Its objects are the sheaves `F_A`, one per object, and its
+arrows are morphisms of sheaves. On this reading the claim is *true*, once
+`F_A` is replaced by the sheaf of atoms of Section 8 (Finding 2 shows `F_A`
+itself is not a sheaf). Section 11.3 proves that the sheaves of atoms of
+Badiou's objects are, up to isomorphism, all the sheaves on `T`, and the
+sheaves on a frame form a Grothendieck topos. Badiou's own note on the
+objection about the postulate points the same way: it speaks of "an
+isomorphism between the universe (the topos, in effect) of sets indexed with
+no regard for the postulate of materialism and the universe (the topos) of
+the sets indexed with the postulate of materialism" (p. 548), which is
+exactly the content of `Completion.lean`.
+
+**The tempting reading: objects and relations.** A reader who takes the
+world to be the category whose objects are Badiou's objects and whose arrows
+are his relations (Book IV) gets a category that is *not* a topos, because it
+has no initial object, and every topos has one. `no_initial_object`
+(`Topos.lean`) proves this for every transcendental: for every object `I`
+there is an object `B` with two distinct relations from `I` to `B`.
 
 The argument is short. By the postulate, `I` has an inexistent element `z`.
 Let `B` be `I` with one extra inexistent point `∗` added (`withInexistent`);
 it still satisfies the postulate. The inclusion of `I` into `B` is a
 relation. So is the map that agrees with the inclusion except that it sends
 `z` to `∗`. Both inexistents prescribe the same null atom, so no condition on
-relations can tell the two maps apart, yet they are different functions.
+relations can tell the two maps apart, yet they are different functions. In
+a topos, the "empty" object must have exactly one way of mapping into
+anything; Badiou's objects always contain an inexistent, and inexistents can
+be duplicated without any trace in appearing.
 
-In plain terms: in a topos, the "empty" object must have exactly one way of
-mapping into anything. Badiou's objects always contain an inexistent, and
-inexistents can be duplicated without any trace in appearing, so there are
-always at least two ways to map an object into a slightly larger one.
+An earlier version of this paper took the second reading and counted
+Finding 11 as a false statement. The fidelity audit pointed out that p. 295
+speaks of sheaves, not relations. We now classify Finding 11 as **true on
+the text's wording, given the repair of Finding 2**, and keep the
+no-initial-object theorem as a warning: relations, Book IV's own notion of
+arrow, see differences that sheaves of atoms do not, and the two categories
+coincide only after identifying relations that agree up to atoms.
 
 ### 11.3 The repaired claim, proved
 
-Identify two relations whenever they agree up to atoms (`Relation.Equiv`),
-that is, whenever corresponding elements prescribe the same atoms. Then
-the claim becomes true, and the repository now proves all of it in
-elementary form.
+Both readings meet once two relations are identified whenever they agree up
+to atoms (`Relation.Equiv`), that is, whenever corresponding elements
+prescribe the same atoms. The repository proves this in elementary form.
 
 From `Repair.lean`:
 
@@ -1097,8 +1193,10 @@ From `Completion.lean`:
   sections of `F` (`toSec_injective`, `toSec_surjective`, `toSec_res`), so
   its sheaf of atoms is isomorphic to `F`.
 
-Together these say that Badiou's objects and relations, *after identifying
-what appearing cannot distinguish*, form a category equivalent to the
+Together these say that the category of sheaves of atoms of Badiou's
+objects is the whole category of sheaves on `T`, so it is a Grothendieck
+topos, and that Badiou's objects and relations, *after identifying what
+appearing cannot distinguish*, form a category equivalent to the
 category of sheaves on `T`, which is a Grothendieck topos. The equivalence is
 proved as its components; packaging it as a Mathlib
 `CategoryTheory.Equivalence` with Mathlib's sheaves on the canonical topology
@@ -1106,8 +1204,10 @@ is in progress.
 
 ### 11.4 What it means
 
-Badiou's culminating claim is right in spirit and false in letter, and the
-distance between the two is exactly the distance between elements and atoms.
+Badiou's culminating claim is true as he words it, once his transcendental
+functor is replaced by the sheaf of atoms, and false for the category of
+objects and relations that Book IV invites one to form. The distance between
+the two readings is exactly the distance between elements and atoms.
 The theorem he wants is the classical Fourman–Scott equivalence between
 complete Ω-sets and sheaves, and his postulate of materialism is exactly its
 completeness hypothesis. The construction in `Completion.lean` also runs the
@@ -1255,7 +1355,8 @@ site's existence at the flash with the inexistent's existence afterwards:
 
 ### 12.3 What fails, and why
 
-**Finding 12: inside one world, every singularity is weak.** Badiou defines
+**Finding 12: inside one world, every singularity is weak (confirmed, and
+acknowledged by Badiou).** Badiou defines
 a weak singularity as one "that leaves unchanged the logical law
 '(EA ⇒ Ex) = M if and only if Ex = M'" (p. 393). `singularity_affects_iff`
 shows that *every* singularity satisfies this law, because it is a law of
@@ -1273,15 +1374,19 @@ the world that the "subversion" requires. Section 12.2 supplies it. Badiou's
 own text supports this reading. In Book VII he writes: "Before (A, Id) comes
 to be as a site, that is 'before' the event, we have Eε = µ … What happens
 when, under the effect of the site, Eε = M?" (p. 484). That is a passage
-between two indexings (**Remark R5**).
+between two indexings (**Remark R5**). So Finding 12 is a confirmation of
+something Badiou says, together with the observation that his formulas do
+not yet say it.
 
-**Finding 13: a fact must have nonzero existence.** A fact is defined by
-`EA = p` with `p ≠ M` (p. 392). That allows `p = µ`, and then
-`EA ⇒ EØA = µ ⇒ µ = M`: a nil "fact" sublates the inexistent
-(`nil_site_sublates`). Badiou excludes the case in prose ("contrary to the
-hypothesis (existence of a site)", p. 393), and `fact_not_sublates` proves
-his claim once `EA ≠ µ` is assumed. The definition should read
-`µ < p < M`.
+**Finding 13: a fact must have nonzero existence (an omitted clause, supplied
+by the argument).** A fact is defined by `EA = p` with `p ≠ M` (p. 392).
+That allows `p = µ`, and then `EA ⇒ EØA = µ ⇒ µ = M`: a nil "fact" sublates
+the inexistent (`nil_site_sublates`). Badiou's own argument excludes the
+case: he derives `EA = µ` and rejects it, "This means that A inexists and
+that, contrary to the hypothesis (existence of a site), there was no
+subversive appearance" (p. 393). So `EA ≠ µ` is part of what he means by a
+site, and only the formal definition of a fact omits it.
+`fact_not_sublates` proves his claim with the clause, `µ < p < M`.
 
 **Finding 14: the third column separates facts from singularities only in
 Boolean worlds.** In a Boolean transcendental, `¬p ≠ µ` whenever `p ≠ M`, so
@@ -1460,7 +1565,10 @@ definition, to ¬µ. Therefore, a surjective homomorphism conserves the
 maximum" (pp. 439–440). The conclusion is true; the premise is not. In the
 three-degree chain `µ < m < M`, the point "is the degree maximal?" sends `m`
 to 0, so `¬φ(m) = 1` while `φ(¬m) = φ(µ) = 0`
-(`Chain3.reverse_not_conserved`). Nothing later depends on the remark.
+(`Chain3.reverse_not_conserved`). Nothing later depends on the remark, and
+the failure is narrower than it looks: the only instance Badiou uses,
+`φ(¬µ) = ¬φ(µ)`, holds (`Point.map_compl_bot`), and so does one half of the
+general claim, `φ(¬p) = 1 ⇒ φ(p) = 0` (`Point.compl_imp_not`).
 
 **Finding 21: the proof of A-int3 skips its only real step.** Badiou
 verifies `Int(A ∩ B) = Int(A) ∩ Int(B)` by saying that the positivations that
@@ -1685,6 +1793,15 @@ statement is `body_max_atom`: such an element prescribes the same atom as
 `ε`. Likewise "Sc … is nothing other than the inexistent ε" (p. 486) holds
 only up to atoms (**Remark R6**).
 
+Book VII assumes that the object "is a site, and more particularly an event"
+(p. 484), and the twins are a bare object. The audit therefore rebuilt the
+counterexample inside a genuine Book V event (`Audit.BodyEvent`). Its
+before-state obeys even the *strict* postulate (`before_strict`), `ε` is the
+former proper inexistent (`trace`), and formula 8 still fails
+(`formula8_false_after_event`): the element absolutely identical to `ε`
+after the event is the site itself. So Findings 17 and 18 need
+indiscernible twins only *after* the event, and an event can create them.
+
 **Finding 18: "organ" is not well defined.** The envelope of the
 efficacious part is unique only up to atoms. In the twins with the identity
 point, both `0 = ε` and `1 ≠ ε` are envelopes of the efficacious part `{1}`
@@ -1725,6 +1842,177 @@ whose "organ" is a perfect double of the event's trace has not organized
 anything new; it has only duplicated the trace. That is what the repaired
 definition says, and it is what Badiou's concept of the "inorganic" was
 meant to capture.
+
+### 14.5 The five conditions for a truth
+
+**What Badiou says.** Book VII ends by asking how likely a truth is. "But
+what are the chances, supposing an event, that a body arise, which is
+capable of treating a point?" (p. 490). For a point to be treated, "the
+following conditions must be fulfilled, in an order of decreasing
+generality" (p. 491). In his words, slightly shortened:
+
+1. "The transcendental of the world is such that there exist points." A
+   world that fails this is **atonic** (Book VI).
+2. "There must be an event." A world without one is **stable**.
+3. "There must exist enough elements of the site which are incorporated
+   into the evental present … in order for there to constitute itself—over
+   and above ε itself—a coherent body." Otherwise the world is
+   **inconsequential**.
+4. "Given a point φ, there must exist elements x other than ε that decide
+   φ." Otherwise it is **inactive**.
+5. "The envelope of the efficacious part … must differ from ε." Otherwise
+   it is **inorganic** for that point.
+
+"This system of five conditions imposes very rigorous criteria. … This
+elucidates why the creation of a truth … is rather rare" (p. 491). He then
+argues, in two steps, that a truth is nonetheless never ruled out. First,
+the elements of the efficacious part, all different from `ε`, "cannot have
+the maximal degree of existence". Second, "Accordingly, their envelope is
+not forced to have the maximum value M, which would dictate that it be
+equal to ε." He concludes: "some truths are therefore always possible"
+(p. 491).
+
+**What the formalization confirms.** `BookI/Conditions.lean` states each
+condition as a predicate on a Book V event and a Book VI point (`NotAtonic`,
+`NotStable`, `Consequential`, `Active`, `Organic`), with "treating a point"
+as in Section 15 (an organ up to atoms). Badiou's ordering is right. Each
+condition implies the earlier ones: an organic world is active
+(`organic_active`), an active one is consequential (`active_consequential`)
+and is not atonic (`active_notAtonic`), and a consequential world has an
+event (`consequential_event`). The chain is also strict: for each condition
+there is a world in which all the earlier ones hold and that one fails.
+Each uses the same simple event, `canonicalEvent T`, which exists over every
+transcendental with more than one degree: the transcendental appears in
+itself, and before the event `M` and `µ` are swapped, so that the element
+`µ` is the site's inexistent and becomes maximal afterwards.
+
+| Condition that fails | World | Lean |
+|---|---|---|
+| 1, atonic | The regular degrees of the binary tree (Section 13.3). It still has an event and a consequential body. | `Independence.fails_atonic` |
+| 2, stable | The two-valued world, with a change that is not an event | `Independence.fails_stable` |
+| 3, inconsequential | The two-valued world with an event: the body is `ε` and the dead | `Independence.fails_inconsequential` |
+| 4, inactive | The chain `0 < 1 < 2` and the point "is the degree maximal?" | `Independence.fails_inactive` |
+| 5, inorganic | `P({0, 1, 2})` and the point "contains 0" | `Independence.fails_inorganic` |
+| none | The chain `0 < 1 < 2` and the point "at least 1" | `Independence.all_hold` |
+
+So there really are five conditions, none of them redundant, in exactly the
+order of generality Badiou gives, and all five can hold together.
+
+**Finding 32: the body contains the dead.** If an element does not appear
+at all, `Ex = µ`, then `Id(x, ε) = µ = Ex`, so by the definition of p. 484
+it is incorporated (`inexistent_mem_body`). The dictionary's definition of
+the body, "all the elements of a site which incorporate themselves to an
+evental present" (p. 581), therefore always contains every inexistent
+element, including whatever died in the event (Section 12). Condition 3,
+read literally, would then hold in every world that has an inexistent
+besides `ε`, which is almost every world. Badiou plainly means something
+else: an *existing* element besides `ε` that has joined the body. We define
+condition 3 that way, and record the reading in Section 17.1. The same
+distinction returns in the Conclusion, where Badiou asks that one become
+"an active element of this body" (p. 508): the dead are incorporated, but
+they never act.
+
+**Finding 33: the argument for the possibility of an organ fails at both
+steps.**
+
+- *The first step* ("cannot have the maximal degree of existence") is
+  formula 8 again, and it is false in general for the same reason
+  (Finding 17): an element that appears identical to `ε` without being `ε`
+  exists maximally and is incorporated (`p491_first_step_false`). It is
+  true under the strict postulate.
+- *The second step* fails even under the strict postulate. A supremum of
+  degrees that are each below `M` can still be `M`. In the Boolean world
+  `P({0, 1, 2})` with the point "contains 0", the efficacious part contains
+  elements of degree `{0, 1}` and `{0, 2}`. Neither is maximal, but their
+  union is everything, so every envelope of the efficacious part exists
+  maximally and is identical to `ε` (`p491_second_step_false`). Nothing
+  about non-maximal parts prevents a maximal whole.
+
+The second step is a plain order-theoretic slip, and it matters: it is the
+only argument Badiou gives that truths are always possible.
+
+**Finding 34: "some truths are … always possible" is false.** With the
+argument gone, the claim can be tested directly, and it fails. Under the
+strict postulate, whether a world is consequential, active or organic
+depends only on its transcendental and the point, not on the body, the
+site or the event (`consequential_iff_of_strict`, `active_iff_of_strict`,
+`organic_iff_of_strict`; this extends Finding 29). A point can be treated
+exactly when it is *treatable*: some non-maximal degree affirms it, and the
+supremum of all the non-maximal degrees that affirm it is still below `M`.
+For two large families of transcendentals we can say exactly when that
+happens.
+
+- **Classical worlds.** A complete Boolean algebra has a treatable point if
+  and only if it is the four-element algebra `{µ, a, ¬a, M}`
+  (`boolean_treatable_iff`). The reason is short. If `φ` is treatable, let
+  `s` be the supremum of its non-maximal affirmations. Then `s` itself
+  affirms `φ` and is below `M`, so it is the largest non-maximal degree
+  affirming `φ`. Nothing lies strictly between `s` and `M`, since such a
+  degree would affirm `φ` without being below `s`; so `¬s` is an atom. Nor
+  can `s` be split into two disjoint nonzero pieces: a point respects
+  joins, so it affirms one of the pieces, and that piece joined with `¬s`
+  is an affirmed degree that is neither below `s` nor `M`. So `s` is an
+  atom too, and a Boolean algebra whose top is the join of two atoms has
+  exactly four elements. So in every other classical world, finite or infinite, atomic
+  or not, with however many points, no strict body ever treats any point.
+  Classical worlds are Badiou's own standard examples (Section 4).
+- **Linear worlds.** If the transcendental is a chain, a point is treatable
+  if and only if some non-maximal degree affirms it and `M` is not the
+  supremum of the degrees below it (`linear_treatable_iff`). A truth
+  requires the maximum to be *isolated from below*. In `ℕ ∪ {∞}` no point
+  is ever treated (`ENat_no_truth`), and the same argument applies to any
+  chain whose maximum is a limit, such as the real interval `[0, 1]`.
+
+There are therefore whole classes of worlds, with points, events and bodies
+as large as one likes, in which no truth can be created. What survives is
+the weaker statement that truths are possible *in some worlds*
+(`all_hold`).
+
+### 14.6 What is it to live?
+
+**What Badiou says.** The book's Conclusion turns the five conditions into
+an answer to the question "what is it to live?" (p. 507). One must not only
+identify a trace but "enter into its composition, to become an active
+element of this body" (p. 508), and "it is thus required that the world
+not be atonic" (p. 508). "To live is thus an incorporation into the present
+under the faithful form of a subject" (p. 508). The Conclusion ends with a
+promise: "Every human animal can tell itself that it is ruled out that it
+will encounter always and everywhere atonicity, the inefficiency of the
+body or the dearth of organs capable of treating its points" (pp. 513–514),
+and "To live is possible" (p. 514).
+
+**What we formalized.** This passage is not technical, and Badiou gives no
+formal definition of living. We formalize the sentence of p. 508 as
+directly as we can: `Lives W ε y` says that `y` is an active element of the
+body, that is, an element of the efficacious part, for some point the body
+treats. The results are about this paraphrase.
+
+- The living are incorporated, are different from the trace, and exist
+  (`Lives.mem_body`, `Lives.ne_trace`, `Lives.exists`). The trace never
+  lives, which fits Badiou's remark that `ε` has only "an indifferent
+  efficacy" (p. 488), and the dead never do.
+- **Under the strict postulate, whether an incorporated element lives
+  depends only on its degree of existence**: `y` lives if and only if `Ey`
+  affirms some treatable point (`lives_iff_of_strict`).
+- Life is possible in a world if and only if its transcendental has a
+  treatable point (`life_possible_iff`). Nobody lives in any classical
+  world other than the four-element one (`classical_nobody_lives`). In the
+  chain `0 < 1 < 2`, the element of degree 1 lives (`chain_one_lives`).
+
+**What it means.** The promise of pp. 513–514 is a claim about which
+transcendentals the worlds we pass through have. Nothing in the theory
+supports it. On the contrary, the "dearth of organs" is the normal case for
+classical worlds and for any world whose maximum is approached by smaller
+degrees. For the promise to hold, some of the worlds a human animal
+inhabits would have to be non-classical, with a maximum isolated from
+below, and Badiou gives no argument that they are. Two further
+consequences sit badly with the Conclusion. First, under the postulate,
+whether a given person "lives" depends only on how intensely they appear,
+not on anything they do in the body, while the Conclusion presents
+incorporation as a decision. Second, this is again the postulate of
+materialism at work (Finding 29): by filling every body with elements of
+every degree, it removes the body from the conditions for a truth.
+Section 18 returns to this.
 
 ---
 
@@ -1912,7 +2200,8 @@ element of every degree, and the set of points it can treat is fixed by the
 transcendental. For the same reason, two of Book VII's five conditions for a
 truth (pp. 490–491), that enough elements of the site be incorporated and
 that elements other than `ε` decide the point, are automatic whenever the
-transcendental has a non-maximal degree affirming the point.
+transcendental has a non-maximal degree affirming the point. Section 14.5
+develops this into a complete analysis of the five conditions.
 
 **Finding 30: the traces of the truth procedures are empty inside one
 world** (`BookI/Traces.lean`). The traces in Badiou's typology are written
@@ -2046,7 +2335,7 @@ uniqueness.
 | 252 | Proof of P.2 ends "a(x) = b(x), or a = b" | No | Remark R1 |
 | 258–259 | "We must be on guard here against the ontological amphiboly" | Yes | Finding 6 (`<` a preorder) |
 | 294–295 | "there always exists only one element ε"; `F_A` is a sheaf | No | Findings 1, 2 |
-| 295 | "A world … is a Grothendieck topos" | No | Finding 11 |
+| 295 | "A world … is a Grothendieck topos" | Only on the sheaf reading | Finding 11 (the objects-and-relations reading) |
 | 323–324 | "there exists a single element of this object which inexists" | No | Finding 9 |
 | 342 | Inexistents are "transcendentally identical", so `ρ(Ø_A) = Ø_B` | No | Remark R3 |
 | 349 | "c and d appear identical. Uniqueness is thereby demonstrated." | No | Finding 9 |
@@ -2093,7 +2382,7 @@ a counterexample of the same shape: two elements that appear identical.
 
 The twins (Section 3) are the smallest such shape, and they suffice for
 Findings 1, 17 and 18. Adding a second inexistent element to an object
-suffices for Findings 9, 11 and 15.
+suffices for Findings 9 and 15, and for the negative half of Finding 11.
 
 ### 16.5 Three ways out
 
@@ -2112,7 +2401,8 @@ suffices for Findings 9, 11 and 15.
 3. **Accept non-uniqueness.** Keep Badiou's definitions and his statements,
    but read "the" as "a": a gluing element, a proper inexistent, an organ.
    This is consistent but loses the destruction theorem (Finding 15) and the
-   well-definedness of the organ, and makes "A world is a topos" false.
+   well-definedness of the organ, and makes "A world is a topos" false if
+   the world's morphisms are taken to be Badiou's relations.
 
 Of these, the first is mathematically standard and philosophically closest
 to Badiou's stated doctrine. Section 18 argues that it also has a
@@ -2161,16 +2451,20 @@ depend on the choice.
 | "Real atom" (p. 250) | Prescribed by *some* element | Prescribed by a *unique* element, as worded | See 17.2. Under the alternative, Findings 1, 9, 11 and 15 disappear and p. 251 becomes false. |
 | `b = a ⌠ p` (p. 254), `ρ(a ⌠ p) = ρ(a) ⌠ p` (p. 337) | Statements about atoms: any element realizing the left side is sent to one realizing the right | A *chosen* element `a ⌠ p` | Under the alternative one needs a choice function Badiou never specifies. Findings 1, 9 and 11 do not depend on this; Finding 10 does. |
 | "Element" in "only one element ε" (p. 294), "the proper inexistent" (p. 324) | An element of the underlying set | An atom, i.e. an element up to "appears identical" | Under the alternative, Findings 1 and 9 become correct statements, which we prove (`complete_form`, `inexistent_atom`). But the alternative contradicts p. 349, where Badiou argues from atom equality to element uniqueness. |
-| Morphisms of a world (p. 295) | Badiou's relations (Book IV) | Relations up to same-atom equivalence | Finding 11 holds for the literal reading. Under the alternative the topos claim is true (Section 11.3). |
-| World (Book IV §1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Finding 7 holds for the stated conditions. Under the alternative inaccessibility is standard, but Badiou does not assume it. |
+| The category of p. 295 | Sheaves on `T` with sheaf morphisms, as p. 295 words it | Objects with Book IV relations as morphisms | On the text's wording the topos claim is true once the sheaf of Finding 2 is repaired (Section 11). Finding 11's negative half concerns only the alternative, where there is no initial object. |
+| World (Book IV §1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Badiou states only the closure conditions, so we use them. Nothing in Finding 7 depends on this. |
+| "Inaccessible" (pp. 334, 581) | Badiou's dictionary definition: not reached from a smaller cardinal by union or power set, so an infinite strong limit, with `ℵ₀` included | The textbook notion: uncountable, regular, strong limit | Under the textbook notion `V_(ω+ω)` refutes Statement 40. Under Badiou's own notion it does not, and only the element-level bound is proved (Finding 7, Section 9.3). |
 | Site (p. 366) | An object with a designated element playing the role of `A ∈ A` | Literal self-membership | The literal reading is impossible in ZF, as Badiou says (p. 391). No finding depends on this choice. |
 | Event (p. 394) | A passage between two indexings of the same multiple (Section 12.2) | One indexing, as the table literally reads | Under the alternative there are no events (Finding 12). Findings 15 and 16 concern the two-indexing reading, which p. 484 supports. |
 | Point in Book VII (p. 487) | Any monotone map sending `M` to 1 (`PointLike`) | Book VI's points (frame homomorphisms) | Book VI points are such maps (`Point.toPointLike`), so every Book VII result applies to them. The counterexamples use the identity point, which is a Book VI point on `{0, 1}`. |
 | Present (pp. 52, 453, 592) | The set of points the body treats | The predicate `π = ε → ( )` of p. 453 | Under the alternative the present is just existence (Finding 27). Finding 29 concerns our reading. |
 | `⇒` and `¬` in the mathemes (Book I) | The Greater Logic's dependence and reverse; bar, erasure and extinction left arbitrary | Sui generis operations | Finding 28 holds for our reading and every choice of the other three operations. Badiou calls the mathemes "sui generis" (p. 389). |
+| Condition 3 for a truth (p. 491) | "Enough elements … incorporated" means some *existing* incorporated element other than `ε` | Any incorporated element other than `ε` | The alternative is empty, because every inexistent element is incorporated (Finding 32). Our reading is the charitable one. |
+| "To live" (p. 508) | To be an active element of the body for some point it treats (`Lives`) | No formal definition; the passage is not technical | Our definition paraphrases p. 508. The results in Section 14.6 are about this paraphrase, not about a definition Badiou gives. |
 
 Findings 3, 5, 7, 13, 14, 16 and 19–23 do not depend on the reading of
-"real atom". Findings 1, 2, 4, 6, 9, 11, 15, 17 and 18 depend on it, and on
+"real atom". Findings 1, 2, 4, 6, 9, 11 (in its negative half), 15, 17 and
+18 depend on it, and on
 nothing else: they all assume that Badiou's word "element" means an element,
 and that two elements may prescribe one atom, as p. 251 says.
 
@@ -2217,11 +2511,14 @@ Badiou asked the Greater Logic to be read with "a more vigilant tracking of
 consecutions" (p. 39). Read that way, most of it holds: Book II, atomic
 logic, real synthesis, relations, universal exposure, points and most of the
 theory of the body are correct, often in Badiou's own words. In the Greater
-Logic and its sequels, outside two separate issues (the size of worlds,
-Finding 7, and the tensed example, Finding 23), the failures cluster at one
-conceptual point. In Book V and Book I a second pattern appears: concepts
-that only make sense across two states of a world are written as if inside
-one (Findings 12, 28, 30). That is a good outcome for a philosophical text of
+Logic and its sequels, outside a few separate issues (the tensed example,
+Finding 23, and a proof about the size of worlds that covers less than it
+claims, Finding 7), the failures cluster at one conceptual point. In Book V
+and Book I a second pattern appears: concepts that only make sense across
+two states of a world are written as if inside one (Findings 12, 28, 30).
+A third pattern runs through Books I and VII: the postulate of materialism
+fills every body with elements of every degree, so that what a body can do
+is settled by the transcendental (Findings 29 and 34). That is a good outcome for a philosophical text of
 this ambition, and it makes the remaining problems easy to state.
 
 **2. The postulate of materialism is a completeness axiom.** It does no work
@@ -2242,11 +2539,17 @@ only up to indiscernibility. Badiou's own doctrine of the reserve of being
 (p. 322) and his rejection of Leibniz's One (p. 329) both favour accepting
 this thesis rather than the strict postulate that would remove it.
 
-**4. The topos claim is true where it should be.** "A world is a Grothendieck
-topos" is false for the category Badiou defines, but true for the category
-of what can be distinguished in appearing (Section 11). The "Grothendieck
-event" under whose condition Badiou places the book is vindicated, but the
-topos is the topos of appearing, not of beings.
+**4. The topos claim is true as Badiou words it.** On p. 295 the category of
+a world is "the category of all the sheaves" on its transcendental, and
+with the sheaf of atoms in place of Badiou's ill-defined `F_A` (Finding 2)
+that category is, up to equivalence, the topos of sheaves on `T`
+(Section 11). The claim fails only on a tempting rereading that takes
+Book IV's relations as the morphisms. The "Grothendieck event" under whose
+condition Badiou places the book is vindicated, with one clarification the
+formalization makes precise: the topos is the topos of appearing, of what
+can be distinguished in a world, not of beings, and the postulate of
+materialism is what guarantees that every object of it is realized by
+beings.
 
 **5. Change is more graded, and destruction less necessary, than Badiou
 says.** The event becomes a coherent notion only as a passage between two
@@ -2256,11 +2559,19 @@ inexistent is unique, which brings the amphiboly back at the heart of the
 theory of change, and even then what dies may be only the site. Partial
 sublation suggests a continuum of changes between fact and event.
 
-**6. Worlds are infinite, but not inaccessible.** Badiou's argument against
-finitude works. His stronger claim, that every world has the "almost
-unrepresentable power" of an inaccessible cardinal (p. 335), does not
-follow from his conditions, and the second thesis of materialism, which he
-derives from it, holds for logical reasons independent of size.
+**6. Worlds are infinite; whether they are "inaccessible" is open.**
+Badiou's argument against finitude works, and so does the part of his
+inaccessibility argument that concerns the elements of a world: none of
+them, nor their unions or power sets, reaches the size of the world. In
+his own sense of the word (an infinite strong limit, p. 581) the obvious
+test case `V_(ω+ω)` is inaccessible. What his proof does not reach is the
+size of the world itself, and an informal argument, not yet checked by
+machine, suggests that some closed world is reached by a power set from a
+smaller cardinal (Section 9.3). His remark that the size of a world is
+"gigantic" and "indemonstrable" in ZF fits only the textbook notion
+(Remark R7). Either way, the second thesis of materialism, which he
+derives from the size of worlds, holds for logical reasons independent of
+size.
 
 **7. Decision lives in continua.** The worlds with as many points as degrees
 are the continuously graded ones such as `[0, 1]`, not Boolean ones. If
@@ -2273,10 +2584,18 @@ its semantics moves the weight of subjectivity from the body to the world.
 Reaction and obscurantism exist only as relations to a passage between
 states of a world (Finding 28), the four truth procedures share one formal
 trace (Finding 30), and under the postulate the points a body can treat are
-fixed by the transcendental (Finding 29). Badiou's theory of organization,
-the claim that "the incorporation into the True is a question of
-organization" (p. 40), has as yet no formal counterpart. This is the most
-serious open problem the formalization raises for the book's philosophy.
+fixed by the transcendental (Finding 29). The five conditions for a truth
+(p. 491) confirm this: under the postulate, the three of them that concern
+the body depend only on the transcendental and the point, and whether a
+given element "lives", in the sense of the Conclusion, depends only on how
+intensely it appears (Section 14.6). The Conclusion's promise that "To live
+is possible" (p. 514) becomes a claim about which transcendentals our worlds
+have, and it fails for every classical world but one and for every linear
+world whose maximum is a limit (Finding 34). Badiou's theory of
+organization, the claim that "the incorporation into the True is a question
+of organization" (p. 40), has as yet no formal counterpart. This is the
+most serious open problem the formalization raises for the book's
+philosophy.
 
 **9. What formalization can and cannot do for philosophy.** The proof
 assistant did not decide any philosophical question. It decided which of
@@ -2313,6 +2632,13 @@ and repaired, in that light.
 6. **Resurrection and truths across worlds.** Book I's fourth destination
    needs truths as generic subsets (*Being and Event*) and maps between
    worlds with different transcendentals (Section 15.4).
+7. **Is every world inaccessible in Badiou's sense?** Formalize the
+   argument of Section 9.3 that a closed world built from sets of size
+   below `ℶ_ω` is itself reached from `ℶ_ω` by one power set, which would
+   refute Statement 40 on Badiou's own definition.
+8. **Which transcendentals admit a truth?** Finding 34 answers this for
+   Boolean algebras and chains. A characterization for arbitrary frames
+   would say exactly in which worlds anyone can "live".
 
 ### 19.2 Conclusion
 
@@ -2321,12 +2647,13 @@ theory of appearing is a piece of mathematics, with definitions, axioms and
 proofs. We took that claim at its word and checked the mathematics by
 machine. The claim survives. The transcendental is a frame, atomic logic and
 real synthesis are correct, relations are universally exposed, points form a
-space, and up to the identification of indiscernibles, a world is indeed a
-Grothendieck topos.
+space, and once Badiou's sheaf is replaced by the sheaf of atoms, a world
+is, as he says, a Grothendieck topos.
 
 The errors are real, and some sit at the book's most quoted moments: the
-uniqueness of the gluing element, the topos claim, the proper inexistent,
-the necessity of destruction, the organ. But nearly all of them are one
+uniqueness of the gluing element, the proper inexistent, the necessity of
+destruction, the organ, and the promise that some truths are always
+possible. But nearly all of them are one
 error, the passage from "appear identical" to "are identical", which Badiou
 names, warns against, and then commits whenever a proof needs a unique
 element. Repairing it is not hard, and the repaired theory is both standard
@@ -2372,7 +2699,11 @@ the main open question this formalization leaves for the philosophy.
 | Counterexample to uniqueness (the twins) | — | `Counterexample.W`, `materialist`, `not_unique` | `Functor.lean` |
 | Sheaf of atoms (repair) | — | `Sec`, `res_mem`, `sheaf_condition`, `materialist_iff_sections` | `Sheaf.lean` |
 | Closure of worlds; size of elements | 331–334 | `IsClosedWorld`, `card_lt_of_mem`, `two_pow_card_lt`, `aleph0_le_card` | `Worlds.lean` |
-| Counterexample to inaccessibility | 334 | `not_inaccessible_vonNeumann` | `Worlds.lean` |
+| Not inaccessible in the textbook sense | 334 | `not_inaccessible_vonNeumann` | `Worlds.lean` |
+| Badiou's "inaccessible" (dictionary); `V_(ω+ω)` meets it; element-level bound | 333–334, 581 | `IsBadiouInaccessible`, `aleph0_badiouInaccessible`, `IsInaccessible.badiou`, `omega_omega_badiouInaccessible`, `closedWorld_element_bounds` | `Audit.lean` |
+| Kronecker object and the canonical classical exposition | 546–547 | `Kronecker.kronecker_not_materialist`, `Kronecker.star_strict` | `Audit.lean` |
+| Formula 8 fails in a genuine event | 484–487 | `BodyEvent.isEvent`, `before_strict`, `trace`, `formula8_false_after_event` | `Audit.lean` |
+| Points conserve the reverse of `µ` | 439–440 | `Point.map_compl_bot`, `Point.compl_imp_not` | `Audit.lean` |
 | Relation, P.8–P.10 | 336–339 | `Relation`, `P8`, `P9`, `P10` | `Relation.lean` |
 | Proper inexistent | 341–343 | `exists_inexistent`, `inexistent_atom`, `map_inexistent`, `twoInexistents_spec` | `Relation.lean` |
 | Universal exposure (Lemmas 3–6) | 345–352 | `graphApp`, `graph_materialist`, `fst`, `snd`, `universal` | `Relation.lean` |
@@ -2405,6 +2736,12 @@ the main open question this formalization leaves for the philosophy.
 | Present as predicate; negation of the trace | 52–61, 453 | `presentDeg_eq_E`, `mem_body_iff_conseq`, `eval_negTrace_imp`, `obscure_indep_body`, `furet_top` | `BookI/Semantics.lean` |
 | Treating a point; the present | 52, 488–491, 592 | `Treats`, `treatsPoint_vacuous`, `exists_body_elem`, `treats_iff_of_strict`, `present_indep`, `Powerset3.not_treats` | `BookI/Present.lean` |
 | Traces of the truth procedures | 72–77 | `art_trace_iff`, `art_trace_isEvent`, `love_lower_inexists`, `love_event` | `BookI/Traces.lean` |
+| Five conditions; decreasing generality | 490–491 | `NotAtonic`, `NotStable`, `Consequential`, `Active`, `Organic`, `organic_active`, `active_consequential`, `consequential_event`, `active_notAtonic` | `BookI/Conditions.lean` |
+| Independence of the five conditions | — | `canonicalEvent`, `Independence.fails_atonic`, `fails_stable`, `fails_inconsequential`, `fails_inactive`, `fails_inorganic`, `all_hold` | `BookI/Conditions.lean` |
+| The dead are incorporated | 581 | `inexistent_mem_body` | `BookI/Conditions.lean` |
+| Conditions under the strict postulate | 491 | `consequential_iff_of_strict`, `active_iff_of_strict`, `organic_iff_of_strict` | `BookI/Conditions.lean` |
+| The argument for organs; "some truths are always possible" | 491 | `p491_first_step_false`, `p491_second_step_false`, `boolean_treatable_iff`, `linear_treatable_iff`, `ENat_no_truth` | `BookI/Conditions.lean` |
+| "What is it to live?" | 507–514 | `Lives`, `Lives.mem_body`, `Lives.ne_trace`, `Lives.exists`, `lives_iff_of_strict`, `life_possible_iff`, `classical_nobody_lives`, `chain_one_lives` | `BookI/Conditions.lean` |
 
 ## Appendix B. Checking the results yourself
 
