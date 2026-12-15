@@ -12,3 +12,4 @@ import LogicsOfWorlds.BookV.Event
 import LogicsOfWorlds.BookV.Graded
 import LogicsOfWorlds.BookV.Recast
 import LogicsOfWorlds.BookVI.Points
+import LogicsOfWorlds.BookVI.Tensed
