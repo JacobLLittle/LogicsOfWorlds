@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 11.8 (Finding 48), with rows in Sections 2.1, 2.2, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: equality in a world (`Id` is the truth value of `x = y`)
 
 File: `LogicsOfWorlds/WorldEquality.lean`, building on `WorldFormulas.lean`
