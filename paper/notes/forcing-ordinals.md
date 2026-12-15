@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 27.6 (Finding 52) (2026-12-15).*
+
 # The generic extension adds no ordinal (Meditation 34 §6)
 
 *Note for the paper (not yet folded in). Lean file: `BeingAndEvent/Ordinals.lean`,

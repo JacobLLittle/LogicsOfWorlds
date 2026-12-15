@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 27.7 (Finding 53) (2026-12-15).*
+
 # Cohen's theorem for every cardinal, and the cardinals of the extension (Meditation 36, pp. 419–428)
 
 *Note for the paper (not yet folded in). Lean files: `ZFCForcing/Cohen/CohenForcing.lean`
