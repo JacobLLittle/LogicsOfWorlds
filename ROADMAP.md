@@ -119,6 +119,7 @@
 - [x] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`; global truth values = `T`; "and" = conjunction; identity of truth values = mutual dependence (`TruthValues.lean`)
 - [x] The connectives of a world's topos are Badiou's operations: "or" = union, "implies" = dependence, "not" = reverse; classical worlds = Boolean toposes (`WorldLogic.lean`)
 - [x] The quantifiers of a world's topos: "there exists" = Badiou's envelope `Σ_a P(a)`; "for all" = `Π_a (Ea ⇒ P(a))`, not his counter-envelope, which is `µ` at the inexistent; properties = degrees `≤ Ea` that respect identity (`WorldQuantifiers.lean`)
+- [x] First-order formulas in a world: their topos meaning is computed by forcing, and for Badiou's objects by his operations with existence written in; `(∀x)(∃y)(∀z)ℜ` evaluated (p. 182); read literally, his clauses invert "everything exists" and "something does not exist" (`WorldFormulas.lean`)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -323,3 +324,20 @@
     (`Name.countable_image_ref`, `Name.isTransitive_image_ref`,
     `Name.ref_unionName`); its separation step "μ₃ ∈ Sna(μ₁)" (p. 470) does
     not follow as stated and is repaired by `Name.exists_sna_of_mem_ref`.
+40. **First-order formulas in a world: the topos computes Badiou's protocol,
+    with existence written in** (pp. 181–182, 208, 343). A first-order
+    formula over an object means a subobject of a power of the object
+    (`sem`; the power is the categorical product, `tupleSheafIsLimit`), and
+    its value is given by Kripke–Joyal forcing (`chiMap_sem_val`). Under the
+    postulate of materialism the forcing clauses become Badiou's operations
+    on the values of the relations at elements, with the existence `E(w)` of
+    the tuple written in at atomic formulas, implication, negation and "for
+    all" (`force_eltTuple`). Badiou's "it can be done" (p. 182) checks out:
+    `(∀x)(∃y)(∀z)ℜ(x, y, z)` has the value
+    `Π_a (Ea ⇒ Σ_b (Ea ∩ Eb ∩ Π_c (Ec ⇒ ℜ(a, b, c))))` (`eval_example`).
+    Read literally, without the existence terms, the clauses invert two
+    sentences: "everything exists" is `M` in the topos and `µ` literally,
+    and "something does not exist" is `µ` in the topos and `M` literally
+    (`eval_everythingExists`, `eval_somethingInexists`, `evalLiteral_*`).
+    The world's logic cannot assert that there is an inexistent, which fits
+    Badiou's "existence is … a category of appearing (of logic)" (p. 208).
