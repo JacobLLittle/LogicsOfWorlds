@@ -1,6 +1,7 @@
 import LogicsOfWorlds.FrameSite
 import Mathlib.CategoryTheory.Sites.LeftExact
 import Mathlib.CategoryTheory.Sites.Limits
+import Mathlib.CategoryTheory.Topos.Sheaf
 
 /-!
 # A world is a Grothendieck topos
@@ -403,6 +404,34 @@ theorem world_equiv_canonical :
     Nonempty (World T ≌ Sheaf (Sheaf.canonicalTopology T) (Type u)) := by
   rw [← frameTopology_eq_canonical]
   exact ⟨World.equivSheaf⟩
+
+/-- Like every Grothendieck topos, the world (up to atoms) is an elementary
+topos; in particular it has a **subobject classifier**, an object of truth
+values. -/
+instance World.hasSubobjectClassifier : HasSubobjectClassifier (World T) :=
+  ⟨⟨(Classical.choice (HasSubobjectClassifier.exists_classifier
+    (C := Sheaf (frameTopology T) (Type u)))).ofEquivalence World.equivSheaf.symm⟩⟩
+
+/-- **Badiou's own wording** (p. 295): "the category of all the sheaves that go
+from the transcendental T towards all the objects of type (A, Id)". Since the
+existential strata `F_A` are not presheaves (Finding 2), we take each object's
+sheaf of atoms: the full subcategory of sheaves on `T` isomorphic to the sheaf
+of atoms of some object. -/
+abbrev AtomSheaves (T : Type u) [Order.Frame T] : Type (u + 1) :=
+  ObjectProperty.FullSubcategory (fun F : Sheaf (frameTopology T) (Type u) =>
+    ∃ X : World T, Nonempty (X.app.atomSheaf ≅ F))
+
+instance : (ObjectProperty.ι (fun F : Sheaf (frameTopology T) (Type u) =>
+    ∃ X : World T, Nonempty (X.app.atomSheaf ≅ F))).EssSurj where
+  mem_essImage F := ⟨⟨F, World.ofSheaf F, ⟨World.ofSheafIso F⟩⟩, ⟨Iso.refl _⟩⟩
+
+instance : (ObjectProperty.ι (fun F : Sheaf (frameTopology T) (Type u) =>
+    ∃ X : World T, Nonempty (X.app.atomSheaf ≅ F))).IsEquivalence where
+
+/-- The category of p. 295, read literally, is a Grothendieck topos: by
+essential surjectivity it is all of `Sh(T)`. -/
+theorem atomSheaves_isGrothendieckTopos : IsGrothendieckTopos (AtomSheaves T) :=
+  ⟨T, inferInstance, frameTopology T, ⟨(ObjectProperty.ι _).asEquivalence⟩⟩
 
 /-! ## The literal category, under each reading of the postulate -/
 
