@@ -61,6 +61,17 @@ of appearing and one precise job in the synthesis of being. The paper
 explains Badiou's text in detail, with his own words, then states what the
 machine confirms, what it refutes and why, and what follows philosophically.
 
+A final part checks the mathematics of the first volume, *Being and Event*
+(1988). Badiou's thesis that "mathematics is ontology" is, by his own
+account, not a mathematical statement, but every ontological claim he backs
+with set theory can be checked, and almost all of them hold. The errors are
+local: a characterization of natural multiples that runs in one direction
+only, a missing non-emptiness clause in the theory of the generic, and a
+statement of Easton's theorem that understates how undecided the size of
+the state is. The confusion between appearing identical and being
+identical that runs through *Logics of Worlds* has no counterpart there,
+because in pure set theory identity is extensional.
+
 ---
 
 ## How to read this paper
@@ -83,9 +94,13 @@ Part III draws the threads together: the recurring problem of "appear
 identical" versus "are identical", the interpretive choices on which the
 findings depend, the philosophical implications, and what remains open.
 
+Part IV checks the mathematics of the first volume, *Being and Event*, on
+which the Greater Logic rests. Its page numbers refer to that book.
+
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–34) are machine-checked. A Lean file states the
+- **Findings** (numbered 1–39; 35–39 concern *Being and Event*) are
+  machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
   places where Badiou's wording or citations go wrong, and are not themselves
@@ -2862,6 +2877,414 @@ the main open question this formalization leaves for the philosophy.
 
 ---
 
+# Part IV. The mathematics of *Being and Event*
+
+*Logics of Worlds* is the second volume of *Being and Event*, and its
+Greater Logic presupposes the ontology of the first volume: worlds are sets
+(Section 9), the site and the event are defined against the axiom of
+foundation (Section 12), and Book I's truths are, in the end, generic
+subsets (Section 15.4). We therefore also checked the mathematics of the
+first volume. Page numbers in this part refer to Alain Badiou, *Being and
+Event*, trans. Oliver Feltham (London: Continuum, 2005). The Lean files are
+in the separate library `BeingAndEvent/` of the same repository. Mathlib's
+`ZFSet`, a model of ZFC with foundation and choice built inside Lean, plays
+the role of "the ontological situation".
+
+The findings of this part continue the paper's numbering (Findings 35–39).
+
+## 20. The thesis "mathematics is ontology", and what can be checked
+
+**What Badiou says.** The founding claim of *Being and Event* is that
+"mathematics is ontology" (p. 4), the science of being qua being. The
+argument, assembled from the Introduction and Meditations 1–5, runs as
+follows.
+
+1. **The one is not.** Unity is never given. It is the result of an
+   operation, the "count-as-one". The meditations begin from the decision
+   that "the one is not" (p. 23).
+2. So being, prior to any count, is pure multiplicity: multiples of
+   multiples, with no atoms of unity at the bottom. What is at the bottom is
+   nothing, the void.
+3. A discourse on being qua being must therefore speak of multiples without
+   ever defining "the multiple" as a kind of one. Axiomatic set theory does
+   exactly this. It never says what a set is, it has a single primitive
+   relation (`∈`), and the only thing whose existence it asserts outright,
+   apart from infinity, is the empty set.
+4. So set theory, and mathematics as built on it, *is* the discourse of
+   being qua being, and the empty set's name is "the proper name of being"
+   (p. 59).
+
+**What can and cannot be checked.** Step 4 identifies a formal theory with
+"being". That identification is not a sentence of the theory, so no proof
+assistant can prove or refute it, and Badiou says so himself: "The thesis
+'ontology = mathematics' is meta-ontological: this excludes it being
+mathematical, or ontological" (p. 13). What the thesis does commit him to is
+that every ontological claim in the book is backed by a theorem of set
+theory. That is checkable, and it is what this part checks, meditation by
+meditation, from the void (Meditation 4) to the names of the generic
+extension (Meditation 34). Most of it holds exactly as stated. Four claims do
+not hold as written, and one of them, Badiou's statement of Easton's
+theorem, understates his own thesis.
+
+## 21. The void, the excess of the state, and nature (Meditations 3–12)
+
+### 21.1 The void (`Void.lean`)
+
+**What Badiou says.** The axiom of the void is the "existence of an
+inexistent", and on its uniqueness he takes a stand against the
+mathematicians, who derive it from the axiom of extensionality: "the unicity
+of the void-set is immediate because nothing differentiates it, not because
+its difference can be attested" (p. 68). On separation (Meditation 3),
+language "cannot, alone, institute the existence of the pure multiple"
+(p. 48): a property separates a part only from a multiple already given.
+
+**What the formalization confirms.** Any two multiples with no elements are
+equal (`void_unique`). The void is included in every multiple and is the
+only multiple with that property (`void_subset`, `eq_void_of_subset_all`).
+Separation applied to any `α` with the property `β ∉ β` gives a part,
+`russellPart α`, that is never an element of `α` (`russellPart_notMem`), so
+there is no set of all sets (`no_universal_multiple`) and no set is exactly
+`{x | x ∉ x}` (`no_russell_multiple`).
+
+**What it means.** The Lean proof of uniqueness is the extensionality proof,
+the only proof there is. But it bears Badiou out in a precise sense. When
+both sets are empty, extensionality is applied vacuously: no element is
+ever inspected, so no difference is "attested". His philosophical reading
+and the mathematicians' proof coincide formally.
+
+### 21.2 Belonging, inclusion and the point of excess (`Excess.lean`)
+
+**What Badiou says.** Presentation is belonging (`∈`), representation is
+inclusion (`⊆`), and the *state* of a situation counts its parts, the power
+set. His typology:
+
+> "I will call normal a term which is both presented and represented. I
+> will call excrescence a term which is represented but not presented.
+> Finally, I will term singular a term which is presented but not
+> represented." (p. 99)
+
+The theorem of the point of excess (pp. 84–85) says that every multiple has
+at least one part that is not an element of it: "Inclusion is in
+irremediable excess of belonging." His proof separates the "ordinary"
+elements of `α` (those with `β ∉ β`) and runs Russell's argument. He calls
+the self-belonging multiples "evental", anticipating Meditation 17.
+
+**What the formalization confirms.** The typology is defined (`Normal`,
+`Singular`, `Excrescent`, `normal_or_singular`). Every `α` has an
+excrescence, namely `russellPart α` (`point_of_excess`); this is Badiou's
+proof, and like his it uses separation only. The state is never included in
+the situation (`state_not_subset`), and `|α| < |𝒫 α|` for every set
+(`card_lt_card_state`, Cantor).
+
+**Finding 39: the point of excess does not depend on foundation**
+(observation). In ZF with foundation, no multiple belongs to itself, so the
+"ordinary" part of `α` is `α` itself (`russellPart_eq_self`), and `α` is an
+excrescence of itself (`self_excrescent`). Badiou's proof is more general
+than it needs to be, and the generality matters for his argument. Because it
+uses only separation, the excess of the state over the situation holds even
+in set theories *without* foundation, where self-belonging "events" can
+exist. So the two pillars of his later argument, the excess of the state and
+the ontological prohibition of the event (Meditation 18), are logically
+independent: the state exceeds the situation whether or not events are
+admitted into being.
+
+### 21.3 Nature (`Nature.lean`)
+
+**What Badiou says.** A situation is *normal* when all its terms are normal,
+and a multiple is *natural* when it is normal and all its terms are normal
+too. Natural multiples are the von Neumann ordinals: "An ordinal is thus a
+multiple of multiples which are themselves ordinals" (p. 133). Ordinals are
+totally ordered by belonging, "Nature does not know any independence"
+(p. 136), and by the Burali-Forti argument "Nature has no sayable being.
+There are only some natural beings" (p. 140).
+
+**What the formalization confirms.** All of it, as stated. Normal
+situations are exactly transitive sets (`normalSituation_iff_isTransitive`);
+Badiou's natural multiples are exactly Mathlib's ordinals
+(`natural_iff_isOrdinal`); ordinals are comparable (`natural_trichotomy`)
+and well-ordered (`natural_minimal`); every non-empty ordinal presents the
+void (`Natural.void_mem`); and no set contains every natural multiple
+(`nature_does_not_exist`), by Badiou's own proof on p. 140, line by line.
+
+## 22. Infinity as a second decision (Meditations 13–15, `Infinity.lean`)
+
+**What Badiou says.** Until infinity, the void is "the only existential Idea
+which we have retained", and everything else is admitted "in conformity with
+the constructive Ideas" (p. 152). Infinity needs a new decision: "there
+exists a limit ordinal. This 'there exists', the first pronounced by us
+since the assertion of the existence of the name of the void, is the second
+existential seal" (p. 156). Yet "although there are two existential axioms,
+there are not two Principles" (p. 157): the limit ordinal is woven from the
+void too.
+
+**What the formalization confirms.** The claim to test is that the void and
+the constructive axioms cannot produce infinity. The axiom of infinity in
+Badiou's form holds in `ZFSet` (`exists_limit`). The hereditarily finite
+multiples (`HF`) contain the void and are closed under every constructive
+Idea: pairing, union, power set, separation and replacement (`hf_powerset`,
+`hf_replacement` and their companions). No limit ordinal is hereditarily
+finite (`not_hf_of_limit`). So the universe built from the void by the
+constructive axioms alone contains no limit ordinal, and infinity really is
+a second decision. (Precisely: the hereditarily finite sets satisfy every
+axiom except infinity, which is what makes infinity independent of the
+others. The closure properties are proved; the independence metatheorem
+itself is not stated as a formal result.) Badiou's "not two Principles" is
+visible in the proof: a limit ordinal contains `∅, {∅}, {∅, {∅}}, …`, built
+from the void by succession (`Limit.numeral_mem`).
+
+## 23. Sites, history and the event (Meditations 16–18, `Site.lean`)
+
+### 23.1 What Badiou says
+
+"I will term evental site an entirely abnormal multiple; that is, a multiple
+such that none of its elements are presented in the situation" (p. 175).
+"I will term situations in which at least one evental site occurs
+historical" (p. 177), and "in a natural situation there is no such site"
+(p. 177). A site is relative: "A multiple is a site solely in situ"
+(p. 176).
+
+In Meditation 18, the ontological schema of a site in `α` is an element `β`
+with `α ∩ β = ∅`, and the axiom of foundation "poses that in fact every pure
+multiple is historical, or contains at least one site" (p. 185). This
+raises a puzzle: if every multiple is historical, what becomes of natural
+multiples? Badiou's answer is that "the void alone founds an ordinal; more
+generally, it alone founds a transitive set (this is an easy exercise tied
+to the definition of transitivity)" (p. 188), and he redefines the
+historical: a set formalizes a historical situation when it has a founding
+element that is not the name of the void (p. 189). On the same page he
+characterizes nature: "a pure multiple is natural (is an ordinal) if it is
+founded by the void alone, and if everything which belongs to it is equally
+founded by the void alone" (p. 189).
+
+The matheme of the event is `e_X = {x ∈ X, e_X}` (p. 179): an event presents
+the elements of its site and itself. Ontology forbids it, because
+self-belonging contradicts foundation.
+
+### 23.2 What the formalization confirms
+
+Sites, history and foundation are defined as Badiou defines them
+(`IsSite`, `Historical`, `Founding`, `exists_founding`). Natural situations
+present no site (`not_historical_of_natural`). Every non-empty multiple is
+historical or presents the void (`historical_or_void_mem`), which is exactly
+what foundation yields once void sites are excluded. Sites are relative:
+any non-empty `X` is a site in `{X}` but not in `X ∪ {X}`
+(`isSite_singleton`, `not_isSite_succ`), and `{{∅}}` is historical
+(`historical_example`). Badiou's "easy exercise" is proved
+(`foundedByVoidAlone_of_isTransitive`), and ordinals are founded by the void
+at every depth (`Natural.hereditarily_foundedByVoidAlone`). Finally, no
+multiple is an event at any site (`isEventAt_iff`, `no_event`).
+
+### 23.3 What fails, and why
+
+**Finding 35: the definition of a site does not exclude the void, and
+Badiou repairs it later.** Read literally, the definition on p. 175 makes
+`∅` a site of every situation that presents it, vacuously: `∅` has no
+elements, so none of them is presented. Every non-zero ordinal would then be
+historical, contradicting "in a natural situation there is no such site"
+(p. 177). Badiou notices this three meditations later and repairs it on
+p. 189 by requiring a non-void founding element. With that repair,
+everything he says in these meditations is correct and is proved above.
+
+**Finding 36: "founded by the void alone" does not characterize nature.**
+The characterization of p. 189 holds in one direction
+(`Natural.hereditarily_foundedByVoidAlone`) but not the other. The
+counterexample is the two-element set `{∅, 2}`, that is,
+`{∅, {∅, {∅}}}` (`voidFoundedNonNatural_spec`). Its only founding element is
+`∅`, and the same holds for each of its elements (`∅` and the ordinal `2`)
+and for everything below them. But it is not an ordinal: it presents `2`
+without presenting `1`, which belongs to `2`, so it is not transitive, not
+even normal. Void-foundation is a property of the *bottom* of a multiple,
+while naturalness (normality) is a property of every level. A multiple can
+be founded by the void alone at every depth and still contain singular
+terms. The equation "nature = void-founded" is false; Badiou's own
+definition in Meditation 12, "normal at every level", is the right one.
+
+### 23.4 What it means
+
+The ontological prohibition of the event, which is the formal heart of
+Part IV of *Being and Event*, is correct: foundation rules out every
+multiple of the form `e = X ∪ {e}`. The two findings concern the
+description of nature, not the event. Finding 36 matters because Badiou
+uses void-foundation to say what is *stable* about nature, as opposed to
+history. The counterexample shows that being founded by the void says
+nothing about the internal coherence of a multiple, which is what normality
+expresses. In his own vocabulary, a multiple can be historically inert
+(every site in it is void) without being natural.
+
+## 24. The errancy of the excess (Meditation 26, `Excess.lean`)
+
+**What Badiou says.** Cantor's theorem gives "the absolute quantitative
+excess of the state over the situation", and König's theorem constrains it.
+Easton's theorem then shows how little else is decided (pp. 279–280):
+"given a cardinal λ, which is either ω₀ or a successor cardinal, it is
+coherent with the Ideas of the multiple to choose, as the value of |p(λ)| …
+any cardinal π, provided that it is superior to λ and that it is a
+successor cardinal". For `p(ω₀)` one may posit, he says, any cardinal "as
+immense as you like, provided that it is a successor". Hence "the
+quasi-total errancy of the excess of the state over the situation".
+
+**What the formalization confirms.** The three constraints that set theory
+proves are formalized: `κ < 2^κ` (`easton_cantor`), monotonicity
+(`easton_monotone`), and König's `κ < cf(2^κ)` for infinite `κ`
+(`easton_koenig`). In particular `2^ℵ₀ ≠ ℵ_ω`
+(`continuum_ne_aleph_omega`): the errancy is not total.
+
+**Finding 37: Badiou understates Easton.** Easton's theorem says that for
+regular `κ` (which includes `ω₀` and all successors), the *only* constraints
+on `2^κ` are monotonicity and König's condition `cf(2^κ) > κ`. A successor
+cardinal always meets König's condition (`koenig_of_succ`), so Badiou's
+"successor" clause is sufficient but not necessary. Limit cardinals of large
+enough cofinality are also allowed. The cleanest example is `ℵ_(ω₁)`: it is
+not a successor (`aleph_omega_one_not_succ`), yet it exceeds `ℵ₀` and its
+cofinality `ℵ₁` exceeds `ℵ₀` (`aleph_omega_one_meets_koenig`). By Easton,
+`2^ℵ₀ = ℵ_(ω₁)` is consistent with set theory, and Badiou's paraphrase
+excludes it. (The consistency itself needs forcing over models of set
+theory and is not formalized; what is formalized is that `ℵ_(ω₁)` passes
+every constraint set theory proves.)
+
+**What it means.** The "un-measure" of the state is *larger* than Badiou
+says, which strengthens his thesis rather than weakening it. And the one law
+that survives is sharper than his paraphrase: not "be a successor" but
+"have cofinality above `λ`". That is a law about how a cardinal is
+approached from below, a structural constraint rather than a constraint of
+size. It is the same kind of fact that decided Finding 7 in Section 9.3,
+where `ℶ_ω`, approached by a countable sequence, could be outrun by a world
+built from countably many levels.
+
+## 25. Conditions, the generic and its names (Meditations 33–34)
+
+### 25.1 What Badiou says
+
+A set of conditions `©` carries an order: "If π₁ ⊂ π₂, we will say that the
+condition π₂ dominates the condition π₁" (p. 364). Principle (d): "Every
+condition is dominated by two conditions which are incompatible between
+themselves" (p. 365). A *correct* part obeys two rules: it is closed under
+dominated conditions (Rd1), and any two of its conditions are dominated by a
+third in it (Rd2). "Let's term domination a set of conditions such that any
+condition outside the domination is dominated by at least one condition
+inside the domination" (p. 368). A correct part is *generic* for a
+situation `S` when it meets every domination that belongs to `S` (p. 370).
+
+Meditation 34 then argues two things. Inside `S`, "no generic part exists"
+(p. 372), because the exterior of any correct part of `S` is a domination
+that the part misses. But for the ontologist outside `S`, if `S` is
+denumerable, a generic part exists, constructed by a recurrence along the
+list of dominations (pp. 373–374): "It is a law of being that in every
+denumerable situation the state counts as one a part indiscernible within
+that situation" (p. 375). Finally, the generic part is named. "A name is a
+multiple whose elements are pairs of names and conditions" (p. 376). Its
+referent is the set of referents of the names paired with a condition in
+the generic part (p. 380). Canonical names refer to the same multiple
+whatever the generic part, so `S` is included in its extension (p. 382),
+and one name refers to the generic part itself: "a name for the
+indiscernible, a name, however, which does not discern it" (p. 383).
+
+### 25.2 What the formalization confirms
+
+`Generic.lean` works for any preorder of conditions.
+
+- Badiou's dominations are exactly the dense (cofinal) sets of forcing
+  (`isDomination_iff_isCofinal`). The vocabulary of Meditation 33 is the
+  standard vocabulary of forcing, renamed.
+- Under principle (d), the exterior of a correct part is a domination
+  (`IsCorrect.compl_isDomination`, pp. 367–368, 372). Hence if the situation
+  contains the exterior of each of its parts, no generic part belongs to it
+  (`IsGeneric.notMem`); in Badiou's vocabulary of properties, a generic part
+  is not discernible (`IsGeneric.not_discernible`). With every part of `©`
+  available, there is no generic part at all (`no_absolute_generic`): "it
+  seems that God alone can be indiscernible" (p. 372).
+- For a denumerable situation, a generic part through any given condition
+  exists (`exists_generic`). Badiou's recurrence is Mathlib's
+  `Order.sequenceOfCofinals`, the Rasiowa–Sikorski lemma. Both halves
+  together give `exists_indiscernible`.
+
+`Series.lean` checks Badiou's running example, finite series of 0s and 1s.
+Principle (d) holds (`choicePrinciple`). "End in a 1" and "have at least `n`
+1's" are dominations (`endsInOne_isDomination`, `atLeastOnes_isDomination`),
+"but not, note, with 'begin by a 1', which does not discern a
+domination-see for yourself" (p. 371): seen (`beginsWithOne_not_isDomination`).
+"Only 1's" is a correct, discernible part whose exterior is a domination
+(`onlyOnes_isCorrect`, `onlyOnes_compl_isDomination`). And a generic part
+determines an infinite 0/1 sequence that differs from every sequence the
+situation can discern (`realOf`, `exists_new_real`). That is Cohen's new
+real, the concrete shape of Badiou's indiscernible.
+
+`Names.lean` formalizes names as an inductive type (`Name`), whose built-in
+well-foundedness is Badiou's stratification by nominal rank, with the
+referent `ref` defined as on p. 380 (`mem_ref`). The name `{<∅, π>}` refers
+to `{∅}` or to `∅` according as `π` is or is not in the generic part
+(`rankZero`, p. 379). Canonical names refer to their multiple whatever the
+generic part (`check`, `ref_check`). The canonical name of the generic part
+refers to it (`genericName`, `mem_ref_genericName`), and one fixed name
+refers to different multiples for different generic parts
+(`ref_genericName_injective`). That is the precise sense of "a name which
+does not discern it".
+
+### 25.3 What fails, and why
+
+**Finding 38: "∅ belongs to every correct set" is false for the empty
+part.** Badiou writes: "A consequence of the rule is that ∅, the empty set,
+belongs to every correct set" (p. 366). As Rd1 and Rd2 define it, the empty
+part is correct (`isCorrect_empty`) and does not contain `∅`
+(`not_bot_mem_empty`). The claim holds for non-empty correct parts
+(`IsCorrect.bot_mem`), and generic parts are non-empty
+(`IsGeneric.nonempty`), so nothing downstream breaks. Badiou needs
+non-emptiness as a third rule, as in the standard definition of a filter.
+
+A smaller slip in the existence proof: Rd2 is shown by forming `π₁ ∪ π₂` and
+claiming it is a condition in the generic part (p. 374). For series this
+union is the longer series, but in general a union of conditions need not
+be a condition. The argument goes through by taking the later condition of
+the recurrence itself as the common dominating condition, which is what
+Mathlib's proof does.
+
+### 25.4 What is not formalized
+
+The restriction to names that belong to a denumerable transitive model `S`
+is not formalized: without such a model inside Lean, the "extension" is the
+whole universe, and the results above are statements about the calculus of
+names. That calculus is exactly what Badiou's argument uses. The forcing
+relation and the truth lemma (Meditations 35–36), and Cohen's proof that
+`2^ℵ₀` can exceed `ℵ₁`, are not formalized.
+
+## 26. Summary and implications for the two volumes
+
+| # | Claim | Page | Status | Lean |
+|---|---|---|---|---|
+| 35 | Sites exclude the void; nature has no sites | 175, 177, 189 | Definitional gap, repaired by Badiou on p. 189 | `IsSite`, `not_historical_of_natural` |
+| 36 | Natural = founded by the void alone, hereditarily | 189 | **False**: `{∅, 2}` | `voidFoundedNonNatural_spec` |
+| 37 | Easton: any *successor* above `λ` is a possible `|p(λ)|` | 279–280 | **Understated**: the constraint is König's cofinality condition; `ℵ_(ω₁)` is allowed | `aleph_omega_one_meets_koenig` |
+| 38 | `∅` belongs to every correct set | 366 | **False** for the empty correct part; true for generic parts | `isCorrect_empty`, `IsCorrect.bot_mem` |
+| 39 | The point of excess | 84–85 | Observation: it does not use foundation, so the excess of the state is independent of the prohibition of the event | `point_of_excess`, `russellPart_eq_self` |
+| — | The void, nature does not exist, infinity as a second decision, no event, the indiscernible exists and is not in `S`, names | various | Verified as stated | Sections 21–25 |
+
+**What it means.** The mathematics of *Being and Event* is in better shape
+than that of *Logics of Worlds*. Its errors are local: a definition repaired
+by its author (Finding 35), a characterization that runs in one direction
+only (Finding 36), a missing non-emptiness clause (Finding 38), and a
+paraphrase of Easton that is too cautious (Finding 37). None of them
+touches the book's main theses. Nothing like the amphiboly of Section 16
+appears, and the reason is instructive: in pure set theory, identity is
+extensional, and there is no gap between appearing identical and being
+identical for an error to fall into. The amphiboly is a problem of the
+Greater Logic, born where the second volume adds appearing to being.
+
+Two results bear on the relation between the volumes. The excess of the
+state does not depend on the prohibition of the event (Finding 39), so
+Badiou's two great ontological facts, the excess of the state and the
+impossibility of the event in being, are independent. And the generic part
+of Meditations 33–34 is the regular-degree, Cohen-forcing structure that
+reappears in *Logics of Worlds* as an atonic world (Section 13.3): the
+binary tree of finite 0/1 series whose regular degrees have no points is
+Badiou's own running example of conditions in Meditation 33. In the first
+volume this structure produces a truth, the indiscernible part; in the
+second, read as a transcendental, it is a world in which no body can treat a
+point. The formalization makes the connection exact, and it is a natural
+place for further work on how truths, defined in the first volume, can
+appear in the worlds of the second (Section 19.1).
+
+---
+
 ## Appendix A. Map from the text to the Lean code
 
 | Badiou | Page | Lean | File |
@@ -2937,6 +3360,21 @@ the main open question this formalization leaves for the philosophy.
 | Conditions under the strict postulate | 491 | `consequential_iff_of_strict`, `active_iff_of_strict`, `organic_iff_of_strict` | `BookI/Conditions.lean` |
 | The argument for organs; "some truths are always possible" | 491 | `p491_first_step_false`, `p491_second_step_false`, `boolean_treatable_iff`, `linear_treatable_iff`, `ENat_no_truth` | `BookI/Conditions.lean` |
 | "What is it to live?" | 507–514 | `Lives`, `Lives.mem_body`, `Lives.ne_trace`, `Lives.exists`, `lives_iff_of_strict`, `life_possible_iff`, `classical_nobody_lives`, `chain_one_lives` | `BookI/Conditions.lean` |
+
+**Being and Event** (pages of the Feltham translation; files in
+`BeingAndEvent/`).
+
+| Badiou | Page | Lean | File |
+|--------|------|------|------|
+| The void; no set of all sets | 48, 68, 86 | `void_unique`, `void_subset`, `eq_void_of_subset_all`, `russellPart`, `russellPart_notMem`, `no_universal_multiple`, `no_russell_multiple` | `Void.lean` |
+| Normal, singular, excrescent; point of excess | 84–85, 99 | `Normal`, `Singular`, `Excrescent`, `normal_or_singular`, `point_of_excess`, `self_excrescent`, `russellPart_eq_self`, `state_not_subset`, `card_lt_card_state` | `Excess.lean` |
+| Nature; nature does not exist | 133–140 | `normalSituation_iff_isTransitive`, `natural_iff_isOrdinal`, `natural_trichotomy`, `natural_minimal`, `Natural.void_mem`, `nature_does_not_exist` | `Nature.lean` |
+| Infinity as a second existential seal | 152–157 | `exists_limit`, `HF`, `hf_powerset`, `hf_replacement`, `not_hf_of_limit`, `Limit.numeral_mem` | `Infinity.lean` |
+| Sites, history, foundation, the event | 175–189 | `IsSite`, `Historical`, `Founding`, `exists_founding`, `not_historical_of_natural`, `historical_or_void_mem`, `isSite_singleton`, `not_isSite_succ`, `foundedByVoidAlone_of_isTransitive`, `Natural.hereditarily_foundedByVoidAlone`, `voidFoundedNonNatural_spec`, `isEventAt_iff`, `no_event` | `Site.lean` |
+| Cantor, König, Easton | 279–280 | `easton_cantor`, `easton_monotone`, `easton_koenig`, `continuum_ne_aleph_omega`, `koenig_of_succ`, `aleph_omega_one_not_succ`, `aleph_omega_one_meets_koenig` | `Excess.lean` |
+| Conditions, correct parts, dominations, the generic | 364–375 | `ChoicePrinciple`, `IsCorrect`, `IsDomination`, `IsGeneric`, `isDomination_iff_isCofinal`, `IsCorrect.compl_isDomination`, `IsGeneric.notMem`, `no_absolute_generic`, `exists_generic`, `exists_indiscernible`, `isCorrect_empty`, `IsCorrect.bot_mem` | `Generic.lean` |
+| Finite 0/1 series; the new real | 365–371 | `choicePrinciple`, `endsInOne_isDomination`, `beginsWithOne_not_isDomination`, `onlyOnes_isCorrect`, `realOf`, `exists_new_real` | `Series.lean` |
+| Names and referents | 376–383 | `Name`, `ref`, `mem_ref`, `rankZero`, `check`, `ref_check`, `genericName`, `ref_genericName_injective` | `Names.lean` |
 
 ## Appendix B. Checking the results yourself
 
