@@ -65,9 +65,11 @@ arXiv:1301.1203) mechanically.
 | `BeingAndEvent/Extension.lean` | App. 8: the generic extension is denumerable, transitive, closed under union; the separation step |
 | `BeingAndEvent/CohenConditions.lean` | App. 9–12: Cohen's triplet conditions, distinct generic parts, the collapse, antichains, maintenance of cardinals |
 | `BeingAndEvent/Subject.lean` | Med. 35–36: the fundamental law of the subject, the three cases, consistency, Cohen and the independence of CH |
+| `BeingAndEvent/Ordinals.lean` | Med. 34 §6: the generic extension adds no ordinal (the rank bound for arbitrary names that Badiou's proof lacks) |
 | `ZFCForcing/` | Vendored forcing library (Xiang's `zfc-forcing-lean`, Apache 2.0): countable models of ZFC, forcing, truth lemma, Cohen, `L`; see its README |
 | `paper/notes/being-and-event.md` | *Being and Event* write-up for the paper |
 | `paper/notes/forcing.md` | Write-up: forcing and the subject, Meditations 35–36 and Appendices 7–12 of *Being and Event* |
+| `paper/notes/forcing-ordinals.md` | Write-up: the generic extension adds no ordinal (Meditation 34 §6), and the gap in the proof |
 | `paper/notes/book1-subject.md` | Book I write-up for the paper |
 | `paper/notes/topos.md` | Topos write-up for the paper: the four readings of p. 295 |
 | `paper/notes/topos-points.md` | Write-up: Badiou's points are the points of the topos |
