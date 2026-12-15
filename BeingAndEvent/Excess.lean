@@ -8,6 +8,7 @@ of a situation, the point of excess, and the errancy of the excess.
 -/
 import Mathlib.SetTheory.ZFC.Cardinal
 import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
+import Mathlib.SetTheory.Cardinal.Regular
 import BeingAndEvent.Void
 
 namespace BeingAndEvent
@@ -95,5 +96,43 @@ state of the denumerable is not total. -/
 theorem continuum_ne_aleph_omega : (2 : Cardinal) ^ ℵ₀ ≠ ℵ_ Ordinal.omega0 := by
   apply two_power_ne_of_cof_le le_rfl
   rw [ord_aleph, Ordinal.cof_omega Ordinal.isSuccLimit_omega0, Ordinal.cof_omega0]
+
+end BeingAndEvent
+
+namespace BeingAndEvent
+open Cardinal Order
+
+/-! ### Badiou's paraphrase of Easton is narrower than Easton (Meditation 26)
+
+Badiou (p. 279): for `λ = ω₀` or a successor, "it is coherent with the Ideas of
+the multiple to choose, as the value of `|p(λ)|` ... any cardinal `π`,
+provided that it is superior to `λ` and that it is a successor cardinal."
+Easton's actual condition is König's: `cf(π) > λ`. Every successor above `λ`
+meets it, but so do some limit cardinals, so the errancy is wider than
+Badiou says. -/
+
+/-- Every successor cardinal above an infinite `κ` meets König's constraint. -/
+theorem koenig_of_succ {κ ν : Cardinal} (hκ : ℵ₀ ≤ κ) (h : κ < succ ν) :
+    κ < (succ ν).ord.cof := by
+  have hν : ℵ₀ ≤ ν := by
+    by_contra hν
+    push_neg at hν
+    have : succ ν ≤ ℵ₀ := succ_le_of_lt hν
+    exact absurd (h.trans_le this) (not_lt.2 hκ)
+  rwa [(Cardinal.isRegular_succ hν).cof_ord]
+
+/-- `ℵ_{ω₁}` is a limit cardinal, not a successor. -/
+theorem aleph_omega_one_not_succ (c : Cardinal) : succ c ≠ ℵ_ (Ordinal.omega.{0} 1) :=
+  (isNormal_aleph.map_isSuccLimit (Cardinal.isSuccLimit_omega 1)).succ_ne c
+
+/-- ... and yet it satisfies every constraint ZFC places on `2^ℵ₀`: it exceeds
+`ℵ₀`, and its cofinality `ℵ₁` exceeds `ℵ₀`. Easton's theorem makes
+`2^ℵ₀ = ℵ_{ω₁}` consistent; Badiou's "successor" clause excludes it. -/
+theorem aleph_omega_one_meets_koenig :
+    ℵ₀ < ℵ_ (Ordinal.omega.{0} 1) ∧ ℵ₀ < (ℵ_ (Ordinal.omega.{0} 1)).ord.cof := by
+  have hlim : IsSuccLimit (Ordinal.omega.{0} 1) := Cardinal.isSuccLimit_omega 1
+  refine ⟨aleph0_lt_aleph.2 hlim.bot_lt, ?_⟩
+  rw [ord_aleph, Ordinal.cof_omega hlim, cof_omega_one]
+  exact aleph0_lt_aleph_one
 
 end BeingAndEvent

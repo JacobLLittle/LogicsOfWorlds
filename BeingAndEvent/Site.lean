@@ -99,3 +99,83 @@ theorem isEventAt_iff {e X : ZFSet} : IsEventAt e X ↔ e = insert e X := by
     rw [mem_insert_iff]; tauto
 
 end BeingAndEvent
+
+namespace BeingAndEvent
+open ZFSet
+
+/-! ### Founded by the void alone (Meditation 18, §4)
+
+Badiou (p. 188): "In general, the void alone founds an ordinal; more generally,
+it alone founds a transitive set (this is an easy exercise tied to the
+definition of transitivity)." And: "a pure multiple is natural (is an
+ordinal) if it is founded by the void alone, and if everything which belongs
+to it is equally founded by the void alone." -/
+
+/-- The only founding element (the only "Other") of `α` is the void. -/
+def FoundedByVoidAlone (α : ZFSet) : Prop := ∀ β, Founding β α → β = ∅
+
+theorem foundedByVoidAlone_iff_not_historical {α : ZFSet} :
+    FoundedByVoidAlone α ↔ ¬ Historical α := by
+  constructor
+  · rintro h ⟨X, hX⟩
+    exact (isSite_iff.1 hX).2 (h X (isSite_iff.1 hX).1)
+  · intro h β hβ
+    by_contra hne
+    exact h ⟨β, isSite_iff.2 ⟨hβ, hne⟩⟩
+
+/-- Badiou's "easy exercise": the void alone founds a transitive set. -/
+theorem foundedByVoidAlone_of_isTransitive {α : ZFSet} (h : α.IsTransitive) :
+    FoundedByVoidAlone α :=
+  foundedByVoidAlone_iff_not_historical.2
+    (not_historical_of_normal (normalSituation_iff_isTransitive.2 h))
+
+/-- Natural multiples are void-foundations of void-foundations, all the way down. -/
+theorem Natural.hereditarily_foundedByVoidAlone {α : ZFSet} (h : Natural α) :
+    Hereditarily FoundedByVoidAlone α := by
+  induction α using inductionOn with
+  | h α ih =>
+    rw [hereditarily_iff]
+    exact ⟨foundedByVoidAlone_of_isTransitive
+      (normalSituation_iff_isTransitive.1 h.1), fun y hy => ih y hy (h.mem hy)⟩
+
+/-- The von Neumann `1 = {∅}` and `2 = {∅, 1}`. -/
+def vnOne : ZFSet := insert ∅ ∅
+def vnTwo : ZFSet := insert vnOne vnOne
+
+/-- A multiple that is not natural, though it and everything in it (at every
+depth) is founded by the void alone: `{∅, 2}`. -/
+def voidFoundedNonNatural : ZFSet := {∅, vnTwo}
+
+theorem vnOne_ne_void : vnOne ≠ ∅ := fun h => by
+  have : (∅ : ZFSet) ∈ vnOne := mem_insert _ _
+  rw [h] at this; exact notMem_empty _ this
+
+theorem vnOne_ne_vnTwo : vnOne ≠ vnTwo := fun h => by
+  have : vnOne ∈ vnTwo := mem_insert _ _
+  rw [← h] at this; exact mem_irrefl _ this
+
+theorem natural_vnTwo : Natural vnTwo := (natural_void.succ).succ
+
+/-- Counterexample to the characterization on p. 189: `{∅, 2}` is founded by
+the void alone, and so is everything in its transitive closure, but it is not
+an ordinal (it presents `2` without presenting `1 ∈ 2`). Transitivity
+(normality) is not captured by void-foundation. -/
+theorem voidFoundedNonNatural_spec :
+    Hereditarily FoundedByVoidAlone voidFoundedNonNatural ∧ ¬ Natural voidFoundedNonNatural := by
+  constructor
+  · rw [hereditarily_iff]
+    refine ⟨fun β ⟨hβ, hedge⟩ => ?_, fun y hy => ?_⟩
+    · rcases mem_pair.1 hβ with rfl | rfl
+      · rfl
+      · exact absurd (mem_pair.2 (Or.inl rfl)) (hedge ∅ (mem_insert_of_mem _ (mem_insert _ _)))
+    · rcases mem_pair.1 hy with rfl | rfl
+      · exact natural_void.hereditarily_foundedByVoidAlone
+      · exact natural_vnTwo.hereditarily_foundedByVoidAlone
+  · intro h
+    have h1 : vnOne ∈ voidFoundedNonNatural :=
+      (h.1 vnTwo (mem_pair.2 (Or.inr rfl))).2 (mem_insert _ _)
+    rcases mem_pair.1 h1 with h1 | h1
+    · exact vnOne_ne_void h1
+    · exact vnOne_ne_vnTwo h1
+
+end BeingAndEvent
