@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 10.5 (Remark R4 resolved; Finding 50), with edits to Sections 2.1, 2.2, 9.3, 10.2, 18, 19.1, 19.2 and Appendix A (2026-12-15).*
+
 # Note for the editor: universal exposure and the closure of worlds
 
 File: `LogicsOfWorlds/Exposure.lean`. It compiles with no `sorry`, and every
