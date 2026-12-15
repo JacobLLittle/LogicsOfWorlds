@@ -71,6 +71,21 @@
 - [ ] Political trace (errancy of the state's excess; needs forcing)
 - [ ] Re-test the present under Veilahti's split of the postulate
 
+## Milestone 11: The five conditions for a truth and "What is it to live?" (done)
+- [x] Five conditions (p. 490) defined; decreasing generality proved (`BookI/Conditions.lean`)
+- [x] Independence: a world failing exactly at each condition
+- [x] Under the strict postulate, conditions 3–5 depend only on `T` and the point
+- [x] The p. 491 argument and "some truths are always possible" refuted; classical and linear worlds characterized
+- [x] Living elements (Conclusion): life depends only on degree of existence under the postulate
+- [ ] Characterize treatable points for an arbitrary frame
+
+## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
+- [x] Every core definition compared with the text; counterexamples satisfy the full axioms
+- [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
+- [x] Formula 8 counterexample arises from a genuine event with a strict before-state
+- [x] p. 295 names the category of sheaves: Finding 11 reclassified; Badiou's Kronecker note (pp. 546–548) checked
+- [ ] Formalize the closed world `H` whose cardinality is not a strong limit (Statement 40 on Badiou's definition)
+
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
@@ -136,3 +151,14 @@
 19. **Textual slips in Book I**: negation listed twice among the operations
     (p. 49); the amorous trace written `u ≤ m, f` in the text (p. 74) but
     `m, f ≤ u` in Table 1.1 (p. 77).
+20. **The body contains the dead** (pp. 490, 581): every inexistent is
+    incorporated, so "inconsequential" and "active element" must exclude
+    them (`BookI.inexistent_mem_body`).
+21. **The p. 491 argument for organs fails at both steps**, and "some truths
+    are always possible" is false: a classical world admits a truth iff it is
+    the four-element algebra; a chain iff its maximum is isolated from below
+    (`BookI.p491_second_step_false`, `BookI.boolean_treatable_iff`,
+    `BookI.linear_treatable_iff`).
+22. **Under the strict postulate, Badiou's conditions 3–5 and "living"
+    depend only on the transcendental** (`BookI.consequential_iff_of_strict`,
+    `BookI.lives_iff_of_strict`).
