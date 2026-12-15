@@ -106,4 +106,5 @@
     (pp. 414–415). A classical world is faithfully summarized by its points
     iff it is atomic, and then it is just `P(points)`; its point space is
     discrete (`classical_Int_eq`), so the distinction between "being in" and
-    "being an element of" (p. 441) collapses in every classical world.
+    "being an element of" (p. 441) collapses in every classical world (it
+    survives in the intuitionistic tree world, `Tree.not_discrete`).

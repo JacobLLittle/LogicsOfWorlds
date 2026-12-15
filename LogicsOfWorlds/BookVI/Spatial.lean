@@ -177,6 +177,26 @@ theorem world_not_enoughPoints : ¬ EnoughPoints World :=
   have := atonic
   not_enoughPoints_of_atonic nontrivial
 
+/-- **In the intuitionistic tree world "being in" and "being an element of"
+really differ** (p. 441): the single history point of the empty history is
+not an interior point of its own singleton, since every degree containing
+`[]` contains all its continuations. Contrast `classical_Int_eq`. -/
+theorem Int_singleton_root : Int ({historyPoint []} : Set (Point Degrees)) = ∅ := by
+  apply eq_empty_of_forall_notMem
+  intro x hx
+  have hxA : x ∈ ({historyPoint []} : Set (Point Degrees)) := int2 _ hx
+  rw [mem_singleton_iff] at hxA
+  subst hxA
+  obtain ⟨p, hp, hsub⟩ := mem_Int.mp hx
+  have hroot : ([] : Tree) ∈ p := hp
+  have hcont : cons [] false ∈ p := p.lower (cons_le [] false) hroot
+  have h1 : historyPoint (cons [] false) ∈ pos p := hcont
+  have h2 := mem_singleton_iff.mp (hsub h1)
+  exact List.cons_ne_nil false [] (historyPoint_injective h2)
+
+theorem not_discrete : ∃ A : Set (Point Degrees), Int A ≠ A :=
+  ⟨{historyPoint []}, by rw [Int_singleton_root]; exact (singleton_nonempty _).ne_empty.symm⟩
+
 end Tree
 
 end BookVI
