@@ -1,6 +1,8 @@
 # Forcing: Meditations 35–36 and Appendices 7–12 of *Being and Event*
 
-*Note for the paper (not yet folded in). Lean files:
+*Folded into paper.md, Part IV, Sections 26–27 (Findings 41–47, Remarks R8–R9) (2026-12-15).*
+
+*Originally a note for the paper. Lean files:
 `BeingAndEvent/Subject.lean`, `BeingAndEvent/RankZero.lean`,
 `BeingAndEvent/Extension.lean`, `BeingAndEvent/CohenConditions.lean`, and the
 vendored library `ZFCForcing/`. Page numbers are those of the Continuum

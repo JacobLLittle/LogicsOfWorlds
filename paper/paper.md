@@ -68,7 +68,11 @@ with set theory can be checked, and almost all of them hold. The errors are
 local: a characterization of natural multiples that runs in one direction
 only, a missing non-emptiness clause in the theory of the generic, and a
 statement of Easton's theorem that understates how undecided the size of
-the state is. The confusion between appearing identical and being
+the state is, and misstatements in the theory of forcing. The fundamental
+law of the subject and the independence of the continuum hypothesis are
+theorems. One philosophical claim fails: a truth *can* change what is
+veridical in a situation, as Badiou's own account of disqualification
+requires. The confusion between appearing identical and being
 identical that runs through *Logics of Worlds* has no counterpart there,
 because in pure set theory identity is extensional.
 
@@ -99,8 +103,8 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–40; 35–39 concern *Being and Event*) are
-  machine-checked. A Lean file states the
+- **Findings** (numbered 1–47; 35–39 and 41–47 concern *Being and Event*)
+  are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
   places where Badiou's wording or citations go wrong, and are not themselves
@@ -3199,7 +3203,9 @@ in the separate library `BeingAndEvent/` of the same repository. Mathlib's
 `ZFSet`, a model of ZFC with foundation and choice built inside Lean, plays
 the role of "the ontological situation".
 
-The findings of this part continue the paper's numbering (Findings 35–39).
+The findings of this part continue the paper's numbering (Findings 35–47).
+Sections 26 and 27, on forcing, rest on a forcing library written by
+Chucheng Xiang, credited in Section 26.
 
 ## 20. The thesis "mathematics is ontology", and what can be checked
 
@@ -3553,10 +3559,355 @@ The restriction to names that belong to a denumerable transitive model `S`
 is not formalized: without such a model inside Lean, the "extension" is the
 whole universe, and the results above are statements about the calculus of
 names. That calculus is exactly what Badiou's argument uses. The forcing
-relation and the truth lemma (Meditations 35–36), and Cohen's proof that
-`2^ℵ₀` can exceed `ℵ₁`, are not formalized.
+relation inside a countable model, the truth lemma and Cohen's theorem are
+treated in the next two sections, on a model of set theory that does
+contain the names.
 
-## 26. Summary and implications for the two volumes
+## 26. Forcing and the subject (Meditations 35–36)
+
+Meditations 33–34 build the generic part and its names. Meditations 35 and
+36 are where the generic becomes a *subject*. Ontology, Badiou says, can
+"help think the type of being to which the fundamental law of the subject
+corresponds, which is to say forcing" (p. 410). Checking these pages needs a
+countable model of set theory inside Lean, a forcing relation defined over
+it, and the theorem that the generic extension is again a model. That
+machinery comes from a library we did not write.
+
+**Credit.** The forcing core used here is Chucheng Xiang's
+`zfc-forcing-lean` (Lean 4, Apache License 2.0), vendored unchanged in
+substance into the directory `ZFCForcing/` (its provenance, licence and the
+few mechanical changes are recorded in `ZFCForcing/README.md`). It provides
+countable models of ZFC as first-order structures in Mathlib's model
+theory, Kunen's forcing relation, the definability and truth lemmas, the
+generic extension as a model of ZFC, the preservation of cardinals by chain
+conditions, Cohen forcing with `¬CH` in the extension, and Gödel's
+constructible universe with `CH`. **None of the mathematics in that
+directory is ours.** What is ours is the Badiou layer in
+`BeingAndEvent/Subject.lean`, `RankZero.lean`, `Extension.lean` and
+`CohenConditions.lean`: the dictionary between his vocabulary and the
+library's, the restatement of each of his claims in his words, the
+counterexamples, and the combinatorics of his appendices, checked directly
+on his own conditions.
+
+The dictionary is short. Badiou's quasi-complete denumerable situation `S`
+is a countable model of ZFC; his conditions are a forcing poset, with "π₂
+dominates π₁" as the forcing order; his minimal condition `∅` is the
+poset's top element; the generic part `♀` is a generic filter; his names,
+canonical names and generic extension `S(♀)` are the library's names,
+check-names and forcing extension; and "π forces λ" is the library's
+`Forces`. Two differences matter. The library does not require `S` to be
+transitive or even well-founded, so Badiou's denumerable transitive model is
+a special case and every confirmation below holds a fortiori in his
+setting. And its forcing relation is Kunen's "weak" forcing, which is closed
+under density: if densely many conditions below `π` force `λ`, so does `π`.
+Badiou's own atomic clauses (Appendix 7) are not, which matters below.
+
+### 26.1 The fundamental law of the subject
+
+**What Badiou says.** Forcing must do two things: "if a condition π forces
+a statement on the names, then, for any generic part ♀ such that π ∈ ♀, the
+same statement, this time bearing on the referential value of the names, is
+veridical in the generic extension S(♀)"; and "reciprocally, if a statement
+is veridical in a generic extension S(♀), there exists a condition π such
+that π ∈ ♀ and π forces the statement" (p. 412). He condenses them: "the
+relation of forcing between π and the statement A applied to the names is
+equivalent to the veracity of the statement A in any generic extension S(♀)
+such that π ∈ ♀" (p. 412). And "since the relation 'π forces λ' is
+verifiable in the situation S, we become masters of the possible veracity of
+a formula in the extension S(♀) without 'exiting' from the fundamental
+situation" (p. 412).
+
+**Finding 41: the fundamental law of the subject is a theorem.** The two
+bullet points together are the *truth lemma*: a formula is true in `S(♀)` of
+the referents of some names exactly when some condition of `♀` forces it of
+the names (`Subject.fundamental_law`). The condensed form is a different and
+stronger statement, a *semantic characterization* of forcing: `π` forces `λ`
+exactly when `λ` is true in every generic extension whose generic part
+contains `π` (`Subject.forces_iff_forall_generic`). Its proof needs, below
+every condition `q` that dominates `π`, a generic part through `q`, which
+exists because `S` is denumerable, and then the density closure of forcing.
+So the condensed form is true exactly in Badiou's setting, and the
+denumerability of the situation does real work. "Verifiable in the
+situation" is the *definability lemma*: for each formula, "π forces it of
+these names" is defined by a formula inside `S` (`Subject.forces_definable`).
+That is what makes forcing a resource of the inhabitant of `S`, Badiou's
+figure for the subject.
+
+The rest of the core of Meditation 36 is confirmed too. Badiou's clause for
+negation, "π forces ¬(A) if no condition dominating π forces A" (p. 415),
+is word for word the library's (`Subject.forces_not_iff`), with the
+consistency requirement he derives it from
+(`Subject.not_forces_not_of_forces`). "These axioms are all forced by ∅;
+they are therefore veridical in any generic extension" (p. 416)
+(`Subject.axioms_forced_by_one`), and the full theorem behind Appendix 8,
+that `S(♀)` is a model of ZFC, is proved, including the power set and
+replacement axioms whose verification Badiou leaves aside
+(`Subject.generic_extension_models_ZFC`). If a statement is veridical in
+`S(♀)`, it is consistent with set theory (p. 418;
+`Subject.consistent_of_veridical`, `Subject.not_forces_and_forces_not`), and
+"a veridical statement A in a generic extension S(♀) is either a theorem of
+ontology or a statement undecidable by ontology" (p. 419;
+`Subject.theorem_or_undecidable`, with "theorem" read semantically, as true
+in every model, which Gödel's completeness theorem identifies with
+provability). The continuum hypothesis is independent of ZFC
+(`Subject.CH_independent`, `Subject.errancy_of_excess`), and Cohen's
+conditions maintain cardinals (p. 426; `Subject.cohen_maintains_cardinals`).
+Because Lean's type theory is stronger than ZFC, Lean proves ZFC consistent
+outright, so the independence here is an outright theorem, not a relative
+consistency result.
+
+### 26.2 The three cases (Finding 42)
+
+**What Badiou says.** For every formula there are "three possibilities"
+(p. 414, repeated p. 416): a formula "forced by ∅, is veridical in any
+extension S(♀)"; a formula "which is not forceable … is not veridical in any
+extension S(♀)"; and a formula "forced by a condition π, is veridical in
+certain extensions S(♀), those in which π ∈ ♀, and not in others" (p. 416),
+"erroneous in others (when ¬(π₁ ∈ ♀))" (p. 414).
+
+**What checks out.** The first two cases, with converses over a denumerable
+situation: `∅` forces `λ` exactly when `λ` holds in every generic extension
+(`Subject.forces_one_iff`), and `λ` is not forceable exactly when it holds in
+none (`Subject.not_forceable_iff`).
+
+**Finding 42: the third case is false as printed.** It says that if `π`
+forces `λ`, then `λ` fails in the extensions whose generic part avoids `π`.
+But forcing gives a sufficient condition for veracity, not a necessary one:
+`λ` may be forced, in the same way, by other conditions incompatible with
+`π`. Take three pairwise incompatible conditions `π₁, π₂, ρ`, which exist by
+Badiou's principle d, and the statement "`π₁ ∈ ♀` or `π₂ ∈ ♀`". Then `π₁`
+forces it; `∅` does not, since it fails in any extension through `ρ`, so it
+falls under the third case; and yet it is veridical in every extension
+through `π₂`, whose generic part does not contain `π₁`
+(`Subject.printed_case_three_fails`). The same failure already occurs in
+Badiou's own calculus with 0/1 series
+(`Series.forced_true_without_forcing_condition`). The correct third case is
+about extensions, not about a condition: a formula is forceable but not
+forced by `∅` exactly when it is veridical in some generic extensions and
+erroneous in others (`Subject.forceable_not_forced_iff`). That is the
+"aleatory field" Badiou wants, and nothing in his argument depends on the
+false clause. But the clause matters philosophically, because it makes a
+truth's verdict hang on the presence of *one* term in the generic
+procedure.
+
+### 26.3 Deciding the undecidable (Finding 43)
+
+**What Badiou says.** Meditation 35 gives three examples of what a subject
+can know through forcing. The first: if certain terms force a statement and
+others its negation, "this statement is undecidable in the situation",
+because "it is not possible to modify the established veracity of a
+statement by adding to a situation a truth of that situation; for that
+would mean that in truth the statement was not veridical in the situation.
+Truth is subtracted from knowledge, but it does not contradict it"
+(p. 406). Three outcomes follow: the statement "will have been veridical",
+"will have been erroneous", or "it will have remained undecidable", if
+"nothing forces it in the truth which results from such a procedure"
+(p. 407).
+
+**Finding 43: a truth can change what is veridical in the situation, and it
+always decides.** The sentence "it is not possible to modify the
+established veracity of a statement" has two readings, and they come
+apart. If "veridical" means *proved by ontology*, it is true: theorems hold
+in every generic extension, and a statement that some condition forces and
+another refutes is consistent both ways
+(`Subject.undecidable_of_forced_both`). But if "veridical" means *true in
+the situation*, which is how Badiou uses the word everywhere else, it is
+false. There is a denumerable quasi-complete situation in which the
+continuum hypothesis is veridical, the constructible universe of a
+countable model, and a generic extension of it in which CH is erroneous
+(`Subject.veracity_modified`). Badiou himself needs the second reading to be
+false: two pages later "quantitative evaluations and hierarchies may be
+upset in the new situation" (p. 408), and Meditation 36 shows a cardinal of
+`S` absented in `S(♀)` (p. 424), so "δ is a cardinal" is veridical in `S`
+and erroneous in `S(♀)`. The conclusion should be "undecidable *by
+ontology*", not "undecidable *in the situation*": the situation itself
+decides every sentence.
+
+The third outcome cannot happen at all. In every generic extension some
+condition of `♀` forces the statement or forces its negation
+(`Subject.generic_decides`), because the conditions that decide a statement
+form a domination (`Subject.decide_dense`), and a generic part meets every
+domination of the situation. "Undecidable" can describe a finite stage of
+the procedure, when the enquiries made so far contain no deciding term. It
+cannot describe the truth that results.
+
+The other two examples check out. "All the multiples of the fundamental
+situation are also presented in the new situation. They cannot disappear"
+(p. 407): the canonical names embed `S` into `S(♀)` injectively, preserving
+and reflecting belonging (`Subject.nothing_disappears`). And the *principle
+of inexistents*, "If a presentation's qualification in the new situation is
+linked to an inexistence, then this presentation was already qualified thus
+in the ancient situation" (p. 409), is a downward absoluteness, confirmed for
+its central instance: a multiple of `S` that is a cardinal in `S(♀)` was a
+cardinal in `S` (`Subject.principle_of_inexistents`). It is one-way, as
+Badiou says, and the failure of the converse is exactly the absenting of
+cardinals.
+
+### 26.4 Negation (Finding 47)
+
+Badiou gives the negation clause a philosophical reading: "it is possible to
+deny once one is not constrained to affirm. This modality of the negative is
+characteristic of subjective or post-evental negation" (p. 415).
+
+**Finding 47: for density-closed forcing, negation is not modal.** With
+Kunen's forcing, a condition forces `¬¬A` exactly when it forces `A`
+(`Subject.forces_not_not_iff`). The generic extension is a classical model,
+and its forcing relation inherits classical logic. Badiou's modal reading is
+accurate for the other standard presentation, "strong" forcing, whose atomic
+clauses are not closed under density; there `¬¬A` is forced wherever `A` is
+forced densely, which is weaker than forcing `A`. His own Appendix 7
+relation is of that strong kind (Section 27.1). So the "modality of the
+negative" belongs to one presentation of forcing, not to forcing as such, and
+at the level of truth in `S(♀)` there is no modal residue. This sets off the
+two volumes sharply. The subject of *Being and Event* decides within a
+classical universe. The non-classical negation of *Logics of Worlds*, the
+Heyting reverse (Sections 4 and 11.5), is a genuinely new element of the
+later book, not something already present in forcing.
+
+## 27. The appendices on forcing (Appendices 7–12)
+
+### 27.1 Appendix 7: forcing equality for names of rank 0 (Finding 44)
+
+Appendix 7 is Badiou's one worked calculation of a forcing relation. A name
+of nominal rank 0 is a set of pairs `⟨∅, π⟩`, so it is determined by the set
+`App(μ)` of its conditions, and it refers to `{∅}` if one of them is in `♀`
+and to `∅` otherwise. Badiou defines `Inc(μ₁)`, the conditions incompatible
+with every condition of `μ₁`, poses that `π` forces `μ₁ = ∅` exactly when
+`π ∈ Inc(μ₁)` (p. 463), introduces "reserves of domination" for inclusion
+(p. 464), and recapitulates with a case split: if `Inc(μ₁)` is non-empty,
+`π₃` forces `μ₁ ⊂ μ₂` exactly when `π₃ ∈ Inc(μ₁)`; if it is empty, exactly
+when `App(μ₁)` and `App(μ₂)` are reserves of domination for `π₃` (p. 465).
+
+**Finding 44: the recapitulated definition breaks the fundamental law, and
+the proof uses a different one.** Forcing implies veracity for the printed
+relation (`ref_eq_of_forcesEq`). The converse fails because of the case
+split: when `Inc(μ)` is non-empty and `♀` contains a condition of `μ`, no
+condition of `♀` forces `μ ⊂ μ`, although that inclusion is trivially
+veridical (`Series.printed_converse_fails`). Badiou writes out the converse
+only for one case, and there it is true (`converse_empty`), but his proof
+passes through the broken clause. Its "key point" (p. 466) takes a
+condition dominating a condition of `App(μ₁)` and says it forces
+`μ₁ = {∅}` because both sets are reserves of domination for it, which is
+wrong under the printed case split whenever `Inc(μ₁)` is non-empty
+(`printed_proof_step_fails`). The proof is correct for the *disjunctive*
+relation that drops the case split (`π ∈ Inc(μ₁)` **or** both reserves), and
+for that relation the full equivalence holds
+(`ref_eq_iff_exists_forcesEq`). So the repair is to read p. 465 as a
+disjunction. Even repaired, the relation is not closed under density: the
+minimal condition does not force `μ = μ`, though it is veridical in every
+extension (`Series.bot_not_forces_self`). Badiou's relation is a strong
+forcing, which is why his negation looks modal (Finding 47).
+
+### 27.2 Appendix 8: the generic extension is quasi-complete
+
+Badiou's four checks hold on the calculus of names: if `S` is denumerable so
+is `S(♀)` (p. 467; `Name.countable_image_ref`); the referents form a
+transitive set (`Name.isTransitive_image_ref`); and the union name of
+p. 468 refers to the union, using both rules of correct parts as his sketch
+says (`Name.ref_unionName`).
+
+**Remark R8.** In the argument for separation, Badiou infers from
+`R♀(μ₃) ∈ R♀(μ₁)` that "μ₃ ∈ Sna(μ₁)" (p. 470), that is, that `μ₃` is one of
+the names figuring in `μ₁`. That does not follow, because names are not
+determined by their referents (`Name.sna_slip`). What follows is that
+`R♀(μ₃) = R♀(μ₅)` for some `μ₅` figuring in `μ₁` with a condition of `♀`
+(`Name.exists_sna_of_mem_ref`), and the argument goes through with `μ₅`.
+Separation in `S(♀)` is proved in full by the library.
+
+### 27.3 Appendices 9 and 10: Cohen's parts and the collapse
+
+Badiou's conditions for the errancy of excess are finite sets of triplets
+`<α, n, x>` never containing both `<α, n, 0>` and `<α, n, 1>` (p. 420). They
+are formalized exactly (`TCond`), with his incompatibility criterion
+(`TCond.incompatible_iff`). The sets `D_γ` and `D_{γ₁γ₂}` of Appendix 9 are
+dominations, obtained "by adding a fresh whole number", as he says, so every
+part `γ(♀)` of `ω₀` is non-empty and distinct `γ` give distinct parts
+(`TCond.part_nonempty`, `TCond.part_ne`, `TCond.exists_generic_parts`). With
+the supplementary rule of p. 424, the two families of Appendix 10 are
+dominations and a generic part defines "a function of ω₀ on δ"
+(`CCond.exists_generic_onto`, `CCond.fRel_functional`). All confirmed.
+
+**Remark R9.** On p. 420 Badiou glosses `<α, n, 0> ∈ ♀` as "α is paired with
+n", while the definition of `γ(♀)` on p. 422 and Appendix 9 use the mark 1
+for pairing.
+
+### 27.4 Appendix 11: the antichain criterion (Finding 45)
+
+Badiou's claim is that if a cardinal `δ > ω₀` of `S` is absented in
+`S(♀)`, then `S` contains an antichain of conditions of cardinality greater
+than `ω₀`. His proof takes a name of a function from a smaller ordinal `α`
+onto `δ`, and the sets `©(βγ)` of conditions that force `f(β) = γ`. He shows
+that for each `γ` some `©(βγ)` is non-empty, and that for one and the same
+`β`, conditions of `©(βγ₁)` and `©(βγ₂)` are incompatible when `γ₁ ≠ γ₂`
+(p. 475; `Subject.same_argument_incompatible`). Then he concludes that "we
+have constructed in S … sets of conditions ©(βγ) such that none of them are
+empty, and each of them solely contains conditions which are incompatible
+with the conditions contained by each of the others" (p. 476).
+
+**Finding 45: the construction of Appendix 11 is wrong, and the conclusion
+is right.** Not all `©(βγ)` are non-empty, only one per `γ`, and conditions
+in `©(β₁γ₁)` and `©(β₂γ₂)` with `β₁ ≠ β₂` can be compatible. It happens in the
+very collapse of Appendix 10, where `δ` is absented: `{<0, γ₁, 1>}` forces
+`f(0) = γ₁`, `{<1, γ₂, 1>}` forces `f(1) = γ₂`, and the two are compatible
+(`CCond.appendix11_gap`). The conclusion survives by counting. Group the
+`γ` by a chosen `β`; within a group, one condition per `γ` gives an
+antichain. If every antichain has at most `κ` elements, then
+`|δ| ≤ |α| · κ` (`card_le_mul_of_cover`), which is impossible for `κ = ω₀`
+and `|α| < |δ|` (`not_cover_of_countable_antichains`). So denumerable
+antichains do maintain the cardinals (`Subject.maintained_of_antichains`).
+
+### 27.5 Appendix 12: every antichain is denumerable (Finding 46)
+
+**Finding 46: Appendix 12 is a correct, non-standard proof, with a slip in
+its example.** Badiou's proof that Cohen's conditions have no uncountable
+antichain is not the textbook one, which uses the Δ-system lemma (as the
+library does). He partitions an antichain by the length of its conditions,
+fixes a condition of length `p + 1`, sorts the others by which of its
+triplets they contradict, observes that the conditions in one piece share a
+triplet and "cannot be so [incompatible] due to their common element",
+removes it, and descends to length `p` (p. 478). This is a correct proof, and
+it is formalized as written, in direct rather than contradiction form, for
+any set of keys (`TCond.antichain_countable`). His example of an infinite
+antichain, `π_n = {γ̄₀, …, γ̄_{n−1}, γ_n}` "where γ_n is an indeterminate
+triplet compatible with γ̄₀, …, γ̄_{n−1}" (p. 479), needs more than
+compatibility: `γ₁ = γ̄₀` is compatible with `γ̄₀`, and then `π₂` would contain
+both `γ̄₀` and its contrary (`TCond.printed_antichain_slip`). With fresh
+triplets the construction works (`TCond.exists_infinite_antichain`).
+
+### 27.6 What it means
+
+**The ontological schema of the subject stands.** Badiou's claim that
+ontology can think "the type of being to which the fundamental law of the
+subject corresponds" (p. 410) rests on the fundamental law, the
+definability of forcing, the quasi-completeness of `S(♀)` and the
+independence of CH. All of these are theorems, in his formulations, over a
+model more general than his (Finding 41).
+
+**The verdict of a truth is not tied to one term.** The third case
+(Finding 42) and the "undecidable" outcome (Finding 43) both make a
+statement's fate in `S(♀)` depend on whether one particular condition
+belongs to the generic part. Mathematically, the fate of a statement
+depends on which of the conditions deciding it the generic part meets, and
+it always meets one, because they form a domination. A generic truth is
+complete. This sharpens Badiou's own definition of the subject as that
+which decides an undecidable from the standpoint of an indiscernible
+(p. 407): the decision is guaranteed, and it can be reached through many
+mutually incompatible terms.
+
+**A truth can change what is true in the situation; it cannot change what
+ontology proves.** Badiou's own doctrine of disqualification (p. 408) and
+the absenting of cardinals (p. 424) require that truths change veracity in
+the situation. The principle of inexistents (p. 409) is the correct limit
+on that power: a truth can make a positive statement true or falsify a
+qualification, but it can never make a non-existence appear that was not
+already there.
+
+**The appendices are mostly sound, with local slips.** Appendices 8, 9, 10
+and 12 check out, and Appendix 12's induction on length is an elegant
+correct proof. Appendix 7's recapitulated definition and Appendix 11's
+construction need repairs, and both repairs are small.
+
+## 28. Summary and implications for the two volumes
 
 | # | Claim | Page | Status | Lean |
 |---|---|---|---|---|
@@ -3565,14 +3916,28 @@ relation and the truth lemma (Meditations 35–36), and Cohen's proof that
 | 37 | Easton: any *successor* above `λ` is a possible `|p(λ)|` | 279–280 | **Understated**: the constraint is König's cofinality condition; `ℵ_(ω₁)` is allowed | `aleph_omega_one_meets_koenig` |
 | 38 | `∅` belongs to every correct set | 366 | **False** for the empty correct part; true for generic parts | `isCorrect_empty`, `IsCorrect.bot_mem` |
 | 39 | The point of excess | 84–85 | Observation: it does not use foundation, so the excess of the state is independent of the prohibition of the event | `point_of_excess`, `russellPart_eq_self` |
-| — | The void, nature does not exist, infinity as a second decision, no event, the indiscernible exists and is not in `S`, names | various | Verified as stated | Sections 21–25 |
+| 41 | The fundamental law of the subject: forcing ↔ veracity; definability; consistency; CH independent | 410–419, 426 | **Confirmed**, in both of Badiou's forms | `Subject.fundamental_law`, `Subject.forces_iff_forall_generic`, `Subject.CH_independent` |
+| 42 | Third case: forced by `π`, so erroneous where `π ∉ ♀` | 414, 416 | **False**; correct form is about extensions | `Subject.printed_case_three_fails` |
+| 43 | A truth cannot modify established veracity; a statement may remain undecidable in the truth | 406–407 | **False** for veracity in the situation (CH); true for theorems; a generic truth decides every statement | `Subject.veracity_modified`, `Subject.generic_decides` |
+| 44 | Appendix 7: forcing equality for rank-0 names | 462–466 | Printed definition breaks the equivalence; the proof is correct for the disjunctive reading | `printed_proof_step_fails`, `ref_eq_iff_exists_forcesEq` |
+| 45 | Appendix 11: the antichain criterion | 474–476 | Construction wrong, conclusion right by counting | `CCond.appendix11_gap`, `card_le_mul_of_cover` |
+| 46 | Appendix 12: every antichain is denumerable | 477–479 | **Confirmed** (non-standard proof by length); example needs fresh triplets | `TCond.antichain_countable`, `TCond.printed_antichain_slip` |
+| 47 | Negation in forcing is modal | 415 | Observation: true for strong forcing only; for density-closed forcing `¬¬A` is forced exactly where `A` is | `Subject.forces_not_not_iff` |
+| — | The void, nature does not exist, infinity as a second decision, no event, the indiscernible exists and is not in `S`, names, nothing disappears, principle of inexistents, Appendices 8–10 | various | Verified as stated (Remarks R8, R9 for small slips) | Sections 21–27 |
 
 **What it means.** The mathematics of *Being and Event* is in better shape
 than that of *Logics of Worlds*. Its errors are local: a definition repaired
 by its author (Finding 35), a characterization that runs in one direction
-only (Finding 36), a missing non-emptiness clause (Finding 38), and a
-paraphrase of Easton that is too cautious (Finding 37). None of them
-touches the book's main theses. Nothing like the amphiboly of Section 16
+only (Finding 36), a missing non-emptiness clause (Finding 38), a
+paraphrase of Easton that is too cautious (Finding 37), a misstated case in
+the theory of forcing (Finding 42) and two appendix calculations that need
+small repairs (Findings 44, 45). None of them touches the book's main
+theses: the fundamental law of the subject and the independence of the
+continuum hypothesis are theorems (Finding 41). The one claim with real
+philosophical weight that fails is Meditation 35's "it is not possible to
+modify the established veracity of a statement" (Finding 43): a truth can
+change what is true in a situation, and Badiou's own doctrine of
+disqualification needs it to. Nothing like the amphiboly of Section 16
 appears, and the reason is instructive: in pure set theory, identity is
 extensional, and there is no gap between appearing identical and being
 identical for an error to fall into. The amphiboly is a problem of the
@@ -3688,6 +4053,13 @@ appear in the worlds of the second (Section 19.1).
 | Conditions, correct parts, dominations, the generic | 364–375 | `ChoicePrinciple`, `IsCorrect`, `IsDomination`, `IsGeneric`, `isDomination_iff_isCofinal`, `IsCorrect.compl_isDomination`, `IsGeneric.notMem`, `no_absolute_generic`, `exists_generic`, `exists_indiscernible`, `isCorrect_empty`, `IsCorrect.bot_mem` | `Generic.lean` |
 | Finite 0/1 series; the new real | 365–371 | `choicePrinciple`, `endsInOne_isDomination`, `beginsWithOne_not_isDomination`, `onlyOnes_isCorrect`, `realOf`, `exists_new_real` | `Series.lean` |
 | Names and referents | 376–383 | `Name`, `ref`, `mem_ref`, `rankZero`, `check`, `ref_check`, `genericName`, `ref_genericName_injective` | `Names.lean` |
+| Fundamental law of the subject; definability; negation; three cases | 410–416 | `Subject.fundamental_law`, `Subject.forces_iff_forall_generic`, `Subject.forces_definable`, `Subject.forces_not_iff`, `Subject.forces_not_not_iff`, `Subject.forces_one_iff`, `Subject.not_forceable_iff`, `Subject.printed_case_three_fails`, `Subject.forceable_not_forced_iff` | `Subject.lean` |
+| Consistency, theorem or undecidable, CH independent, cardinals maintained | 416–427 | `Subject.axioms_forced_by_one`, `Subject.generic_extension_models_ZFC`, `Subject.consistent_of_veridical`, `Subject.theorem_or_undecidable`, `Subject.CH_independent`, `Subject.errancy_of_excess`, `Subject.cohen_maintains_cardinals` | `Subject.lean` |
+| Meditation 35: veracity modified; generic truth decides; nothing disappears; principle of inexistents | 406–409 | `Subject.veracity_modified`, `Subject.undecidable_of_forced_both`, `Subject.generic_decides`, `Subject.decide_dense`, `Subject.nothing_disappears`, `Subject.principle_of_inexistents` | `Subject.lean` |
+| Appendix 7: rank-0 names | 462–466 | `ref_eq_of_forcesEq`, `converse_empty`, `printed_proof_step_fails`, `ref_eq_iff_exists_forcesEq`, `Series.printed_converse_fails`, `Series.bot_not_forces_self` | `RankZero.lean` |
+| Appendix 8: quasi-completeness of `S(♀)` | 466–470 | `Name.countable_image_ref`, `Name.isTransitive_image_ref`, `Name.ref_unionName`, `Name.sna_slip`, `Name.exists_sna_of_mem_ref` | `Extension.lean` |
+| Appendices 9–12: Cohen's conditions, the collapse, antichains | 420–426, 471–479 | `TCond.incompatible_iff`, `TCond.exists_generic_parts`, `CCond.exists_generic_onto`, `CCond.appendix11_gap`, `card_le_mul_of_cover`, `TCond.antichain_countable`, `TCond.printed_antichain_slip`, `TCond.exists_infinite_antichain` | `CohenConditions.lean` |
+| Forcing library (not ours): countable models of ZFC, Kunen's forcing, truth lemma, Cohen and `L` | — | `Forces`, `ForcingExt`, `ZFC_consistent` | `ZFCForcing/` (Chucheng Xiang, `zfc-forcing-lean`, Apache 2.0) |
 
 ## Appendix B. Checking the results yourself
 
@@ -3708,3 +4080,11 @@ Quotations in this paper were checked against the text of the Continuum
 edition. Badiou's symbols have been transcribed as closely as plain text
 allows; for example `F_A` stands for his `FA` with subscript `A`, and
 `Ø_A` for his proper inexistent `ØA`.
+
+**Acknowledgement.** Sections 26 and 27 rest on the forcing library
+`zfc-forcing-lean` by Chucheng Xiang (Apache License 2.0), vendored in
+`ZFCForcing/` with its provenance and licence. Its countable models of ZFC,
+forcing relation, truth and definability lemmas, generic extensions, Cohen
+forcing and constructible universe are entirely its author's work; this
+project adds only the translation of Badiou's claims into its terms and the
+checks of his own calculations.

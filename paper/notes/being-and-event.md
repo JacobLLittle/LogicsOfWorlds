@@ -1,4 +1,4 @@
-*Folded into paper.md, Part IV, Sections 20–26 (Findings A–D are 35–38 there, the point-of-excess observation is 39) (2026-12-15).*
+*Folded into paper.md, Part IV, Sections 20–25 and 28 (Findings A–D are 35–38 there, the point-of-excess observation is 39) (2026-12-15).*
 
 # Note for the editor: the mathematics of *Being and Event*
 
