@@ -37,8 +37,8 @@
 - [x] Event as a passage between two indexings: absolutization of the inexistent, destruction theorem
 - [x] Counterexamples: an event with no death; an event where only the site dies
 - [x] Destruction holds under the strict postulate; the swap survives it
-- [ ] Partial sublation (facts raising the inexistent to degree p) as a graded notion
-- [ ] Events that change the transcendental itself, not only the indexing
+- [x] Partial sublation (facts raising the inexistent to degree p) as a graded notion (`BookV/Graded.lean`)
+- [x] Events that change the transcendental itself, not only the indexing (`BookV/Recast.lean`)
 ## Milestone 8: The repaired topos claim
 - [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
 - [x] One-point inexistent object is initial up to atoms
@@ -50,7 +50,7 @@
 - [x] Efficacious part, organ immanent to its part
 - [x] Counterexamples: formula 8 false; organ depends on choice of envelope
 - [x] Repaired, well-defined notion of "treats a point"
-- [ ] Connect to Book VI's actual points once that formalization lands
+- [x] Connect to Book VI's actual points (`BookVI/Bodies.lean`: points are point-like; no treatment in atonic worlds)
 
 ## Milestone 9: Book V follow-ups and Book VI, points (done)
 - [x] Partial sublation: degree of sublation; a materialist fact that raises the inexistent to its own degree
