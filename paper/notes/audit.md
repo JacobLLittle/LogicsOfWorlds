@@ -198,7 +198,7 @@ exposition" `A* = {∅} ∪ {{x} | x ∈ A}`.
 - **The transcendental is fixed across an event.** Badiou's formulas compare
   `EØA = µ` and `EØA = M` in one `T`, so this matches his usage, and
   `Recast.lean` treats the alternative.
-- **Book I** was merged into main while this audit ran, and is not covered here.
+- **Book I** was merged into main while this audit ran. It is covered in §8 below.
 
 ## 7. Suggested changes to the paper
 
@@ -215,3 +215,30 @@ exposition" `A* = {∅} ∪ {{x} | x ∈ A}`.
 6. Findings 17 and 18: mention that they arise in a genuine event whose
    before-state is strict.
 7. Section 17.1: add rows for "inaccessible" and for the p. 295 category.
+
+## 8. Addendum: Book I and the five conditions (`BookI/`)
+
+These files were merged during the audit and were checked afterwards.
+
+- **Mathemes** (`Matheme.lean`). The three subject-forms match Statement 9
+  (p. 570) and the displays on pp. 53, 56 and 60 symbol for symbol:
+  faithful `ε/¢ ⇒ π`, reactive `¬ε/(ε/¢ ⇒ π) ⇒ π̶`, obscure
+  `(C ⇒ (¬ε ⇒ ¬¢))/π`. The five operations are those of Statement 7.
+- **Five conditions** (`Conditions.lean`, p. 490). Conditions 1, 2, 4 and 5
+  are read word for word. Condition 3 adds one clause, that the extra
+  incorporated element *exist*. This is a judgment call, and the file flags
+  it. Without the clause the condition is empty, because every inexistent
+  is incorporated (`inexistent_mem_body`). So the added clause is the
+  charitable reading, not a stronger one.
+- **Organs in classical worlds** (`boolean_treatable_iff`). The striking
+  result that classical worlds are almost always inorganic rests on the
+  criterion "the envelope of the efficacious part differs from `ε`". That
+  is Badiou's own criterion: on p. 491 he argues for the possibility of an
+  organ precisely from the envelope's existence falling below `M`. The
+  result therefore does not depend on a reading he would reject. It does
+  depend on the strict postulate, which is the reading under which organs
+  are well defined at all (Finding 18).
+- **Living** (`Lives`, Conclusion, p. 508). The definition "an active
+  element of the body of a treated point" paraphrases p. 508 closely. It is
+  a reasonable formalization of a non-technical passage, and the notes
+  should present it as such, not as Badiou's definition.
