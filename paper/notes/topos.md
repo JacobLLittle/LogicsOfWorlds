@@ -1,10 +1,13 @@
 *Folded into paper.md, Sections 2, 11 and 18 (2026-12-15).*
 
+*Addendum after folding (2026-12-15): new material on Badiou's note on p. 548 (`IndexedTopos.lean`): the p. 548 part of Section 3.5, point 7 of Section 4, and the last two bullets of Section 6. ROADMAP finding 24.*
+
 # Note for the editor: "a world is a Grothendieck topos", proved (Book III scholium, p. 295)
 
-Files: `LogicsOfWorlds/FrameSite.lean` and `LogicsOfWorlds/WorldTopos.lean`,
-building on `Sheaf.lean`, `Repair.lean`, `Completion.lean`, `Topos.lean` and
-`Strict.lean`. Everything compiles with no `sorry`, and every main theorem
+Files: `LogicsOfWorlds/FrameSite.lean`, `LogicsOfWorlds/WorldTopos.lean` and
+`LogicsOfWorlds/IndexedTopos.lean` (Badiou's note on p. 548), building on
+`Sheaf.lean`, `Repair.lean`, `Completion.lean`, `Topos.lean`, `Strict.lean`
+and `Audit.lean`. Everything compiles with no `sorry`, and every main theorem
 depends only on Lean's three standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`).
 
@@ -270,13 +273,33 @@ the postulate, Badiou writes:
 
 Here Badiou himself calls the universe of objects "the topos", and states
 the Fourman–Scott fact that imposing the postulate does not change the
-topos. The results above give its precise content. Every `T`-set, materialist
-or not, has a sheaf of atoms (Finding 8); every sheaf is the sheaf of atoms
-of a materialist object, which can even be taken strict (`World.ofSheaf`,
-`FrameSheaf.strict`). So the two universes are equivalent, to `Sh(T)` and to
-each other, provided their arrows are morphisms of atom sheaves. (Book IV
-relations cannot serve as arrows for sets indexed without the postulate:
-P.8 needs it, as `Relation.lean` shows.)
+topos. The "tactic" is his reply to the objection: the Kronecker indexing of
+a pure set `A` (identity is equality) is not materialist, because nothing
+prescribes the null atom, so he replaces `A` by its "canonical classical
+exposition" `A* = {∅} ∪ {{x} | x ∈ A}` (pp. 546–547). The audit checked that
+the objection and the reply are both right (`Audit.Kronecker`).
+`IndexedTopos.lean` now proves the note itself:
+
+- `IndexedSet T`: sets indexed on `T` with no regard for the postulate. Its
+  arrows are morphisms of atom sheaves. (Book IV relations cannot serve as
+  arrows here, since P.8 needs the postulate; for `Ω`-sets, morphisms of
+  atom sheaves amount to Fourman and Scott's functional relations.)
+- `IndexedSet.equivSheaf`, `IndexedSet.isGrothendieckTopos`: this universe
+  is the topos of sheaves on `T`.
+- **`World.equivIndexed : World T ≌ IndexedSet T`**: forgetting the
+  postulate is an equivalence of categories. This is Badiou's
+  "isomorphism", in the right sense: the two universes do not have the same
+  objects, but every indexed set is isomorphic, in the topos, to a
+  materialist one, and the arrows match.
+- `IndexedSet.withInexistentIso`: adding one inexistent element to *any*
+  indexed set yields an isomorphic object of the topos.
+- `IndexedSet.star_eq_withInexistent` and `IndexedSet.kroneckerIso`:
+  Badiou's tactic is exactly such an addition. `A*` is `A` plus one
+  inexistent (`∅`), so the Kronecker `A`, which fails the postulate, and
+  `A*`, which satisfies even its strict form (`kronecker_star`), are
+  isomorphic in the topos. That is precisely why the tactic is "the clue to
+  this isomorphism": it changes the presentation of the object, not the
+  object.
 
 ## 4. What it means
 
@@ -338,7 +361,20 @@ fits Book IV's thesis that every object has a proper inexistent, and which
 corresponds, under the equivalence, to the initial sheaf (one section over
 `µ`, none elsewhere).
 
-**7. What topos theory adds (standard facts, not formalized here).** Since a
+**7. The postulate is invisible to the topos.** By `World.equivIndexed`,
+imposing the postulate of materialism changes nothing at the level of the
+topos: every indexed set already has a materialist representative, obtained
+by adding the elements that its atoms call for (in the Kronecker case, a
+single inexistent). Badiou says as much on p. 548. So the postulate is not a
+restriction on what can appear in a world. It is a requirement on how a
+world's objects are presented: every atom of appearing must be carried by an
+element. Precisely, being materialist is not invariant under isomorphism in
+the topos: the Kronecker `A` and `A*` are isomorphic there, and only one of
+them satisfies the postulate (`kroneckerIso`, `kronecker_star`). So the
+postulate is a thesis about the being behind appearing, which the structure
+of appearing alone cannot detect.
+
+**8. What topos theory adds (standard facts, not formalized here).** Since a
 world up to atoms is the topos of sheaves on the frame `T`:
 
 - its subobject classifier is the sheaf `p ↦ {q ∈ T | q ≤ p}`: the world's
@@ -390,4 +426,9 @@ Lean here.
 - **Section 11.3**: replace "packaging it as a Mathlib
   `CategoryTheory.Equivalence` ... is in progress" by the equivalence
   `World.equivSheaf` and the four-readings table above.
-- **Section 11.4**: points 1, 2, 3, 5 and 6 above, and the p. 548 note.
+- **Section 11.4**: points 1, 2, 3, 5, 6 and 7 above, and the p. 548 note
+  with `World.equivIndexed` and `IndexedSet.kroneckerIso`.
+- **Section 2.1 table**, second new row: "Notes, Book III | Badiou's
+  'isomorphism' between the topos of sets indexed with and without the
+  postulate of materialism holds, as an equivalence of categories; his
+  Kronecker tactic is an isomorphism in that topos | pp. 546–548".

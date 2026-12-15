@@ -27,3 +27,4 @@ import LogicsOfWorlds.BookI.Conditions
 import LogicsOfWorlds.Audit
 import LogicsOfWorlds.FrameSite
 import LogicsOfWorlds.WorldTopos
+import LogicsOfWorlds.IndexedTopos
