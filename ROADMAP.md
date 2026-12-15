@@ -81,6 +81,7 @@
 - [x] The p. 491 argument and "some truths are always possible" refuted; classical and linear worlds characterized
 - [x] Living elements (Conclusion): life depends only on degree of existence under the postulate
 - [x] Characterize treatable points for an arbitrary frame: treatable iff the non-maximal affirmations lie under one affirmed coatom; no truth without a coatom or with three; exact answers for finite worlds and for T₁ spaces (`BookI/TruthWorlds.lean`)
+- [x] Complete classification of the worlds that admit a truth, for every frame: Book VI points are the prime degrees; a truth exists iff the maximum is isolated over a world with a point, or two coatoms cover everything below it; products of two worlds, three scales, a new maximum on top, and the two infinite examples that show the old side conditions are needed (`BookI/TruthClassification.lean`)
 
 ## Milestone 12: Being and Event, the mathematics (done)
 - [x] Void unique and universally included; no set of all sets; separation needs a given multiple (`BeingAndEvent/Void.lean`)
@@ -686,3 +687,49 @@
     universals) is decided by the new logic. This refines Findings 52 and 53.
     The text defines neither invariants nor a map between worlds, and calls
     worlds "disjoined" (p. 520).
+64. **Book VI's points are exactly the prime degrees** (pp. 438–445;
+    `BookI/TruthClassification.lean`). A point `φ` is determined by `ΣE₀`, the
+    envelope of the degrees it sends to `0` (p. 445), and this degree is
+    *prime*: it is not `M`, and `p ∩ q ≤ ΣE₀` only if `p ≤ ΣE₀` or `q ≤ ΣE₀`.
+    Conversely every prime degree `z` gives the point "not below `z`"
+    (`pointEquivPrime : Point T ≃ {z // InfPrime z}`, `infPrime_zeroEnv`,
+    `pointOfPrime`). This is the standard identification of the points of a
+    frame with its prime elements, here for Badiou's own definition. Every
+    coatom is prime (`infPrime_of_isCoatom`). Badiou does not state it.
+65. **Which worlds admit a truth: the complete answer** (pp. 488–491, 508;
+    `admitsTruth_iff`, `admitsTruth_iff_pair`). With no hypothesis on the
+    transcendental (no coatomicity, no enough points), a world admits a truth
+    iff either **(A)** its maximum is isolated (the degrees other than `M` have
+    a greatest element `s`) and some prime degree lies strictly below `s`, that
+    is, the world of the degrees under `s` has a point, or **(B)** two distinct
+    coatoms cover every degree other than `M`. Equivalently: there are a coatom
+    `s` and a prime degree `z`, with `s` not below `z`, such that every degree
+    other than `M` lies under `z` or under `s`. This completes Finding 51
+    (`truth_iff_of_enoughPoints`, `finite_truth_iff`, `t1_truth_iff` are special
+    cases) and closes the last open case of paper Section 19.1, item 7. In a
+    strict post-evental world, someone lives iff the transcendental satisfies (A)
+    or (B) (`life_possible_iff_classification`). Badiou's "some truths are
+    therefore always possible" (p. 491) holds exactly in these worlds.
+66. **Two scales yes, three scales never** (`not_admitsTruth_of_three`,
+    `admitsTruth_prod_iff`, `not_admitsTruth_pi`). Three degrees other than
+    `M`, any two of which join to `M`, forbid every truth in any world (three
+    coatoms are the special case of Finding 51). A product of two non-trivial
+    worlds admits a truth iff both factors have an isolated maximum; a product
+    with three non-trivial factors, in any indexing, admits none, whatever the
+    other factors are. This formalizes the paper's claim about "finitely many
+    independent scales" for two factors and for three or more; the grid
+    `Fin 3 × Fin 3`, the four-element algebra and the cube `2 × 2 × 2` come out
+    as one-line checks (`admitsTruth_grid`, `admitsTruth_bool_prod`,
+    `not_admitsTruth_cube`).
+67. **A new maximum, and why both side conditions are needed**
+    (`admitsTruth_newTop_iff`, `necessary_not_sufficient`, `atonic_two_two`,
+    `atonic_newTop`). Adding a new maximum on top of a world gives a world that
+    admits a truth iff the old world has a point. So the atonic world of
+    `BookVI/Atonic.lean` with a new maximum on top has a degree strictly between
+    `µ` and `M`, exactly one coatom, is coatomic, and admits no truth; its only
+    point affirms nothing but `M`, so the world does not have enough points
+    (`not_enoughPoints_newTop_atonic`). And `2 × 2 × B` with `B` an atomless
+    complete Boolean algebra (the atonic world again) has two coatoms and an
+    intermediate degree and no truth; it is not coatomic. Each hypothesis of
+    `truth_iff_of_enoughPoints` is therefore needed. Both "argued, not
+    formalized" remarks of paper Section 14.5 are now theorems.
