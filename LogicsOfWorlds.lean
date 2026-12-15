@@ -42,3 +42,7 @@ import LogicsOfWorlds.WorldEquality
 import LogicsOfWorlds.WorldSorts
 import LogicsOfWorlds.WorldRelations
 import LogicsOfWorlds.Exposure
+import LogicsOfWorlds.WorldProtocol
+import LogicsOfWorlds.WorldTranslation
+import LogicsOfWorlds.WorldTranslationExamples
+import LogicsOfWorlds.BookI.TranslationPoints
