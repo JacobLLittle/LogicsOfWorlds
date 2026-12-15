@@ -28,7 +28,13 @@ statement in Mathlib's language of categories and sheaves.
   `World T ≌ Sheaf (frameTopology T) (Type u)`.
 * `world_isGrothendieckTopos`: hence `World T` is a Grothendieck topos, and
   by `frameTopology_eq_canonical` the site is the transcendental with its
-  canonical topology (`world_equiv_canonical`).
+  canonical topology (`world_equiv_canonical`). In particular the world has
+  an initial object (`World.isInitialPt`) and a subobject classifier
+  (`World.hasSubobjectClassifier`).
+* `atomSheaves_isGrothendieckTopos`: Badiou's own wording, "the category of
+  all the sheaves that go from the transcendental T towards all the objects",
+  read as the full subcategory of sheaves of atoms of objects, is a
+  Grothendieck topos (it is all of `Sh(T)`).
 * `StrictWorld.isGrothendieckTopos`: under the *strict* reading of the
   postulate (`Strict.lean`), Badiou's category **exactly as he defines it**
   (relations as functions, no identification) is a Grothendieck topos.
@@ -393,6 +399,12 @@ this predicate. -/
 def IsGrothendieckTopos (E : Type (u + 1)) [Category.{u} E] : Prop :=
   ∃ (C : Type u) (_ : SmallCategory C) (J : GrothendieckTopology C),
     Nonempty (E ≌ Sheaf J (Type u))
+
+/-- Sanity check on the definition: sheaves on the two-element frame `Prop`
+(Badiou's classical world with degrees `µ` and `M`) form a Grothendieck
+topos. -/
+example : IsGrothendieckTopos.{0} (Sheaf (frameTopology Prop) (Type 0)) :=
+  ⟨Prop, inferInstance, frameTopology Prop, ⟨CategoryTheory.Equivalence.refl⟩⟩
 
 /-- **"A world, as a site of being-there, is a Grothendieck topos"** (p. 295),
 for the world taken up to atoms. -/
