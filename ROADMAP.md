@@ -72,7 +72,7 @@
 - [x] Traces of art, science and love as passages between indexings (`BookI/Traces.lean`)
 - [x] Resurrection: translations of worlds carry points; criterion, the p. 66 counterexample, the occultation cycle (`BookI/Resurrection.lean`)
 - [x] Political trace: `⇒` on the world of conditions is the forcing relation; errancy, Cohen, Cantor and König, the atonic shadow (`BookI/PoliticalTrace.lean`)
-- [ ] Re-test the present under Veilahti's split of the postulate
+- [x] Re-test the present under Veilahti's split of the postulate: his two halves hold automatically in Badiou's format; the postulate's own split is existence against uniqueness, and Book I needs uniqueness only at the trace (`BookI/PostulateSplit.lean`)
 
 ## Milestone 11: The five conditions for a truth and "What is it to live?" (done)
 - [x] Five conditions (p. 490) defined; decreasing generality proved (`BookI/Conditions.lean`)
@@ -123,7 +123,7 @@
 - [x] Equality in a world: the truth value of `a = b` is Badiou's `Id(a, b)`; existence is self-identity and is definable; Leibniz's law holds, graded, for every formula; the subobjects of `1` are `T` as orders (`WorldEquality.lean`)
 - [x] Relations between different objects: many-sorted formulas over several objects, computed by forcing and by Badiou's operations (`WorldSorts.lean`); Badiou's relations (p. 337) are exactly the predicates the world's logic counts as total and functional, up to atoms, when the target obeys the postulate (`WorldRelations.lean`)
 - [x] Universal exposure and the closure of worlds (pp. 340–352): the source of every relation is a universal exponent, so every world is logically complete whatever its size; for every uncountable strong limit `κ` a closed world of size `κ` lacks products and graphs (Lemmas 1–2), repaired exactly by pairing (`Exposure.lean`)
-- [ ] Split the postulate into Veilahti's two halves and see which proofs break
+- [x] Split the postulate and see which proofs break: existence (restriction and gluing) against uniqueness (no clone of the trace); the treated points are exactly the treatable ones with no clone, and exactly the treatable ones when "other than `ε`" is read up to atoms; without existence the body matters; the negative results need only restriction; doubling is an isomorphism of worlds that empties the present (`BookI/PostulateSplit.lean`)
 
 ## Findings so far
 (See `paper/paper.md` for the full write-up.)
@@ -563,3 +563,49 @@
     (`generic_not_named`), against occultation by a transcendent Body (pp. 59 to
     60). Acts of denial and occultation have no semantics in the library, so
     whether an act is also needed is untested.
+54. **Book I needs uniqueness at exactly one place, the trace, and formula 8 is that
+    place.** Under existence alone (`Materialist`, with the trace existing
+    maximally) the body treats a point iff the point is treatable and the trace
+    has no clone in its body (`treats_iff_of_materialist`); "no clone" is Badiou's
+    formula 8 at `ε` and is the injectivity of `atomOf` at `ε` (`noClone_iff`). A
+    clone ends every present with no postulate at all (`noClone_of_treats`,
+    `not_treats_of_clone`): it affirms every point, so the envelope of the
+    efficacious part exists maximally and is no organ. The present of an event is
+    the set of treatable points or empty (`present_dichotomy`), and conditions 3
+    and 4 hold trivially in the presence of a clone while 5 fails
+    (`consequential_iff_of_materialist`, `active_iff_of_materialist`,
+    `organic_iff_of_materialist`). Badiou's claim that the formal distortion of the
+    postulate has no consequences (p. 534) is false for treatment as written.
+55. **Read "other than `ε`" up to atoms and uniqueness is not needed**
+    (`treatsR_iff`): the body treats a point iff it is treatable, from existence
+    alone, in fact from restriction of the trace (`Localizes`) and gluing in the
+    body (`Envelopes`), both consequences of the postulate. The literal notion of
+    treating is not invariant under isomorphism of worlds: doubling every element
+    gives an isomorphic object of `World T` (`thickenIso`) whose present is empty
+    over the three-element chain, while the original treats "at least 1"
+    (`doubled_chain`).
+56. **Without existence the body matters, in both directions.** A body that lacks
+    degrees treats a point that no materialist body can
+    (`treated_not_treatable`), and a trace alone treats nothing in a world that
+    has a truth (`treatable_not_treated`); neither is materialist. This is a
+    first answer to "make the body matter" (paper Section 19.1, item 1), at the
+    price that the dependence is on presentation, since every `T`-set is
+    isomorphic in the topos to a materialist one.
+57. **The negative results of Book I need only restriction of the trace.** If the
+    trace can be restricted to every degree, a treated point is treatable
+    (`treatable_of_treats_of_localizes`), so no truth in a classical world other
+    than the four-element one and every "nobody lives" result hold without the
+    full or strict postulate (`not_lives_of_localizes`,
+    `classical_nobody_lives_of_localizes`).
+58. **Veilahti's two halves are both automatic in Badiou's format, so they cannot
+    be tested inside the library; the cut that bites is existence against
+    uniqueness.** `World T` is equivalent to `Sh(T)`, which is localic, and arrows
+    are determined by atoms (`World.hom_ext_atoms`): Grothendieck and atomistic
+    hold for every `T`. The postulate's own halves are the map `a ↦ Id(a, ·)` being
+    onto and one-to-one (`strictMaterialist_iff`), which is p. 251 against the
+    reinforcement Badiou reports on pp. 534 to 535. Two statements of Veilahti as I
+    could read them (through a summarizing fetch tool, not the text) fail as
+    reported: that a geometric morphism to the sets makes a topos Grothendieck
+    (it must be bounded) and that "bounded iff SG" (`Sets^G` is bounded and fails
+    SG; for a Grothendieck topos SG is localic). The substance of his split is
+    standard.
