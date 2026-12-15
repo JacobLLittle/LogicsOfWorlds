@@ -27,7 +27,8 @@
 ## Milestone 6: Book IV (done)
 - [x] Ontology of worlds: elements smaller than the world, worlds infinite, `V_(ω+ω)` counterexample to inaccessibility
 - [x] Relations, P.8–P.10, proper inexistent, universal exposure (second thesis of materialism)
-- [ ] Category of objects ≃ sheaves on T ("a world is a Grothendieck topos")
+- [x] "A world is a Grothendieck topos": false as defined, no initial object (`Topos.lean`)
+- [x] Strict reading of the postulate removes Findings 1, 9, 11 but contradicts p. 251 (`Strict.lean`)
 
 ## Milestone 7: Book V, the four forms of change (done)
 - [x] Site: `A ∈ A` impossible in ZF (`ZFSet`), site modelled by a designated element
@@ -38,6 +39,25 @@
 - [x] Destruction holds under the strict postulate; the swap survives it
 - [ ] Partial sublation (facts raising the inexistent to degree p) as a graded notion
 - [ ] Events that change the transcendental itself, not only the indexing
+## Milestone 8: The repaired topos claim
+- [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
+- [x] One-point inexistent object is initial up to atoms
+- [ ] Essential surjectivity: every sheaf on T comes from an object (Fourman–Scott completion)
+
+## Milestone 9: Book VII (bodies) (done)
+- [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
+- [x] Efficacious part, organ immanent to its part
+- [x] Counterexamples: formula 8 false; organ depends on choice of envelope
+- [x] Repaired, well-defined notion of "treats a point"
+- [ ] Connect to Book VI's actual points once that formalization lands
+
+## Milestone 9: Book V follow-ups and Book VI, points (done)
+- [x] Partial sublation: degree of sublation; a materialist fact that raises the inexistent to its own degree
+- [x] Recasting the transcendental: pure recasting is never an event; a point turns a fact into a singularity
+- [x] Points = frame homs to Prop; Ex. 1–2, Lemma 1; positivations; Int satisfies A-int1–4 and is the interior of the point topology
+- [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
+- [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
+- [ ] An explicit atonic classical world (complete atomless Boolean algebra, e.g. regular opens of ℝ)
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
@@ -66,3 +86,11 @@
    `BookV.NoDeath` is an event with no death; under the strict postulate
    destruction is a theorem. Even then, the element that dies can be the
    site itself (`BookV.Swap`).
+8. **Book VI: points do not conserve the reverse** (pp. 439–440).
+   `BookVI.Chain3.reverse_not_conserved`.
+9. **Book VI: the proof of A-int3 omits the homomorphism step** (p. 443);
+   `int3_needs_closure` shows the argument fails for non-∩-closed families.
+10. **Book VI: the atonic theorem omits `¬ΣE₀ ≠ µ`** (p. 446); filled.
+11. **Book VI: Badiou's tensed world `P(E)` is not tensed** (Cantor). No
+    finite or classical world is tensed and no world has as many isolates as
+    degrees (p. 422); every infinite complete chain is tensed.

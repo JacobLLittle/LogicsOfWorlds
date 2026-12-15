@@ -55,6 +55,13 @@ proof. Every result reported below compiles that way. The command
 | 14 | In a non-Boolean transcendental the table's last column gives `µ` for facts as well as weak singularities. | p. 395 | Observation |
 | 15 | "Another element … whose value of existence was p ≠ µ" must die after an event (pp. 379, 395) only if the proper inexistent was unique as an element. With two inexistents there is an event with no death at all. | pp. 379, 395 | Real gap; same root as Finding 9; disappears under the strict postulate (§9.1) |
 | 16 | Even with a unique inexistent, the death forced by an event can be the site's own; destruction of anything else needs an extra premise. | pp. 379, 395–396 | Overstatement |
+| 17 | Formula 8 of the theory of the body ("no element of the body other than ε exists maximally") is false; the proof uses antisymmetry of `<` on elements. | pp. 486–487 | Real error; same root as Finding 1 |
+| 18 | Whether a body "treats a point" (has an organ) depends on which of several envelopes is chosen, so the organ/inorganic distinction is not well defined. Repaired by comparing atoms. | pp. 488–490 | Real gap in a key definition; same root |
+| 19 | "Id(x, ε) ≤ Eε" is credited to P.2; it is P.1. | p. 484 | Typo-level |
+| 20 | Points are said to "conserve the reverse". They do not, in any non-classical transcendental; the conclusion drawn from it (points send `M` to 1) is true for another reason. | pp. 439–440 | False remark, harmless |
+| 21 | The verification of the interior axiom A-int3 never uses the homomorphism property, which is the only thing that makes it true. | p. 443 | Proof gap; theorem true |
+| 22 | The atonic-world theorem never checks that its candidate isolate differs from `µ`. | p. 446 | Small omission; filled |
+| 23 | No transcendental has as many isolates as degrees, and no finite or classical one has as many points as degrees, so Badiou's example of a tensed world, `P(E)`, is not tensed (Cantor). Every infinite complete chain, e.g. `[0, 1]`, is tensed. | pp. 422, 446–447 | Real error in the example and in the p. 422 description |
 
 Findings 1, 4, 6, 9, 11 and 15 share one root. Badiou repeatedly treats two
 elements that prescribe the same atom as if they were the same element. He
@@ -533,6 +540,30 @@ expected statement, that the category is equivalent to sheaves on `T`, is
 the classical Fourman–Scott theorem. Badiou's conclusion is right in spirit
 but false for the category he actually defines.
 
+### 8.1 The repaired claim
+
+`Repair.lean` proves how much of the claim survives once two relations are
+identified whenever they agree up to atoms (`Relation.Equiv`).
+
+- Every relation induces a morphism between the sheaves of atoms of Section
+  6, preserving extent and localization (`toAtomMap`). This needs the fact
+  that relations respect "prescribes the same atom", which follows from
+  P.8 (`atom_congr`).
+- **Full:** every such morphism of sheaves comes from a relation
+  (`AtomMap.toRelation`).
+- **Faithful up to atoms:** the two constructions are inverse to each other
+  up to equivalence (`toRelation_toAtomMap`, `toAtomMap_toRelation`).
+- **Functorial:** composition of relations goes to composition of sheaf
+  morphisms (`toAtomMap_comp`).
+- **Initial object restored:** up to equivalence there is exactly one
+  relation from the one-point inexistent object to any object
+  (`point_initial_up_to_atoms`).
+
+So Badiou's category, taken up to atoms, embeds fully and faithfully into
+sheaves on `T`. The one missing piece for "equivalent to `Sh(T)`" is
+essential surjectivity: every sheaf on `T` should arise from some object.
+That is the Fourman–Scott completion theorem, and it is the next target.
+
 ---
 
 ## 9. Interpretive choices and how much depends on them
@@ -843,14 +874,288 @@ and the necessity of destruction. The last of these depends on the
 uniqueness of the proper inexistent, which fails, and even when it holds the
 destruction may be nothing more than the vanishing of the site.
 
+
+### 10.6 Follow-up: partial sublation
+
+In the before/after reading, the sublation equation compares the site's
+existence at the flash with the inexistent's existence afterwards. Nothing
+forces the inexistent to jump all the way from `µ` to `M`, so
+`BookV/Graded.lean` measures how far it rises. The **degree of sublation**
+of a change is `E_after(Ø)`.
+
+- `sublationValue_of_singularity`: for a singularity, the value
+  `EA ⇒ EØA` *is* the degree of sublation. Events are the singularities of
+  maximal degree (`isEvent_iff_degree`), and Badiou's weak/strong split is a
+  coarsening of a scale.
+- `partialSublation_iff`: a change satisfies the sublation equation and
+  raises the inexistent to degree `d` exactly when `d` is at least the
+  existence of the site. The value only grows as the inexistent rises and
+  only shrinks as the site grows more intense (`sublationValue_mono`,
+  `sublationValue_anti`).
+- `PartialExample`: over the four-degree Boolean transcendental `P({0, 1})`,
+  a site that exists to the intermediate degree `p = {1}` (a *fact* in
+  Badiou's sense) raises the inexistent to exactly `p`. Both indexings obey
+  the postulate of materialism, and the inexistent was unique. So the
+  partial sublation of a fact is consistent with everything else Badiou
+  requires. He excludes it only by stipulating that a fact "behaves like a
+  modification" (p. 393).
+
+This suggests a finer typology than the four-row table: changes graded by
+the pair (intensity of the site, height to which the inexistent rises), with
+the event as the corner (`M`, `M`).
+
+### 10.7 Follow-up: changing the transcendental itself
+
+Section 5 of Badiou's formal exposition is titled "Destruction and recasting
+of the transcendental" (p. 394), and the conceptual exposition ends with the
+Internationale's "The earth shall rise on new foundations" (p. 380). So far
+the transcendental `T` was held fixed. `BookV/Recast.lean` lets it change.
+A **recasting** is a map `f : T → T'` that conserves conjunction and
+envelope, exactly the kind of map that Book VI uses to define points
+(Section 11). A change with recasting has the old indexing on `T`, a new
+indexing on `T'`, and `f`; the sublation equation becomes
+`f(EA) ⇒ E'Ø = M`.
+
+- The results of Section 10.4 carry over unchanged: an event with recasting
+  absolutizes the inexistent (`Recast.IsEvent.absolutizes`), and with a
+  unique inexistent and a materialist new indexing some element dies
+  (`Recast.IsEvent.destruction`). The fixed-transcendental case is the
+  identity recasting (`ofChange`).
+- **A pure recasting is never an event** (`pure_not_event`). If the new
+  indexing is simply the old one carried along `f`, the inexistent stays at
+  `f(µ) = µ`. Changing the "base" of the world is not enough: an event
+  needs the object to be *re-indexed*.
+- **A point can turn a fact into a singularity** (`point_singularity`).
+  Recasting along a point `T → {0, 1}` of Book VI that gives the site's
+  degree the value 1 makes the site exist maximally. But by the previous
+  item, the recast change is still not an event (`point_not_event`).
+
+This last pair of results connects Books V and VI. Badiou calls a point a
+"deciding", the "filtering of the infinite through the Two" (p. 437). The
+formalism says that a decision can raise a fact to a singularity, but it
+cannot on its own make an event: the inexistent rises only if the object is
+re-indexed.
+
 ---
 
-## 11. Next steps
+## 11. Points (Book VI)
+
+### 11.1 What Badiou means
+
+A world's transcendental is a field of nuances: degrees of intensity, more
+or less identical, more or less existent. A **point** is the moment when
+that field is forced into a yes-or-no:
+
+> "a point is the crystallization of the infinite in the figure—which
+> Kierkegaard called 'the Alternative'—of the 'either/or', what can also be
+> called a choice or a decision." (p. 400)
+
+> "Deciding always means filtering the infinite through the Two." (p. 437)
+
+Formally, the Two is `T0 = {0, 1}`, which Badiou calls the transcendental
+of ontology. A point must respect the structure of the world it decides, so
+it conserves conjunction `∩` and envelope `Σ`, and it must actually divide
+the world, so it takes both values:
+
+> "We call 'point' of T a surjective homomorphism of T on T0. Or: a point of
+> T is a surjective ∩-Σ function of T on {0, 1} considered as a
+> transcendental." (p. 438)
+
+He then makes three claims.
+
+1. **Points form a space.** For each degree `p`, its *positivation* `Pp` is
+   the set of points that send `p` to 1. The interior of a set of points `A`
+   is the union of the positivations it contains,
+   `Int(A) = ∪{Pp | Pp ⊆ A}`, and this satisfies the four axioms of an
+   interior, so "the logic of appearing is topological" (p. 441).
+2. **Atonic worlds.** A world is *atonic* if its transcendental has no
+   points: "Without a point there's no truth, nothing but objects, nothing
+   but bodies and languages" (p. 420), which he associates with democratic
+   materialism. The formal theorem (p. 444–446) is that a classical
+   (Boolean) transcendental with a point has an *isolate*, a degree with
+   nothing between it and `µ`. So a classical world without isolates is
+   atonic.
+3. **Tensed worlds.** At the other extreme, "it is equally possible for a
+   transcendental to have as many [isolates] as it has degrees. Such is the
+   disposition of tensed worlds" (p. 422); formally, "a tensed world is a
+   world which has as many points as there are degrees in its
+   transcendental" (p. 446). His example is the power set `P(E)`, of which he
+   says "we thus have as many points as there are elements of E" (p. 447).
+
+### 11.2 What we proved
+
+`BookVI/Points.lean` takes Lean's `Prop` as `{0, 1}`, with `∧` as
+conjunction and `∃` as envelope.
+
+- `Point`: Badiou's definition, literally. `equivFrameHom` shows his points
+  are exactly the frame homomorphisms `T → Prop`, the standard points of `T`
+  regarded as a locale; surjectivity turns out to be automatic for those.
+- Exercises 1 and 2 (p. 439): points conserve order (`Point.mono`), send `µ`
+  to 0 (`Point.not_bot`, which needs only the envelope, since `µ = Σ∅`), and
+  send `M` to 1 (`Point.top`, which needs surjectivity).
+- Lemma 1 (p. 444): `φ(p) = 1` implies `φ(¬p) = 0` (`Point.not_compl`).
+- The four interior axioms for `Int` (`int1`–`int4`), and the stronger fact
+  that `Int` is the interior operator of the topology whose open sets are
+  exactly the positivations (`interior_eq_Int`). This is the topology
+  Mathlib puts on the points of a locale.
+- The atonic-world theorem, following Badiou's own route through his
+  Lemmas 2, 3 and 4 (`lemma2`, `lemma3`, `lemma4`, `isolate_of_point`,
+  `atonic_of_no_isolate`).
+- The converse, in *every* transcendental, not just classical ones: an
+  isolate `i` gives the point "`p` is above `i`" (`ofIsolate`). In a
+  classical transcendental, points and isolates correspond exactly
+  (`ofIsolate_zeroEnv`).
+
+### 11.3 Finding 20: points do not conserve the reverse
+
+After Exercise 2, Badiou adds: "by conserving the envelope, the
+conjunction and the minimum, a surjective homomorphism conserves the
+reverse. Now, M is equal, by definition, to ¬µ. Therefore, a surjective
+homomorphism conserves the maximum" (pp. 439–440). The conclusion is
+correct, but the premise is false. In the three-degree chain
+`µ < m < M`, the point "is the degree maximal?" sends `m` to 0. So
+`¬φ(m) = 1`, while `φ(¬m) = φ(µ) = 0` (`Chain3.reverse_not_conserved`).
+Homomorphisms of frames conserve the reverse only in special cases, for
+example between Boolean algebras. Nothing later depends on the false
+remark, and Lemma 1 uses only the direction that is true.
+
+### 11.4 Finding 21: the proof of A-int3 skips its only real step
+
+Badiou verifies `Int(A ∩ B) = Int(A) ∩ Int(B)` with: "the positivations
+`Pp`, which are parts of both A and B, are those `Pp` that belong both to
+the interior of A and the interior of B … It immediately follows" (p. 443).
+That is not enough. A point `x` in `Int(A) ∩ Int(B)` lies in some `Pp ⊆ A`
+and some `Pq ⊆ B`, but neither need lie inside `A ∩ B`. One needs a third
+positivation, `P(p ∩ q) = Pp ∩ Pq`, which exists *because* points conserve
+conjunction (`pos_inf`). `int3_needs_closure` shows that the same argument
+run on an arbitrary family of sets fails: with the family
+`{{0, 1}, {1, 2}}`, the left side is empty and the right side is `{1}`. So
+the homomorphism property, which is the whole content of the theorem, is
+never used in Badiou's verification. The theorem is true.
+
+### 11.5 Finding 22: a missing step in the atonic theorem
+
+Badiou's candidate isolate is `¬ΣE₀`, the reverse of the envelope of the
+degrees sent to 0. He shows that nothing lies strictly between `µ` and
+`¬ΣE₀`, by Lemmas 2–4. But an isolate must also differ from `µ`, and he
+never checks this. It holds: `φ(ΣE₀) = 0` while `φ(M) = 1`, so
+`ΣE₀ ≠ M` and `¬ΣE₀ ≠ µ` (`Point.zeroEnv_ne_top`). This is a small
+omission, now filled in `isolate_of_point`.
+
+### 11.6 Finding 23: Badiou's tensed world is not tensed
+
+`BookVI/Points.lean` and `BookVI/Tensed.lean` settle which transcendentals
+are tensed.
+
+- **No transcendental has as many isolates as degrees**
+  (`card_isolates_lt`). Distinct sets of isolates have distinct envelopes,
+  by distributivity, so `κ` isolates force at least `2^κ` degrees, and by
+  Cantor's theorem `κ < 2^κ`. So the sentence on p. 422 describes something
+  that cannot exist.
+- **No finite transcendental is tensed** (`not_tensed_of_finite`). A point
+  is determined by `ΣE₀`, which is never `M`, so there are fewer points than
+  degrees.
+- **No classical transcendental is tensed** (`not_tensed_classical`).
+  Points correspond to isolates, and there are fewer isolates than degrees.
+  In particular **Badiou's example `P(E)` is not tensed**
+  (`powerset_not_tensed`). It has exactly as many points as `E` has
+  elements, as he says (`powerset_points_injective`), but `P(E)` has more
+  degrees than `E` has elements. That is Cantor's theorem, which Badiou
+  knows well (it underlies the "errant excess" of *Being and Event*).
+- **But tensed worlds do exist, in abundance**: every infinite complete
+  chain of degrees is tensed (`tensed_of_infinite_chain`). For each degree
+  `a < M`, "is the intensity strictly above `a`?" is a point, and distinct
+  thresholds give distinct points. The real interval `[0, 1]`, the most
+  natural scale of intensities, is tensed.
+
+So the concept is sound but the example is wrong, and the right examples are
+the opposite of what Badiou proposes: tensed worlds are infinite and
+non-classical. The classical worlds that Badiou associates with tension are
+never tensed, and classical worlds without isolates are atonic. In a
+classical world, decision is at best as rare as the isolates.
+
+---
+
+## 12. Bodies and organs (Book VII)
+
+### 12.1 What Badiou means
+
+Book VII asks what it takes for an event to have lasting consequences. After
+an event, the site's former proper inexistent `ε` exists maximally,
+`Eε = M`. An element `x` *incorporates itself into the evental present* when
+it is as identical to `ε` as its own existence allows:
+
+> "We will therefore say that an x incorporates itself into the evental
+> present if and only if Id(x, ε) = Ex." (p. 484)
+
+The *body* `C_ε` is the set of incorporated elements (p. 485). A body
+*treats a point* (a binary decision, from Book VI) when the part of the body
+that affirms the point, other than `ε` itself, has its own envelope distinct
+from `ε`. That envelope is the *organ* (p. 488). This is the formal core of
+Badiou's account of how a truth gets built: through a body with organs
+adequate to particular decisions.
+
+### 12.2 What we proved
+
+`Body.lean` treats a point through the only two properties Book VII uses:
+it is monotone and sends `M` to 1 (Book VI is formalized separately).
+
+- Incorporation is `x < ε` (`incorporated_iff_le`, formula 3, p. 487).
+- Body elements are pairwise compatible (`body_compat`, via P.5).
+- `ε ∈ C_ε`, and `ε` is the envelope of the body (`self_mem_body`,
+  `self_isEnvelope_body`, formulas 6–7).
+- `ε` affirms every point (`self_affirms`).
+- The envelope of the efficacious part lies in the body
+  (`envelope_mem_body`), affirms the point when the part is nonempty
+  (`envelope_affirms`), and if distinct from `ε` belongs to the efficacious
+  part (`organ_mem_efficacious`). This is Badiou's "every organ is immanent
+  to its own region of efficacy" (p. 489), and it is correct.
+
+### 12.3 Finding 17: formula 8 is false
+
+Badiou's eighth formula says that an element of the body other than `ε`
+cannot exist maximally (p. 487). His proof derives `x < ε` and `ε < x`, then
+concludes `x = ε` "by dint of anti-symmetry" (p. 486). But `<` is
+antisymmetric only up to prescribing the same atom (Finding 6), which Badiou
+himself warned about on p. 258.
+
+`BodyCounterexample.formula8_false` uses the same three-element object as
+Finding 1: two elements `0` and `1` that exist maximally and appear
+absolutely identical, plus an inexistent. With `ε = 0`, the element `1` is
+in the body, differs from `ε`, and exists maximally. The true statement is
+`body_max_atom`: such an element prescribes the same atom as `ε`.
+
+### 12.4 Finding 18: "organ" is not well defined
+
+The envelope of the efficacious part is only unique up to atoms. In the same
+example with the identity point, both `0 = ε` and `1 ≠ ε` are envelopes of
+the efficacious part `{1}` (`organ_ill_defined`). By Badiou's definition,
+the body has an organ and treats the point if we pick `1`, and is
+"inorganic" if we pick `0`. Since his whole classification of worlds (atonic,
+stable, inconsequential, inactive, inorganic, p. 491) rests on this
+distinction, the gap matters.
+
+**Repair.** Say the body treats the point when some envelope of the
+efficacious part prescribes an atom different from `ε`'s (`TreatsPoint`).
+Envelopes always prescribe the same atom (`envelope_atom_unique`), so
+"some" and "every" agree (`treatsPoint_iff_forall`), and the notion is well
+defined. In the example, the repaired verdict is that the point is *not*
+treated: the would-be organ `1` is indistinguishable from `ε` in
+appearing, which matches Badiou's own idea that an organ must have "the
+wherewithal to realize its own synthesis" (p. 488).
+
+### 12.5 Finding 19
+
+On p. 484 the inequality `Id(x, ε) ≤ Eε` is credited to P.2. It is P.1.
+
+---
+
+## 13. Next steps
 
 1. **Formalize the remaining alternative readings** in the table above
    (the strict postulate is done; see §9.1).
-2. **Prove the repaired topos claim.** Quotient by same atom and prove that
-   the resulting category is equivalent to sheaves on `T`, using Mathlib's
+2. **Finish the repaired topos claim.** Full faithfulness is done (§8.1).
+   What remains is essential surjectivity, ideally stated with Mathlib's
    `CategoryTheory.Sites`.
 3. **Split the postulate.** Veilahti argues the postulate bundles two
    assumptions. Test which results need which half.
@@ -902,3 +1207,16 @@ destruction may be nothing more than the vanishing of the site.
 | Event without death (counterexample) | — | `BookV.NoDeath.no_death` |
 | Only the site dies (example) | — | `BookV.Swap.only_site_dies` |
 | Destruction under the strict postulate | 395 | `IsEvent.destruction_of_strict` |
+| Repaired topos claim | — | `toAtomMap`, `AtomMap.toRelation`, `point_initial_up_to_atoms` |
+| Body, incorporation, organ | 483–491 | `body`, `self_isEnvelope_body`, `organ_mem_efficacious`, `TreatsPoint` |
+| Formula 8 and organ counterexamples | 486–488 | `BodyCounterexample.formula8_false`, `organ_ill_defined` |
+| Partial sublation | — | `Change.PartialSublation`, `partialSublation_iff`, `PartialExample` |
+| Recasting the transcendental | 394 | `Recast`, `pure_not_event`, `point_singularity` |
+| Point | 438 | `BookVI.Point`, `equivFrameHom` |
+| Ex. 1–2, Lemma 1 | 439, 444 | `Point.mono`, `Point.not_bot`, `Point.top`, `Point.not_compl` |
+| Reverse not conserved | 439–440 | `Chain3.reverse_not_conserved` |
+| Positivation, interior, A-int1–4 | 441–443 | `pos`, `Int`, `int1`–`int4`, `interior_eq_Int` |
+| A-int3 needs closure | 443 | `int3_needs_closure` |
+| Isolate; Lemmas 2–4; atonic theorem | 444–446 | `IsIsolate`, `lemma2`–`lemma4`, `isolate_of_point`, `atonic_of_no_isolate` |
+| Isolate gives a point | 447 | `ofIsolate`, `ofIsolate_zeroEnv` |
+| Tensed worlds | 422, 446–447 | `card_isolates_lt`, `not_tensed_of_finite`, `powerset_not_tensed`, `tensed_of_infinite_chain` |
