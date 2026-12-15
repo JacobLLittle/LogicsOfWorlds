@@ -198,7 +198,7 @@ exposition" `A* = {∅} ∪ {{x} | x ∈ A}`.
 - **The transcendental is fixed across an event.** Badiou's formulas compare
   `EØA = µ` and `EØA = M` in one `T`, so this matches his usage, and
   `Recast.lean` treats the alternative.
-- **Book I** was not audited. Its formalization is still on its own branch.
+- **Book I** was merged into main while this audit ran, and is not covered here.
 
 ## 7. Suggested changes to the paper
 
