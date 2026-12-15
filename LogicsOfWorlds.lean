@@ -32,3 +32,4 @@ import LogicsOfWorlds.Inaccessible
 import LogicsOfWorlds.ToposPoints
 import LogicsOfWorlds.TruthValues
 import LogicsOfWorlds.WorldLogic
+import LogicsOfWorlds.WorldQuantifiers
