@@ -42,8 +42,9 @@ then it is exactly Book V's existential absolutization of an inexistent.
   lower and upper bound readings above.
 
 The political trace needs the theory of cardinal excess from *Being and
-Event* (the state of a situation exceeds it by an undetermined amount), which
-this project does not formalize; see the notes.
+Event* (the state of a situation exceeds it by an undetermined amount). It is
+read with forcing in `BookI/PoliticalTrace.lean`, where `ε ⇒ φ` turns out to be
+the forcing relation `ε ⊩ φ`.
 -/
 
 namespace LogicsOfWorlds

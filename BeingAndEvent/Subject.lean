@@ -226,7 +226,7 @@ theorem forceable_not_forced_iff [Countable M] {n : ℕ} (φ : L_ZFC.BoundedForm
 
 /-! #### The printed third case fails -/
 
-/-- Badiou's principle d (p. 364), "the principle of choice": every condition
+/-- Badiou's principle d (p. 365), "the principle of choice": every condition
 is dominated by two incompatible conditions. -/
 def ChoicePrincipleM : Prop :=
   ∀ p : M, p ∈ₘ ℙ.P → ∃ q r : M, ple ℙ q p ∧ ple ℙ r p ∧ ¬ compat ℙ q r

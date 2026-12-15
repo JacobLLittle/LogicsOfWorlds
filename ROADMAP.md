@@ -70,8 +70,8 @@
 - [x] Greater Logic semantics: trace, body, present as predicate; negation of the trace (`BookI/Semantics.lean`)
 - [x] Present as the set of treated points; treatment depends only on `T` and the point (`BookI/Present.lean`)
 - [x] Traces of art, science and love as passages between indexings (`BookI/Traces.lean`)
-- [ ] Resurrection (needs truths as generic subsets and maps between worlds)
-- [ ] Political trace (errancy of the state's excess; needs forcing)
+- [x] Resurrection: translations of worlds carry points; criterion, the p. 66 counterexample, the occultation cycle (`BookI/Resurrection.lean`)
+- [x] Political trace: `⇒` on the world of conditions is the forcing relation; errancy, Cohen, Cantor and König, the atonic shadow (`BookI/PoliticalTrace.lean`)
 - [ ] Re-test the present under Veilahti's split of the postulate
 
 ## Milestone 11: The five conditions for a truth and "What is it to live?" (done)
@@ -500,3 +500,66 @@
     cardinal claims (Scott, Rowbottom, Ramsey) are correct and rest on the
     literature. Not done: GCH in `L` for every `ω_α`, absoluteness of the level
     function, `Con(ZF) → Con(ZFC)`. Note `paper/notes/constructible.md`.
+49. **Logics of Worlds' `⇒` is Badiou's forcing, and the forcing world is a world in
+    the book's own sense** (the trace formula `ε ⇒ {St (A) = α}`, p. 72). Reading
+    the trace as a condition of a forcing poset and a degree as a set of conditions
+    closed under weakening, the dependence of p. 171 is Kunen's forcing relation:
+    `(↓ε ⇨ value φ) = M ↔ ε ⊩ φ` (`trace_imp_eq_top_iff`), the reverse is
+    forcing negation (`value_not`), "for all" is the meet over the names
+    (`value_all`), and the names form an object of the world (`namesAppearing`)
+    all of whose degrees of existence are maximal, so the quantifier clause of
+    p. 181 that fails in general (Finding 40) is harmless there. Points of the
+    world (p. 439) are filters; the generic ones decide sentences as the
+    extension does (`filterPoint_value`). Every value is a regular degree
+    (`value_isRegular`), so statements live in the Cohen algebra of
+    `BookVI/Atonic.lean`, which under Badiou's principle of choice has no point
+    (`regular_world_atonic`): a truth is a point of the world of conditions,
+    never of the world of statements (`generic_point_not_a_statement_point`).
+    A single trace is never generic (`principal_filter_not_generic`), against
+    the dictionary's "set of the consequences of the evental trace" (p. 586)
+    read literally. The identification is a reading: Logics of Worlds never
+    says forcing (classical Kripke–Joyal and Fourman–Scott semantics). Note
+    `paper/notes/book1-resurrection-and-political-trace.md`.
+50. **The event does not fix the measure; the choice of conditions does** (p. 72,
+    "The event fixes it"). In Cohen's world the empty condition already forces
+    `¬CH` (`cohen_value_not_CH`, `cohenAt_value_not_CH`) and `CH` has the minimal
+    value (`cohen_value_CH`), so `ε ⇒ ¬CH` is maximal for every trace `ε`
+    (`cohen_trace_fixes_measure`) and every generic point affirms it
+    (`cohen_point_fixes_measure`). Errancy is between choices of conditions over
+    one situation (`forcing_notions_differ`); within a world a statement is
+    errant iff both it and its negation are forceable (`errant_iff`, the
+    "aleatory" case of p. 414). A trace can decide a measure only over a poset
+    built for it (a sum of incompatible branches, not formalized).
+51. **"Errant or without measure" needs an infinite presentation and is not
+    arbitrary** (pp. 69, 70, 357, 549). For finite `A` the measure is `2ⁿ`
+    (`finite_measure`); in general the state exceeds the presentation
+    (`state_exceeds`, Cantor) and has cofinality above it (`measure_cofinality`,
+    König), so for countable `A` it is never `ℵ_ω` (`measure_ne_aleph_omega`).
+    "More or less arbitrary cardinality" (p. 549) is true only with the "more
+    or less"; "without measure" is true as "unbounded" (Cohen for every
+    cardinal, Finding 46).
+52. **Resurrection: eternity is cheap and reincorporation is decided by the new
+    logic alone** (pp. 65 to 67). Taking a change of world to be a frame
+    homomorphism `g : T₂ → T₁` and carrying points by composition, every point
+    goes along every translation and carrying composes (`carry`, `carry_comp`):
+    "every truth is eternal" and "a circulation of the present" hold, trivially.
+    The old point is resurrected iff its non-maximal affirmed degrees have a
+    largest element, a coatom of the new transcendental
+    (`resurrects_iff_coatom`); two new events over one transcendental
+    reincorporate exactly the same fragments (`reincorporates_indep`): the new
+    event, trace and body that p. 65 requires do not decide what returns. The
+    translations are my modeling choice, the book has none.
+53. **A change of transcendental suspends a truth with no act, against p. 66**
+    ("That which suspends the consequences of a truth cannot simply amount to a
+    change in the rules of appearing"). The two-place world has a treatable
+    point; carried into a three-place world it is a point no body can treat,
+    since that world has three coatoms (`no_resurrection_into_three_places`),
+    and in any world without a truth nothing is resurrected
+    (`no_resurrection_of_truthless`). The same point is treatable, untreatable,
+    treatable again along two translations (`occultation_and_return`,
+    `occultation_and_return_treats`). "Every faithful subject can reincorporate
+    the fragment" (p. 66) is true exactly for receiving worlds that admit a truth.
+    Observation: a generic part is never named in its situation
+    (`generic_not_named`), against occultation by a transcendent Body (pp. 59 to
+    60). Acts of denial and occultation have no semantics in the library, so
+    whether an act is also needed is untested.
