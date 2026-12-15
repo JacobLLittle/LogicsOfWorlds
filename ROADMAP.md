@@ -82,6 +82,20 @@
 - [x] Living elements (Conclusion): life depends only on degree of existence under the postulate
 - [ ] Characterize treatable points for an arbitrary frame
 
+## Milestone 12: Being and Event, the mathematics (done)
+- [x] Void unique and universally included; no set of all sets; separation needs a given multiple (`BeingAndEvent/Void.lean`)
+- [x] Normal, singular, excrescent; theorem of the point of excess (separation only); Cantor for the state (`Excess.lean`)
+- [x] Natural multiples = ordinals; homogeneity, connectedness, minimality; "Nature does not exist" (`Nature.lean`)
+- [x] Infinity as a second existential seal: hereditarily finite sets satisfy every constructive Idea, contain no limit ordinal (`Infinity.lean`)
+- [x] Evental sites, historical situations, foundation; no sites in nature; the event `e = X ∪ {e}` is forbidden (`Site.lean`)
+- [x] Easton constraints: Cantor, monotonicity, König; `2^ℵ₀ ≠ ℵ_ω`; `ℵ_(ω₁)` passes all of them (`Excess.lean`)
+- [x] Conditions, correct parts, dominations, generic parts; the generic is not in S; existence for denumerable S (`Generic.lean`)
+- [x] Badiou's 0/1 series: every example on p. 371 checked; the generic determines a new real (`Series.lean`)
+- [x] Names, referents, canonical names, the name of the indiscernible (`Names.lean`)
+- [ ] Forcing relation and truth lemma (Meditations 35–36) over a countable transitive model
+- [ ] Cohen: `2^ℵ₀ > ℵ₁` in a generic extension (Meditation 36)
+- [ ] Constructible universe and Gödel's `L` (Meditations 27–29)
+
 ## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
 - [x] Every core definition compared with the text; counterexamples satisfy the full axioms
 - [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
@@ -183,3 +197,23 @@
     tactic `A ↦ A*` adds one inexistent, which is an isomorphism in the topos
     (`IndexedSet.kroneckerIso`), though only `A*` is materialist. So being
     materialist is not invariant under isomorphism of the topos.
+25. **Being and Event: void-foundation does not characterize ordinals** (p.
+    189). `{∅, 2}` is founded by the void alone at every depth and is not an
+    ordinal (`BeingAndEvent.voidFoundedNonNatural_spec`). The p. 175
+    definition of a site also admits `∅`, which would make every ordinal
+    historical; Badiou repairs this on p. 189, and with the repair "nature has
+    no sites" is proved (`not_historical_of_natural`).
+26. **Being and Event: Badiou's statement of Easton is too narrow** (pp.
+    279–280). He requires `|p(λ)|` to be a successor; the real constraint is
+    König's `cf(2^λ) > λ`. `ℵ_(ω₁)` is a limit cardinal that passes every ZFC
+    constraint (`aleph_omega_one_not_succ`, `aleph_omega_one_meets_koenig`),
+    so the errancy of the state is wider than he says. `2^ℵ₀ ≠ ℵ_ω` is proved.
+27. **Being and Event: "∅ belongs to every correct set" is false for the
+    empty correct part** (p. 366); true for non-empty ones and so for generic
+    parts (`isCorrect_empty`, `IsCorrect.bot_mem`, `IsGeneric.nonempty`).
+28. **Being and Event: the point of excess does not use foundation** (pp.
+    84–85). Badiou's Russell-style proof needs only separation, so the excess
+    of the state over the situation holds even where self-belonging events
+    exist; under foundation the excess is just `α ∉ α`
+    (`point_of_excess`, `russellPart_eq_self`). The indiscernibility theorem
+    of Meditations 33–34 is verified exactly as stated (`exists_indiscernible`).
