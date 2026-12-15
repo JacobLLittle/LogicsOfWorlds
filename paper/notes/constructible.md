@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 24.1 (Findings 54–55), with rows in Section 28 and Appendix A (2026-12-15).*
+
 # The constructible universe: Meditations 27 to 29 and Appendix 4 (pp. 281 to 314, 453 to 455)
 
 *Note for the paper (not yet folded in). Lean files: `BeingAndEvent/Constructible.lean` and
