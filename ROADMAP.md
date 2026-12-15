@@ -107,6 +107,7 @@
 - [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)
 - [x] Book VI points = points of the topos `Sh(T)`; enough points = Mathlib `HasEnoughPoints`; atonic worlds are toposes without points (`ToposPoints.lean`)
 - [x] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`; global truth values = `T`; "and" = conjunction; identity of truth values = mutual dependence (`TruthValues.lean`)
+- [x] The connectives of a world's topos are Badiou's operations: "or" = union, "implies" = dependence, "not" = reverse; classical worlds = Boolean toposes (`WorldLogic.lean`)
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
 ## Findings so far
@@ -235,3 +236,12 @@
     with `Id = p ∩ p' ∩ (q ⇒ q') ∩ (q' ⇒ q)` (`transcendentalSheaf_Id`); the
     bare `(T, ⇔)` is not an object, since nothing in it inexists
     (`dependenceAppearing_not_materialist`).
+31. **The connectives of a world are Badiou's transcendental operations**
+    (pp. 175–178). The subobjects of any object are ordered exactly like their
+    truth maps (`subobjectOrderIso`), so intersection, union, implication and
+    negation of subobjects have as truth values the conjunction, union,
+    dependence and reverse (`connectives_val`); implication and negation are
+    taken inside the region where the element exists. At an inexistent every
+    statement and its negation have value `µ` (`chiMap_val_of_bot`), and
+    excluded middle holds for all subobjects exactly when `T` is classical:
+    classical worlds are the Boolean toposes (`excludedMiddle_iff`).
