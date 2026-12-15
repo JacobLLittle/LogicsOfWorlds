@@ -118,7 +118,6 @@
     discrete (`classical_Int_eq`), so the distinction between "being in" and
     "being an element of" (p. 441) collapses in every classical world (it
     survives in the intuitionistic tree world, `Tree.not_discrete`).
-    "being an element of" (p. 441) collapses in every classical world.
 14. **Book I: the present as a predicate is existence** (p. 453). Since
    `Eε = M`, "`π = ε → ( )`" gives `π(x) = Ex` for every `x`
    (`BookI.presentDeg_eq_E`).
