@@ -35,6 +35,7 @@
 - [x] Every line of the Table of the forms of change (p. 395); no strong singularity in one indexing
 - [x] Event as a passage between two indexings: absolutization of the inexistent, destruction theorem
 - [x] Counterexamples: an event with no death; an event where only the site dies
+- [x] Destruction holds under the strict postulate; the swap survives it
 - [ ] Partial sublation (facts raising the inexistent to degree p) as a graded notion
 - [ ] Events that change the transcendental itself, not only the indexing
 
@@ -58,3 +59,10 @@
    Consequently P.7's envelope is unique only up to that equivalence.
 5. **Only P.7 uses the postulate** in Book III §3 (plus the remark that
    localizations are real). Everything else holds for arbitrary T-sets.
+6. **Book V: no strong singularity inside one indexing** (pp. 393–395).
+   Every singularity satisfies the law that defines a *weak* one; an event
+   needs a before/after pair of indexings (`BookV/Event.lean`).
+7. **Book V: destruction needs a unique inexistent** (pp. 379, 395).
+   `BookV.NoDeath` is an event with no death; under the strict postulate
+   destruction is a theorem. Even then, the element that dies can be the
+   site itself (`BookV.Swap`).

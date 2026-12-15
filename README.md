@@ -18,6 +18,8 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/Sheaf.lean` | Repair of the scholium: atoms form a sheaf on T; the postulate = every section comes from an element |
 | `LogicsOfWorlds/Relation.lean` | Book IV relations, P.8–P.10, the inexistent, universal exposure (second thesis of materialism) |
 | `LogicsOfWorlds/Worlds.lean` | Book IV ontology of worlds; counterexample to "inaccessible closure" |
+| `LogicsOfWorlds/Topos.lean` | "A world is a Grothendieck topos": his category has no initial object |
+| `LogicsOfWorlds/Strict.lean` | The literal (unique-element) reading of the postulate, and which findings it removes |
 | `LogicsOfWorlds/BookV/Site.lean` | Book V ontology of the site: no `A ∈ A` in ZF |
 | `LogicsOfWorlds/BookV/Change.lean` | Book V logic of change: consequence, real affection, fact, singularity, the table of the forms of change |
 | `LogicsOfWorlds/BookV/Event.lean` | Book V event as a passage between two indexings; destruction theorem and counterexamples |

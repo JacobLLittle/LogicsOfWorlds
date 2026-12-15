@@ -1,4 +1,5 @@
 import LogicsOfWorlds.BookV.Change
+import LogicsOfWorlds.Strict
 
 /-!
 # Book V: the event as a passage between two indexings (LoW pp. 376–396)
@@ -132,6 +133,17 @@ theorem IsEvent.destruction [Nontrivial T] {C : Change T A} (h : C.IsEvent)
   obtain ⟨δ, hne, hδ, hId⟩ := h.exists_new_inexistent hM
   exact ⟨δ, ⟨fun h0 => hne (huniq δ h0), hδ⟩, hId⟩
 
+/-- Under the **strict postulate** (`Strict.lean`: every atom is prescribed by
+exactly one element) for the world before the event, the inexistent is
+unique as an element, and destruction follows. So the destruction claim of
+p. 395 holds on the strict reading of the postulate and fails on the
+existence reading (`NoDeath`). -/
+theorem IsEvent.destruction_of_strict [Nontrivial T] {C : Change T A} (h : C.IsEvent)
+    (hS : C.before.StrictMaterialist) (hM : C.after.Materialist) :
+    ∃ δ, C.Dies δ ∧ ∀ x, C.after.Id δ x = ⊥ := by
+  obtain ⟨z, -, huniq⟩ := C.before.strict_inexistent_unique hS
+  exact h.destruction hM fun x hx => (huniq x hx).trans (huniq C.inex C.inex_before).symm
+
 /-- The same, phrased as Badiou's moral: an event is not a pure enrichment of
 appearing. Some element loses existence. -/
 theorem IsEvent.not_enrichment [Nontrivial T] {C : Change T A} (h : C.IsEvent)
@@ -193,6 +205,21 @@ theorem materialist (P : A → Prop) (z : A) (hz : ¬ P z) : (obj P).Materialist
   · simp only [not_exists] at h
     refine ⟨z, funext fun y => propext ⟨fun hy => absurd hy (h y), fun ⟨_, hPz⟩ => absurd hPz hz⟩⟩
 
+/-- A discrete object with exactly one inexistent obeys the strict postulate. -/
+theorem strict (P : A → Prop) (z : A) (hz : ¬ P z) (huniq : ∀ y, ¬ P y → y = z) :
+    (obj P).StrictMaterialist := by
+  intro α hα
+  obtain ⟨a, ha⟩ := materialist P z hz α hα
+  refine ⟨a, ha, fun b hb => ?_⟩
+  have hab : (obj P).atomOf b = (obj P).atomOf a := hb.symm.trans ha
+  by_cases hPa : P a
+  · have h' : (obj P).atomOf b a := by rw [hab]; exact ⟨rfl, hPa⟩
+    exact h'.1
+  · have hPb : ¬ P b := fun hPb => by
+      have h' : (obj P).atomOf a b := by rw [← hab]; exact ⟨rfl, hPb⟩
+      exact hPa h'.2
+    exact (huniq b hPb).trans (huniq a hPa).symm
+
 end Discrete
 
 /-! ## Example 1: the swap. The event is consistent, and the only death is
@@ -238,6 +265,18 @@ theorem isEvent : C.IsEvent := by
   · change (Discrete.obj (· = (0 : Fin 2))).E 0 = ⊤
     rw [Discrete.E_obj]
     exact eq_true rfl
+
+/-- The swap survives the strict reading of the postulate: both indexings
+satisfy it. So Finding 16 (only the site need die) holds on either reading. -/
+theorem before_strict : C.before.StrictMaterialist :=
+  Discrete.strict _ 0 (by decide) (fun y hy => by
+    change ¬ y = 1 at hy
+    omega)
+
+theorem after_strict : C.after.StrictMaterialist :=
+  Discrete.strict _ 1 (by decide) (fun y hy => by
+    change ¬ y = 0 at hy
+    omega)
 
 /-- The only element that dies is the site. -/
 theorem only_site_dies : ∀ δ, C.Dies δ → δ = C.site := by
