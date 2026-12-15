@@ -142,7 +142,7 @@ theorem exists_generic {𝓜 : Set (Set P)} (h𝓜 : 𝓜.Countable) (p₀ : P) 
   have : Countable 𝓜 := h𝓜.to_subtype
   have : Countable ι := inferInstance
   let _ : Encodable ι := Encodable.ofCountable ι
-  let 𝒟 : ι → Order.Cofinal P := fun D => ⟨D.1.1, isDomination_iff_isCofinal.1 D.2⟩
+  let 𝒟 : ι → Order.Cofinal P := fun D => ⟨D.val.val, isDomination_iff_isCofinal.1 D.property⟩
   let I := Order.idealOfCofinals p₀ 𝒟
   refine ⟨I, ⟨Order.Ideal.isCorrect I, fun D hD hdom => ?_⟩, Order.mem_idealOfCofinals p₀ 𝒟⟩
   obtain ⟨x, hxD, hxI⟩ := Order.cofinal_meets_idealOfCofinals p₀ 𝒟 ⟨⟨D, hD⟩, hdom⟩

@@ -116,7 +116,7 @@ theorem koenig_of_succ {κ ν : Cardinal} (hκ : ℵ₀ ≤ κ) (h : κ < succ �
     κ < (succ ν).ord.cof := by
   have hν : ℵ₀ ≤ ν := by
     by_contra hν
-    push_neg at hν
+    rw [not_le] at hν
     have : succ ν ≤ ℵ₀ := succ_le_of_lt hν
     exact absurd (h.trans_le this) (not_lt.2 hκ)
   rwa [(Cardinal.isRegular_succ hν).cof_ord]

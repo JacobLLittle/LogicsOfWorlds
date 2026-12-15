@@ -17,7 +17,7 @@ def NormalSituation (α : ZFSet) : Prop := ∀ x ∈ α, Normal x α
 
 theorem normalSituation_iff_isTransitive {α : ZFSet} :
     NormalSituation α ↔ α.IsTransitive :=
-  ⟨fun h x hx => (h x hx).2, fun h x hx => ⟨hx, h.subset_of_mem hx⟩⟩
+  ⟨fun h x hx => (h x hx).2, fun h _ hx => ⟨hx, h.subset_of_mem hx⟩⟩
 
 /-- Badiou's definition of a natural multiple: a normal situation all of whose
 elements are normal situations. -/

@@ -140,9 +140,12 @@ noncomputable def realOf (G : Set Series) (n : ℕ) : Bool :=
 theorem realOf_eq {G : Set Series} (hG : IsCorrect G) {s : Series} (hs : s ∈ G) {n : ℕ}
     (hn : n < s.marks.length) : realOf G n = s.marks[n] := by
   have h : ∃ s ∈ G, n < s.marks.length := ⟨s, hs, hn⟩
-  rw [realOf, dite_cond_eq_true (eq_true h)]
-  obtain ⟨r, -, hsr, htr⟩ := hG.rd2 _ h.choose_spec.1 s hs
-  rw [List.IsPrefix.getElem hsr, List.IsPrefix.getElem htr]
+  rw [realOf]
+  split
+  · rename_i h'
+    obtain ⟨r, -, hsr, htr⟩ := hG.rd2 _ h'.choose_spec.1 s hs
+    rw [List.IsPrefix.getElem hsr, List.IsPrefix.getElem htr]
+  · exact absurd h ‹_›
 
 /-- **The generic sequence is new.** If the situation contains, for an
 infinite sequence `f`, the domination of series disagreeing with `f`, then the
