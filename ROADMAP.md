@@ -80,7 +80,7 @@
 - [x] Under the strict postulate, conditions 3–5 depend only on `T` and the point
 - [x] The p. 491 argument and "some truths are always possible" refuted; classical and linear worlds characterized
 - [x] Living elements (Conclusion): life depends only on degree of existence under the postulate
-- [ ] Characterize treatable points for an arbitrary frame
+- [x] Characterize treatable points for an arbitrary frame: treatable iff the non-maximal affirmations lie under one affirmed coatom; no truth without a coatom or with three; exact answers for finite worlds and for T₁ spaces (`BookI/TruthWorlds.lean`)
 
 ## Milestone 12: Being and Event, the mathematics (done)
 - [x] Void unique and universally included; no set of all sets; separation needs a given multiple (`BeingAndEvent/Void.lean`)
@@ -415,3 +415,25 @@
     pair `{a, {a, b}}` is injective by foundation, as he says (`bpair_inj`),
     but Lemma 1 separates it from `A ∪ P(A ∪ B)`, one power set too low
     (`bpair_not_mem_badiouSet`). Note `paper/notes/exposure.md`.
+44. **Which worlds admit a truth: at most two degrees under the maximum**
+    (pp. 488–491, 508). Finding 34 answered the question for Boolean
+    algebras and chains; this answers it for every transcendental. A Book VI
+    point is treatable iff the non-maximal degrees affirming it have a
+    largest element `s`, and `s` is then a coatom: the organ of any body
+    treating the point has a degree with nothing between it and `M`
+    (`treatable_iff_coatom`). Two obstructions follow for every frame: a
+    world without coatoms admits no truth (`not_treatable_of_no_coatom`),
+    and neither does a world with three coatoms, since two distinct coatoms
+    join to `M` and a point respects joins
+    (`not_treatable_of_three_coatoms`); nobody lives in such worlds
+    (`nobody_lives_of_three_coatoms`). When every degree below `M` lies
+    under a coatom and points separate degrees, a truth exists iff the world
+    has a degree strictly between `µ` and `M` and at most two coatoms
+    (`truth_iff_of_enoughPoints`). Worlds without infinite descending
+    chains have enough points (`exists_point_of_not_le`), so this decides
+    every finite world (`finite_truth_iff`, `finite_life_possible_iff`).
+    For the topology of a `T₁` space (every metric space), a truth exists
+    iff the space has exactly two points (`t1_truth_iff`): the line, the
+    plane and Cantor space admit none. The grid `Fin 3 × Fin 3`, neither
+    Boolean nor linear, admits one (`Grid.treatable`). Note
+    `paper/notes/truth-worlds.md`.
