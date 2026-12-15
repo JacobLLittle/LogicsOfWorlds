@@ -11,3 +11,7 @@ import LogicsOfWorlds.BookV.Change
 import LogicsOfWorlds.BookV.Event
 import LogicsOfWorlds.Repair
 import LogicsOfWorlds.Body
+import LogicsOfWorlds.BookI.Matheme
+import LogicsOfWorlds.BookI.Semantics
+import LogicsOfWorlds.BookI.Present
+import LogicsOfWorlds.BookI.Traces
