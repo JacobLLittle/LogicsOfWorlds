@@ -58,7 +58,7 @@
 - [x] Points = frame homs to Prop; Ex. 1–2, Lemma 1; positivations; Int satisfies A-int1–4 and is the interior of the point topology
 - [x] Atonic theorem (Lemmas 2–4) and its converse; points ≃ isolates in classical worlds
 - [x] Tensed worlds: none finite or classical; every infinite complete chain is tensed
-- [ ] An explicit atonic classical world (complete atomless Boolean algebra, e.g. regular opens of ℝ)
+- [x] An explicit atonic classical world: regular degrees of the binary tree (`BookVI/Atonic.lean`); classicization kills the tree's points
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
@@ -95,3 +95,9 @@
 11. **Book VI: Badiou's tensed world `P(E)` is not tensed** (Cantor). No
     finite or classical world is tensed and no world has as many isolates as
     degrees (p. 422); every infinite complete chain is tensed.
+12. **Book VI: atonic worlds exist, but Badiou never exhibits one** (p. 420,
+    Statement 51). `BookVI.Tree.atonic`: the regular degrees of the binary
+    tree (Cohen forcing) form a classical world with no points. The tree's
+    own lower-set transcendental has a point per history
+    (`Tree.classicization_kills_points`): atony is produced by passing to the
+    classical (double-negation) shadow of a world.
