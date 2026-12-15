@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 15.6 (Findings 61–65), with edits to Sections 2.2, 16.5, 17.1, 19.1 and Appendix A (2026-12-15).*
+
 # The postulate of materialism split in two, and what Book I needs of each half (Logics of Worlds pp. 250 to 251, 534 to 535), tested against Veilahti
 
 *Note for the paper (not yet folded in). Lean file: `LogicsOfWorlds/BookI/PostulateSplit.lean`. It

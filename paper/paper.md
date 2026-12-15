@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–60; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–65; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -273,7 +273,7 @@ analysed in Section 16.
 | 15 | An event need not destroy anything: with two inexistents there is an event with no death. | 379, 395 | False statement | Amphiboly |
 | 17 | Formula 8 of the theory of the body is false; its proof uses antisymmetry of `<` on elements. | 486–487 | False statement | Amphiboly |
 | 23 | Badiou's example of a tensed world, `P(E)`, has fewer points than degrees; no transcendental has as many isolates as degrees. Every infinite complete chain, such as `[0, 1]`, is tensed. | 422, 446–447 | False example | Cantor's theorem |
-| 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. | 52, 490–491 | False statement | Postulate saturates the body |
+| 29 | Under the postulate, which points a body treats is fixed by the transcendental; two strict post-evental bodies over the same world have the same present, contradicting the growing body of p. 52. (Refined by Finding 61: under existence alone the body contributes one bit, whether the trace has a clone, which can only remove points.) | 52, 490–491 | False statement | Postulate saturates the body |
 | 34 | "Some truths are … always possible" is false. A classical world admits a treatable point only if it is the four-element algebra; a linear world only if its maximum is isolated from below. | 491, 513–514 | False statement | Postulate saturates the body |
 | 51 | Which worlds admit a truth: a point is treatable iff its non-maximal affirmations lie under one affirmed coatom, so the organ sits just below `M`. No coatom or three coatoms means no truth in any world; a finite world admits one iff it has an intermediate degree and at most two coatoms; the open regions of a `T₁` space iff it has exactly two points, so the line and the plane admit none. | 433, 488–491, 513–514 | Observation (generalizes 34) | Postulate saturates the body |
 | 50 | Lemma 1 of the Book IV appendix, "if A and B appear in a world, their product also appears within it", is false for worlds closed under Badiou's conditions: for every strong limit `κ > ℵ₀`, inaccessible ones included, there is a closed world of size `κ` with two sets whose product, and the graph of every function between them, is missing. The lemma slides from dissemination `∪A` to binary union; pairing must be added. The derivation of logical completeness from the size of worlds (p. 341) fails with it, though its conclusion holds trivially in every world. | 320, 341, 345–346 | False statement | Closure conditions omit pairing |
@@ -301,6 +301,11 @@ analysed in Section 16.
 | 58 | Errant needs an infinite `A` (for finite `A` the measure is `2ⁿ`); Cantor and König bound it, so it is never `ℵ_ω` for countable `A`; p. 549's "more or less arbitrary" holds only with its "more or less". | 69–70, 549 | Observation | — |
 | 59 | Resurrection: every point is carried along every change of world (eternity is cheap); the exact criterion for treatment is `resurrects_iff_coatom`; the new event, trace and body are irrelevant; nothing returns into a truthless world. | 65–67 | Observation | — |
 | 60 | "What suspends the consequences of a truth cannot simply amount to a change in the rules of appearing" (p. 66) fails: the change from a two-place to a three-place world alone suspends a truth, and the truth returns when the logic does. | 66 | False statement | Change of logic vs act |
+| 61 | Book I needs uniqueness of the postulate at exactly one place, the trace, and formula 8 is that place: under existence alone the body treats a point iff it is treatable and the trace has no clone; one clone makes the present empty. Badiou's "the formal distortion … does not carry over into the consequences" (p. 534) is false for treatment as written. | 487, 534 | False statement | Existence vs uniqueness (Amphiboly) |
+| 62 | Read "other than `ε`" up to atoms and uniqueness is not needed; treating is not invariant under isomorphism of worlds (a doubled object is isomorphic and treats nothing). | 250–251, 488 | Observation | Amphiboly |
+| 63 | Without existence the body matters in both directions, at the price of depending on presentation; the first answer to whether any weakening of the postulate makes the body matter. | 52, 534 | Observation | — |
+| 64 | Book I's negative results ("no truth in this world") need only that the trace can be restricted to every degree. | 491 | Observation | — |
+| 65 | Veilahti's two halves (Grothendieck, atomistic) both hold automatically in Badiou's format; the cut that bites is existence against uniqueness, p. 251 against pp. 534–535. (Our reading of Veilahti rests on paraphrases; two statements as reported fail.) | 250–251, 534–535 | Observation | Existence vs uniqueness |
 | 48 | Of the inexistent, "from the point of view of appearing x is absolutely non-identical to itself": under the literal clause for negation this makes "something is not identical to itself" `M` and the law of identity `µ` in every world. In the topos both are reversed; Badiou's self-correction in the same sentence ("it does not let any identity to another appear") matches the topos. | 247 | Inconsistent wording (self-corrected) | Elements vs. degrees of existence |
 | 4 | "Real atom" is defined by a *single* prescribing element, contradicting P.2 on the next page. | 250–252 | Inconsistent wording | Amphiboly |
 | 5 | Lemma Ψ cites P.5 for a step that needs P.6. | 264 | Citation slip | — |
@@ -3626,7 +3631,159 @@ single world with an errant CH has been built (a sum of two posets would give
 one). Re-testing the present under Veilahti's split of the postulate
 (Section 19.1, item 4) is untouched.
 
-### 15.6 What it means
+### 15.6 The postulate split in two (Findings 61–65)
+
+*Lean:* `BookI/PostulateSplit.lean`. It answers Section 19.1, items 1 and 4.
+
+**What Badiou says.** The postulate of p. 250: "If a given atom, defined by the
+function a(x), is identical to a single atom of the type a(x)—in other words,
+if there exists a single a ∈ A such that for every x ∈ A we have
+α(x) = a(x) = Id(a, x)—we will say that the atom α(x) is real", and the
+postulate is "every atom is real". The very next page denies half of it: "It
+does not follow from this that two ontologically different elements a and b
+prescribe different atoms" (p. 251). The wording of p. 250 reads as existence
+and uniqueness, the remark of p. 251 denies uniqueness; this is Finding 4. The
+note to Book III admits the wavering: "the formal treatment of this definition
+… is not completely rigorous", and Badiou keeps the formulation on the ground
+that "the mathematical uncertainty had no consequences for the argument. The
+formal distortion—which basically replaces 'in biunivocal correspondence to'
+with 'prescribed by', and 'isomorphic' with 'identical'—does not in fact carry
+over into the consequences" (p. 534). Destivère's letter says what the repair
+would be: "you will be obliged to reinforce the axiom of materialism so as to
+place A in bijection with the atomic components of (A, Id)" (pp. 534–535).
+So Badiou's text already separates the two halves of "every atom is real": the
+map `a ↦ Id(a, ·)` from `A` to its atoms is *onto* (**existence**, what he
+keeps) and *one-to-one* (**uniqueness**, what Destivère asks for and he
+declines). His claim that nothing depends on the difference is one the library
+can test, and Book I is a good place to test it.
+
+**Veilahti's split, and a caveat on our reading of it.** Veilahti's paper
+("Alain Badiou's Mistake: Two Postulates of Dialectical Materialism", arXiv
+1301.1203) splits the postulate into a *weak* half (the world is a Grothendieck
+topos over the sets) and an *atomistic* half (the subobjects of `1` generate
+it, so it is localic), Badiou's postulate being the strong form, weak plus
+atomism. **We could not download the paper**: what follows rests on
+paraphrases from a summarizing reader that saw only the first part of the text,
+never its Sections 10–12, and none of it is quoted. Two statements as reported
+fail: a weak postulate stated without *boundedness* is too weak (the effective
+topos has a geometric morphism to the sets and is not Grothendieck), and "the
+morphism is bounded iff atomism holds" is false (`Sets^G` for a nontrivial
+group `G` is Grothendieck and fails atomism; atomism for a Grothendieck topos
+is localicity). These may be the reader's slips rather than Veilahti's; the
+substance, Grothendieck against localic, is standard.
+
+**Finding 65: Veilahti's two halves both hold in Badiou's format; the cut that
+bites is existence against uniqueness.** The world of T-sets is the topos of
+sheaves on `T` (`World.equivSheaf`, Section 11.3), which is localic by
+construction, so both halves hold before any postulate is imposed. Atomism
+holds in the most concrete form: arrows agreeing on atoms are equal
+(`World.hom_ext_atoms`). The atomistic half is not something the postulate
+adds; it is the format, and a test of Book I "with and without atomism" would
+need worlds the format cannot express. What it cannot express is, for instance,
+`Sets^G`, where the global truth values are two-valued, a free `G`-set has no
+atoms, and the world's points form a groupoid that a point `T → 2` cannot carry
+(argued, not formalized). Book I's theory of treating points is a theory of
+global points, so this is what a non-atomistic Book I would have to change. The
+cut available in the library is the postulate's own:
+
+| Half | Statement | Lean | Analogue in Veilahti's terms |
+|---|---|---|---|
+| Existence | the map `a ↦ Id(a, ·)` is onto | `Materialist` | the weak half: the gluing of the sheaf condition |
+| Uniqueness | the map is one-to-one | `Separated` | the atomistic half at the level of elements |
+| Both | bijection | `StrictMaterialist` (`strictMaterialist_iff`) | a complete `T`-set; Destivère's reinforcement |
+
+This translation is an analogy, chosen because it is Badiou's own cut (p. 251
+against pp. 534–535) and the cut where the world sees a difference: the
+category of objects and relations is a Grothendieck topos under the strict
+reading, not under the existence reading, and again up to atoms (Section
+11.2). It does not claim that uniqueness *is* atomism, which concerns arrows and
+holds in every world of the library.
+
+**Finding 61: Book I needs uniqueness at exactly one place, the trace, and
+formula 8 is that place.** Let `NoClone` say that every body element of maximal
+existence is `ε`: this is formula 8 (p. 487) at the trace, false in general
+(Finding 17), implied by uniqueness and equivalent to the injectivity of
+`a ↦ Id(a, ·)` at `ε` (`noClone_iff`). A treated point forces it, with no
+postulate (`noClone_of_treats`): a clone of the trace affirms every point, so
+lies in every efficacious part, so its maximal existence passes to the envelope,
+which prescribes the atom of `ε` and is no organ (`not_treats_of_clone`). Under
+existence alone, for an object whose trace exists maximally, **the body treats
+`φ` iff `φ` is treatable and `NoClone`** (`treats_iff_of_materialist`; the strict
+and separated cases are special cases). Likewise the conditions for a truth: the
+world is organic iff the point is treatable and the trace has no clone; active
+iff some non-maximal degree affirms the point or the trace has a clone;
+consequential iff `T` has a degree strictly between `µ` and `M` or the trace has
+a clone (`organic_iff_of_materialist`, `active_iff_of_materialist`,
+`consequential_iff_of_materialist`). Clones are fake bodies: they satisfy
+conditions 3 and 4 trivially and spoil condition 5. **The present of an event is
+either the set of treatable points or empty** (`present_dichotomy`), and life is
+possible iff some point is treatable and the trace has no clone
+(`life_possible_iff_of_materialist`). So Badiou's p. 534 claim that the formal
+distortion "does not … carry over into the consequences" is **false for the
+treatment of points as written**: one clone makes the present empty. Finding 29
+survives in a sharper form: under existence the body contributes at most one
+bit, and the bit can only remove points from the present, never add any, so p.
+52's "a growing body treats more" is still false.
+
+**Finding 62: read "other than `ε`" up to atoms and uniqueness is not
+needed; treating is not invariant under isomorphism of worlds.** If the
+efficacious part is `{x ∈ body | x prescribes another atom than ε, φ(Ex)}`, the
+body treats `φ` iff `φ` is treatable, from existence alone, in fact from
+restriction and gluing of the trace (`efficaciousR`, `TreatsR`, `treatsR_iff`).
+This is the repair already used for the organ (Finding 18). The cost of not
+making it: `thicken W` gives every element a twin that appears absolutely
+identical; it satisfies existence, violates uniqueness (`thicken_not_separated`),
+and is *isomorphic to `W` in the world* (`thickenIso`). Over the three-element
+chain the canonical object treats the point "at least 1", and its double treats
+nothing (`doubled_chain`, `not_treats_thicken`). Two objects that are the same
+object of the world differ in what they treat.
+
+**Finding 63: without existence the body matters, in both directions.** The
+object `truncated`, with the trace and one element of degree `{0, 1}` in the
+Boolean world `𝒫({0, 1, 2})`, treats the point "contains 0"
+(`treated_not_treatable`), which no materialist body can treat
+(`Powerset3.not_treats`). The object `solo`, with the trace alone in the
+three-element chain, does not treat the point "at least 1", which is treatable
+(`treatable_not_treated`). Neither is materialist. This is a first answer to
+Section 19.1, item 1: weaken existence and what a subject can do depends on its
+body. The price is the same as in Finding 62: every `T`-set is isomorphic in the
+world to a materialist one (`World.equivIndexed`, Section 11.2), so the
+dependence is on how the object is *presented*. To make the body matter in the
+world, the definition of the body has to change, not the postulate.
+
+**Finding 64: the negative results need only restriction of the trace.** If the
+trace can be localized to every degree (`Localizes`, which follows from
+existence), a treated point is treatable (`treatable_of_treats_of_localizes`),
+hence `not_lives_of_localizes`, `classical_nobody_lives_of_localizes`, and every
+"no truth in this world" result of Findings 34 and 51. Existence is used twice
+in Book I: for *restriction* (the localization `ε ⌠ p` of the trace is
+prescribed by some element, `Materialist.localizes`) and for *gluing* (every part
+of the body has an envelope, by P.7, `Materialist.envelopes`). The negative
+results need the first only. So "no truth here" is robust; "a truth here" is
+the delicate claim, and rarity (p. 491) survives every weakening tried.
+
+**What it means.** The body matters by one bit, and the bit is an artifact. By
+the localization law every element of the body of `ε` prescribes the atom
+`ε ⌠ Ex`, so up to atoms the body is the set of degrees some body element
+realizes; existence says every degree is realized, uniqueness says each is
+realized once. That is why the present is read off the transcendental: the body
+is a copy of `T`. The pattern of Section 16 is now located: every place where
+the proofs need uniqueness (Findings 1, 9, 11, formula 8, the organ, Book V's
+destruction theorem) is a place where `a ↦ Id(a, ·)` is used as if it were
+one-to-one. And Veilahti's diagnosis is not refuted by the fact that both of
+his halves hold in the library; it is the reason the library cannot see what he
+sees, because Badiou's format builds in the localic reduction. Whether Book I's
+results survive a non-localic world is a question about a new formalization of
+Books III and VI over a general site, not about the postulate as stated.
+
+**Not done.** The repaired reading is proved for treatment only; the
+conditions, life and resurrection under it follow by the same proofs but are not
+written out. Book V's `huniq` was not re-tested. A genuine event over a chain
+whose post-evental world has a clone of the trace, so that the literal present
+is empty and the repaired one is not, is easy to build from `thicken` but not
+built. The converse of `Materialist.localizes` and `.envelopes` is not proved.
+
+### 15.7 What it means
 
 The syntax of Book I is exact: every claim Badiou makes about how his
 formulas are built, what lies above and below their bars, and in what order
@@ -3771,7 +3928,9 @@ suffices for Findings 9 and 15, and for the negative half of Finding 11.
    "prescribes the same atom". Every claim then becomes true: the gluing
    theorem (`complete_form`), the null atom (`inexistent_atom`), the topos
    theorem (`Repair.lean`, `Completion.lean`), formula 8 (`body_max_atom`)
-   and the organ (`TreatsPoint`). The cost is that the theory then speaks
+   and the organ (`TreatsPoint`); for Book I's present it is Finding 62
+   (`treatsR_iff`), and Finding 61 shows what the literal reading costs. The
+   cost is that the theory then speaks
    about atoms, units of appearing, rather than about beings, at exactly the
    points where Badiou wanted to "reascend" from appearing to being.
 2. **Strengthen the postulate.** Require every atom to be prescribed by
@@ -3839,6 +3998,7 @@ depend on the choice.
 | Point in Book VII (p. 487) | Any monotone map sending `M` to 1 (`PointLike`) | Book VI's points (frame homomorphisms) | Book VI points are such maps (`Point.toPointLike`), so every Book VII result applies to them. The counterexamples use the identity point, which is a Book VI point on `{0, 1}`. |
 | Present (pp. 52, 453, 592) | The set of points the body treats | The predicate `π = ε → ( )` of p. 453 | Under the alternative the present is just existence (Finding 27). Finding 29 concerns our reading. |
 | `⇒` and `¬` in the mathemes (Book I) | The Greater Logic's dependence and reverse; bar, erasure and extinction left arbitrary | Sui generis operations | Finding 28 holds for our reading and every choice of the other three operations. Badiou calls the mathemes "sui generis" (p. 389). |
+| "Every atom is real" (p. 250) | Existence only: the map `a ↦ Id(a, ·)` is onto (`Materialist`) | Existence and uniqueness (`StrictMaterialist`), as Destivère asks (pp. 534–535) | Finding 61 (the present is `treatable ∧ NoClone` under existence); under the alternative Finding 29's one bit disappears. Finding 62 shows the repaired reading of "other than `ε`" removes the dependence. |
 | `⇒`, the trace and "change of world" (pp. 65–72) | `⇒` is the forcing relation of the vendored library; the trace is a condition; a change of world is a frame homomorphism `T₂ → T₁` | Book V's trace picture alone; no map between worlds | Findings 56–60 are about this reading. The text names the mathematics (Gödel, Cohen, p. 357) but never forcing, and gives no map between worlds. |
 | Condition 3 for a truth (p. 491) | "Enough elements … incorporated" means some *existing* incorporated element other than `ε` | Any incorporated element other than `ε` | The alternative is empty, because every inexistent element is incorporated (Finding 32). Our reading is the charitable one. |
 | "To live" (p. 508) | To be an active element of the body for some point it treats (`Lives`) | No formal definition; the passage is not technical | Our definition paraphrases p. 508. The results in Section 14.6 are about this paraphrase, not about a definition Badiou gives. |
@@ -4000,10 +4160,12 @@ and repaired, in that light.
 
 ### 19.1 What remains to be done
 
-1. **Make the body matter.** Find a weakening of the postulate, or a
-   revised definition of the body, under which what a subject can do depends
-   on its body (Finding 29). Veilahti's split of the postulate (item 4) is
-   the first test.
+1. **Make the body matter.** First answer (Section 15.6, Finding 63):
+   weakening existence makes the body matter in both directions, but only
+   through the way the object is presented, since every `T`-set is
+   isomorphic in the world to a materialist one. So the definition of the
+   body has to change, not the postulate. What a new definition would be is
+   open.
 2. **The internal logic of the topos.** The equivalence of Section 11.3 is
    a Mathlib equivalence of categories, the points of the topos are Book
    VI's points (Section 13.5), and the subobject classifier is the
@@ -4021,8 +4183,12 @@ and repaired, in that light.
    inaccessible size; separation is automatic, and pairing must be added.
    Left open, and only argued: the countable case, where the hereditarily
    finite sets have pairs.
-4. **Split the postulate.** Veilahti argues the postulate bundles two
-   assumptions; test which results need which half.
+4. **Split the postulate.** Done at the level of objects (Section 15.6,
+   Findings 61–65): Veilahti's two halves both hold in Badiou's format, and
+   the cut that bites is existence against uniqueness; Book I needs
+   uniqueness only for the trace. Open: Book I over a non-localic world, a
+   new formalization of Books III and VI over a general site, and Veilahti's
+   text itself, which we could not read (Section 15.6).
 5. **A graded theory of change.** Develop the two-parameter typology
    suggested by partial sublation (Section 12.4).
 6. **Resurrection and truths across worlds.** Done on our own reading
@@ -5219,6 +5385,7 @@ appear in the worlds of the second (Section 19.1).
 | "What is it to live?" | 507–514 | `Lives`, `Lives.mem_body`, `Lives.ne_trace`, `Lives.exists`, `lives_iff_of_strict`, `life_possible_iff`, `classical_nobody_lives`, `chain_one_lives` | `BookI/Conditions.lean` |
 | `⇒` is forcing; the world of conditions; regular degrees and atonicity; a truth is a point of the information; one trace is not generic; the event does not fix the measure; errancy needs infinite `A` | 69–72, 586 | `value_imp`, `value_not`, `value_all`, `nameEq_self`, `namesAppearing`, `filterPoint`, `filterPoint_value`, `trace_imp_eq_top_iff`, `veridical_of_trace`, `trace_imp_before`, `trace_imp_after`, `errant_iff`, `value_isRegular`, `split_of_choice`, `regular_world_atonic`, `generic_point_not_a_statement_point`, `principal_filter_not_generic`, `generic_not_named`, `cohen_value_not_CH`, `cohen_value_CH`, `cohenAt_value_not_CH`, `cohen_trace_fixes_measure`, `cohen_point_fixes_measure`, `forcing_notions_differ`, `state_exceeds`, `finite_measure`, `measure_cofinality`, `measure_ne_aleph_omega` | `BookI/PoliticalTrace.lean` |
 | Resurrection: carrying a point along a change of world, the coatom criterion, the new event is irrelevant, the three-place counterexample and the cycle | 62–67 | `carry`, `carry_id`, `carry_comp`, `resurrects_iff_coatom`, `reincorporates_iff`, `reincorporates_indep`, `no_resurrection_of_truthless`, `no_resurrection_of_three_coatoms`, `no_resurrection_of_no_coatom`, `twoPlace_treatable`, `no_resurrection_into_three_places`, `occultation_and_return`, `occultation_and_return_treats`, `canonical_treats_iff`, `generic_not_named` | `BookI/Resurrection.lean` |
+| The postulate's two halves, clones of the trace, the present under existence alone, the repaired reading, doubling, bodies without existence, restriction and gluing, atomism by construction | 250–251, 487, 534–535 | `Separated`, `strictMaterialist_iff`, `NoClone`, `noClone_iff`, `noClone_of_treats`, `not_treats_of_clone`, `treats_iff_of_materialist`, `organic_iff_of_materialist`, `active_iff_of_materialist`, `consequential_iff_of_materialist`, `present_dichotomy`, `life_possible_iff_of_materialist`, `efficaciousR`, `TreatsR`, `treatsR_iff`, `thicken_not_separated`, `thickenIso`, `doubled_chain`, `not_treats_thicken`, `treated_not_treatable`, `treatable_not_treated`, `treatable_of_treats_of_localizes`, `not_lives_of_localizes`, `classical_nobody_lives_of_localizes`, `World.hom_ext_atoms` | `BookI/PostulateSplit.lean` |
 | Which worlds admit a truth: the coatom criterion, the two obstructions, finite worlds, `T₁` spaces, the grid | 433, 488–491, 513–514 | `treatable_iff_coatom`, `not_treatable_of_no_coatom`, `not_treatable_of_three_coatoms`, `coatom_sup_eq_top`, `coatom_eq_of_affirmed`, `nobody_lives_of_three_coatoms`, `nobody_lives_of_no_coatom`, `treatable_of_isolated`, `treatable_of_two_coatoms`, `truth_iff_of_enoughPoints`, `exists_point_of_not_le`, `enoughPoints_of_wellFoundedLT`, `finite_truth_iff`, `finite_life_possible_iff`, `placePoint`, `isCoatom_coPlace`, `coPlace_injective`, `t1_no_truth`, `t1_truth_iff`, `Grid.treatable` | `BookI/TruthWorlds.lean` |
 
 **Being and Event** (pages of the Feltham translation; files in
