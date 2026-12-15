@@ -29,6 +29,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookVI/Tensed.lean` | Book VI: every infinite complete chain is tensed |
 | `LogicsOfWorlds/BookVI/Atonic.lean` | Book VI: an explicit atonic classical world (regular degrees of the binary tree) |
 | `LogicsOfWorlds/BookVI/Spatial.lean` | Book VI: when points summarize a world (enough points); classical point spaces are discrete |
+| `LogicsOfWorlds/Inaccessible.lean` | Statement 40 is false on Badiou's own definition of "inaccessible": a closed world `H` with ℶ_ω < \|H\| ≤ 2^ℶ_ω |
 | `LogicsOfWorlds/Audit.lean` | Fidelity audit: Badiou's own "inaccessible", formula 8 inside an event, the Kronecker note |
 | `LogicsOfWorlds/BookVI/Bodies.lean` | Book VI points plugged into Book VII bodies; no body treats a point in an atonic world |
 | `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
