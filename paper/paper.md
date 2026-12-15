@@ -1415,16 +1415,16 @@ null atom. So in the topos that a world is, "nothing" is represented by a
 single inexistent, which fits Book IV's thesis that every object has a
 proper inexistent.
 
-**What topos theory adds (standard facts, not yet formalized).** Since a
-world up to atoms is the topos of sheaves on the frame `T`, its object of
-truth values is the sheaf `p ↦ {q | q ≤ p}`: the transcendental, appearing
-as an object, and the internal logic of the topos is the logic of `T`. That
-is the precise sense in which the transcendental is "the logic" of a world.
-The points of the topos correspond to Book VI's points, and the topos has
-enough points exactly when `T` does (Section 13). So Badiou's atonic worlds
-are toposes without points, and the explicit atonic world of Section 13,
-the regular degrees of the binary tree, is the textbook example of such a
-topos: sheaves on an atomless complete Boolean algebra.
+**What topos theory adds.** Since a world up to atoms is the topos of
+sheaves on the frame `T`, its object of truth values is the sheaf
+`p ↦ {q | q ≤ p}`: the transcendental, appearing as an object, and the
+internal logic of the topos is the logic of `T`. That is the precise sense
+in which the transcendental is "the logic" of a world (a standard fact, not
+yet formalized here). The points of the topos are exactly Book VI's points,
+and this *is* formalized (Section 13.5): Badiou's atonic worlds are toposes
+without points, and the explicit atonic world, the regular degrees of the
+binary tree, is the textbook example of such a topos, sheaves on an atomless
+complete Boolean algebra.
 
 ---
 
@@ -1719,7 +1719,7 @@ values:
 
 > "We call 'point' of T a surjective homomorphism of T on T0. Or: a point of
 > T is a surjective ∩-Σ function of T on {0, 1} considered as a
-> transcendental." (p. 438)
+> transcendental." (p. 439)
 
 He then makes three claims.
 
@@ -1862,7 +1862,7 @@ yes/no was actually decided.
 a classical world their space is trivial.** Badiou presents the points as the
 world's topological summary: "points rather naturally provide something like
 the topological summary of the transcendental. They space out the world"
-(p. 415). A summary can lose information. If two different degrees are
+(p. 416). A summary can lose information. If two different degrees are
 affirmed by the same points, the space of points cannot tell them apart.
 Locale theory calls a frame whose points separate all its degrees *spatial*,
 or a frame with *enough points*, and Badiou never asks whether his worlds
@@ -1924,6 +1924,64 @@ point in Book VII's sense (`Point.toPointLike`), and Badiou's first condition
 for a subjectivizable body, "the world must not be atonic" (p. 474), is a
 theorem: in an atonic world no body treats any point
 (`no_treatment_of_atonic`).
+
+### 13.5 Points of a world are points of its topos
+
+Book III ends with the claim that a world is a Grothendieck topos
+(Section 11). Book VI then introduces points with no reference to that
+claim, as a new primitive motivated by the image of decision. But topos
+theory has its own notion of a point: a way of viewing every object of the
+topos at a single "place", through its stalk there. For a topos of sheaves
+on a site, the points are given by the site's *fiber functors*, functors
+from the site to sets that respect finite conjunctions (their category of
+elements is cofiltered) and turn every cover into a jointly surjective
+family. Mathlib formalizes exactly this notion. So a world that is a topos
+has two candidate notions of point, Badiou's and the topos's, and Badiou
+never asks whether they agree.
+
+They do (`ToposPoints.lean`). A point of the site of territories gives a
+Badiou point, which affirms a degree `p` exactly when the fiber over `p` is
+inhabited (`SitePoint.toPoint`). That this map preserves `∩` and `Σ` uses
+exactly the two defining properties of a fiber functor: cofilteredness gives
+conjunction, and joint surjectivity on a territory gives the envelope.
+Conversely, a Badiou point gives a point of the site whose fiber over `p` is
+a one-element set if `p` is affirmed and empty otherwise
+(`SitePoint.ofPoint`), and the two constructions are inverse up to
+isomorphism (`SitePoint.toPoint_ofPoint`, `SitePoint.fiber_subsingleton`,
+`SitePoint.ofPointToPointIso`). So a world has points in Badiou's sense
+exactly when its topos does (`SitePoint.isEmpty_iff`), and the topos has
+*enough* points, a small family that detects isomorphisms of sheaves,
+exactly when Badiou's points separate the degrees of the world, that is,
+exactly when they "summarize" it in the sense of Finding 25
+(`SitePoint.hasEnoughPoints_iff`).
+
+Book VI's examples transfer. The explicit atonic world is a Grothendieck
+topos with no points at all (`Tree.site_isEmpty_point`,
+`Tree.world_not_hasEnoughPoints`). The intuitionistic tree world, of which
+the atonic world is the classical shadow, gives a topos with enough points
+(`Tree.degrees_hasEnoughPoints`), as does every complete chain of degrees,
+such as `[0, 1]` (`chain_hasEnoughPoints`). A classical world gives a topos
+with enough points exactly when it is atomic
+(`classical_hasEnoughPoints_iff`).
+
+**What it means.** Badiou had no freedom in defining points. Once a world is
+a topos, its points in the sense of topos theory are exactly the surjective
+`∩`-`Σ` maps to `{0, 1}`, so the "decision by 'yes' or 'no'" (p. 438) of
+Book VI is what topos theory calls looking at the world through a single
+stalk. The two halves of the book's topological apparatus, sheaves
+(Book III) and points (Book VI), are one structure seen twice. And Badiou's
+image of points as the world's "topological summary" is exact precisely
+when the topos has enough points, the standard condition under which the
+logic of a topos can be checked point by point, as in ordinary topology.
+
+There is also an irony, which is an observation about the formal objects
+rather than a claim Badiou makes. The standard topos without points is the
+topos of sheaves on the Boolean algebra of Cohen forcing, which is the
+mathematics of *Being and Event*, where it models the generic procedure of
+a truth (Section 25). In the terms of *Logics of Worlds*, the world in which
+forcing takes place is atonic: it offers no point to decide, so no body can
+treat a point in it, although the first condition "for the existence of a
+subjectivizable body" is that "the world must not be atonic" (p. 474).
 
 ---
 
@@ -2825,11 +2883,10 @@ and repaired, in that light.
    revised definition of the body, under which what a subject can do depends
    on its body (Finding 29). Veilahti's split of the postulate (item 4) is
    the first test.
-2. **The topos and its points.** The equivalence of Section 11.3 is now a
-   Mathlib equivalence of categories. Still to formalize are the standard
-   facts it opens up: the subobject classifier is the transcendental as an
-   object, the points of the topos are Book VI's points, and atonic worlds
-   are toposes without points.
+2. **The internal logic of the topos.** The equivalence of Section 11.3 is
+   a Mathlib equivalence of categories, and the points of the topos are
+   Book VI's points (Section 13.5). Still to formalize is that the subobject
+   classifier is the transcendental itself, appearing as an object.
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -3349,6 +3406,7 @@ appear in the worlds of the second (Section 19.1).
 | Efficacious part, organ | 488–490 | `efficacious`, `organ_mem_efficacious`, `organ_ill_defined`, `TreatsPoint`, `treatsPoint_iff_forall` | `Body.lean` |
 | Atonic worlds exist; classicization | 420, 444–446 | `regularCBA`, `regular_atonic`, `Tree.atonic`, `atonic_iff_no_isolate`, `Tree.classicization_kills_points` | `BookVI/Atonic.lean` |
 | Enough points; classical point spaces | 414–415, 441 | `enoughPoints_iff`, `enoughPoints_iff_atomic`, `classical_Int_eq`, `classicalRepr`, `Tree.not_discrete` | `BookVI/Spatial.lean` |
+| Points of the topos are Book VI's points; enough points | 416, 438–439, 444 | `SitePoint.toPoint`, `SitePoint.ofPoint`, `SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`, `SitePoint.isEmpty_iff`, `SitePoint.hasEnoughPoints_iff`, `Tree.site_isEmpty_point`, `Tree.world_not_hasEnoughPoints`, `chain_hasEnoughPoints`, `classical_hasEnoughPoints_iff` | `ToposPoints.lean` |
 | Book VI points in Book VII; "the world must not be atonic" | 474 | `Point.toPointLike`, `no_treatment_of_atonic` | `BookVI/Bodies.lean` |
 | Mathemes; dominant instance, unconscious, destinations | 49–63 | `Matheme.faithful`, `reactive`, `obscure`, `body_double_bar`, `destinations`, `faithful_mem_reactive`, `obscure_dearticulates` | `BookI/Matheme.lean` |
 | Present as predicate; negation of the trace | 52–61, 453 | `presentDeg_eq_E`, `mem_body_iff_conseq`, `eval_negTrace_imp`, `obscure_indep_body`, `furet_top` | `BookI/Semantics.lean` |
