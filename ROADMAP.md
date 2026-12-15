@@ -124,6 +124,7 @@
 - [x] Relations between different objects: many-sorted formulas over several objects, computed by forcing and by Badiou's operations (`WorldSorts.lean`); Badiou's relations (p. 337) are exactly the predicates the world's logic counts as total and functional, up to atoms, when the target obeys the postulate (`WorldRelations.lean`)
 - [x] Universal exposure and the closure of worlds (pp. 340–352): the source of every relation is a universal exponent, so every world is logically complete whatever its size; for every uncountable strong limit `κ` a closed world of size `κ` lacks products and graphs (Lemmas 1–2), repaired exactly by pairing (`Exposure.lean`)
 - [x] Split the postulate and see which proofs break: existence (restriction and gluing) against uniqueness (no clone of the trace); the treated points are exactly the treatable ones with no clone, and exactly the treatable ones when "other than `ε`" is read up to atoms; without existence the body matters; the negative results need only restriction; doubling is an isomorphism of worlds that empties the present (`BookI/PostulateSplit.lean`)
+- [x] What travels from world to world: Badiou's protocol of evaluation needs no postulate of materialism (`WorldProtocol.lean`); translating an object along a frame homomorphism keeps geometric statements exactly and positive ones at least, exactly the complete Heyting homomorphisms (open maps of locales) keep everything, and every frame homomorphism out of a classical world is one; small counterexamples for negation, double negation and an infinite "for all" (`WorldTranslation.lean`, `WorldTranslationExamples.lean`); a carried truth decides geometric statements as the old truth decides their translations, while the present need not travel (`BookI/TranslationPoints.lean`)
 
 ## Findings so far
 (See `paper/paper.md` for the full write-up.)
@@ -609,3 +610,79 @@
     (it must be bounded) and that "bounded iff SG" (`Sets^G` is bounded and fails
     SG; for a Grothendieck topos SG is localic). The substance of his split is
     standard.
+
+59. **Badiou's protocol of evaluation does not need the postulate of
+    materialism** (pp. 181–182, 250–251, 548). `WorldFormulas.lean` computed the
+    topos value of a first-order formula by Badiou's operations with existence
+    written in, for objects that obey the postulate. The postulate was used at
+    one place only: when "there exists" and "for all" run over all sections of
+    the sheaf of atoms, to say that each section is the atom of an element. For
+    any function of appearing every atom is the join of the real atoms localized
+    to its own degrees (`isAtom_apply_eq_iSup`) and a truth map is local, so a
+    ghost atom (a piece of an element that no element has, as in Kronecker's
+    indexing, p. 548) never changes a join or a meet. Hence `force_eltTuple'`
+    and `sentence_val'` hold for every object: the logic of a world does not
+    depend on the postulate; what the postulate buys is that sections are
+    elements, which matters for relations between objects and for points. This
+    is Fourman and Scott's `Ω`-set semantics in the library's packaging, and it
+    sharpens Findings 24 and 40. Note `paper/notes/world-translations.md`.
+60. **Geometric statements travel along every change of world, positive ones
+    can only gain** (pp. 66–67, 76, 171–172, 521). Model (mine): a change of
+    world is a frame homomorphism `g : T₂ → T₁`, and an object `(A, Id)` of the
+    new world is read in the old one as `(A, g ∘ Id)` (`Appearing.translate`,
+    Fourman and Scott's inverse image; the result need not obey the postulate and
+    needs none). For formulas built from relations by "and", "or" and "there
+    exists" (`IsGeom`) the value in the translated object is exactly `g` of the
+    new value (`evalR_translate_of_geom`; in the topos,
+    `force_translate_of_geom`). For those that also use "for all", and "implies"
+    or "not" with a geometric hypothesis (`IsPos`), it is at least that
+    (`le_evalR_translate_of_pos`). So a dependence between geometric statements
+    is carried (`dependence_carried`: `p ⇒ q = M` iff `p ≤ q`, p. 171), and a
+    positive sentence that is absolutely true stays absolutely true
+    (`sentence_carried_of_pos`), "all `A` are `B`" for geometric `A`, `B`
+    included.
+61. **Denials, double denials and infinite "for all" do not travel**
+    (`WorldTranslationExamples.lean`). Read the three-valued chain `0 < m < M`
+    in the four-valued classical world with `m ↦ {true}` (`chainHom`). A
+    proposition of degree `m` has the reverse `0` in the chain and `{false}`
+    after translation (`neg_not_kept`, strictly more), and "not not `R`" is
+    absolutely true in the chain and holds only at `true` after
+    (`double_neg_truth_lost`): a truth is lost by a change of logic. Read the
+    chain `… < 2 < 1 < 0` with a least element at infinity in the two-valued
+    world by `x ↦ (x ≠ µ)` (`finiteHom`, which is a point of the chain, so a
+    truth in Book VI's sense): in the countable object, "every `n` is large",
+    with `n` large to the degree `n`, has the value `µ`, and after translation
+    `M` (`forall_not_kept`). The point affirms every instance and not the
+    universal statement: a point is a model of the geometric fragment only,
+    which is what Book VI's definition (preserve `∩` and `Σ`, p. 438) builds in.
+62. **A translation keeps the whole logic exactly when it is an open map of
+    locales, and out of a classical world every translation does**
+    (`preservesLogic_iff`, `isCompleteHeyting_of_boolean`). A frame
+    homomorphism `g` gives the translated value `g(‖φ‖)` for every formula,
+    every object of every world over `T₂` and every interpretation of the
+    relations iff it preserves dependence (`⇨`) and arbitrary meets, that is,
+    iff it is a complete Heyting homomorphism, which is the standard
+    definition of an open locale map (nLab, "open morphism"; the equivalence
+    is cited, not formalized). The two formulas "`R` implies `S`" and "for all
+    `x`, `R(x)`" each force one of the two properties
+    (`PreservesLogic.map_himp`, `PreservesLogic.map_iInf`). When the transcendental
+    of the world being read is a complete Boolean algebra, every frame
+    homomorphism out of it is complete Heyting: the losses of Finding 61 need a
+    non-classical world.
+63. **The invariants travel, the present does not** (pp. 65–67, 76, 520–521;
+    `BookI/TranslationPoints.lean`). The old truth `x`, carried to the new
+    world by `carry g x = x ∘ g`, decides the geometric statements about the
+    objects of the new world exactly as `x` decides their translations
+    (`stalk_geom`; one way for positive ones, `stalk_pos`; and `Stalk`: what the
+    old truth sees of the translated object is what the carried truth sees of
+    the new one, `stalk_translate`). Along the translation of the two-place
+    world into the three-place world this holds for every object of the new
+    world, and still no body there treats the truth
+    (`invariants_travel_but_not_the_present`, with
+    `no_resurrection_into_three_places`). On the reading, mine, that Badiou's
+    "invariants", "the conjunction of four predicates: equality, confidence,
+    will and terror" (p. 521), are geometric statements, they cross every change
+    of world, while what does not cross (being treatable, negations, infinite
+    universals) is decided by the new logic. This refines Findings 52 and 53.
+    The text defines neither invariants nor a map between worlds, and calls
+    worlds "disjoined" (p. 520).
