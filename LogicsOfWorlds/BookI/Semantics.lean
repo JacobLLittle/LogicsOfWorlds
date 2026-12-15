@@ -11,7 +11,7 @@ Book I is written "as though" the Greater Logic were not yet available
 
 * the trace `ε` is "the prior inexistent which, under the effect of the site,
   has taken the maximal value. In the post-evental world, we therefore have
-  `Eε = M`" (dictionary, p. 597; Book V p. 394: "the generic form of the
+  `Eε = M`" (dictionary, p. 596; Book V p. 394: "the generic form of the
   evental trace, named `ε` in Book I");
 * the body is "composed of all the elements of a site which incorporate
   themselves to an evental present" (p. 581), i.e. `{x | Id(x, ε) = Ex}`
@@ -64,10 +64,10 @@ section Present
 variable {A : Type*} (C : BookV.Change T A)
 
 /-- The trace of the event: the former proper inexistent (Book V, p. 394;
-dictionary, p. 597). -/
+dictionary, p. 596). -/
 def trace : A := C.inex
 
-/-- After an event the trace exists maximally: `Eε = M` (p. 597). -/
+/-- After an event the trace exists maximally: `Eε = M` (p. 596). -/
 theorem trace_max {C : BookV.Change T A} (h : C.IsEvent) : C.after.E (trace C) = ⊤ :=
   h.absolutizes
 

@@ -186,7 +186,7 @@ theorem treats_iff_of_strict (hS : W.StrictMaterialist) (hε : W.E ε = ⊤) (P 
 /-! ## The present of an event -/
 
 /-- The present of an event: the points its body treats (p. 52; dictionary,
-p. 594: "a present is the set of consequences in a world of an evental
+p. 592: "a present is the set of consequences in a world of an evental
 trace. These consequences only unfold to the extent that a body is capable of
 holding some points"). -/
 def present (C : BookV.Change T A) : Set (PointLike T) := {P | Treats C.after (trace C) P}
@@ -267,8 +267,9 @@ def P : PointLike (Set (Fin 3)) where
   mono _ _ h hp := h hp
   top := Set.mem_univ _
 
-/-- It is a genuine point in the sense of Book VI (p. 433): it sends `µ` to 0
-and preserves `∩` and arbitrary `Σ`. -/
+/-- It is a genuine point in the sense of Book VI, "a surjective `∩`-`Σ`
+function of `T` on `{0, 1}`" (p. 441): it sends `µ` to 0 and preserves `∩`
+and arbitrary `Σ`. -/
 theorem isPoint : ¬ P.φ ⊥ ∧ (∀ p q, P.φ (p ⊓ q) ↔ P.φ p ∧ P.φ q) ∧
     ∀ S : Set (Set (Fin 3)), P.φ (sSup S) ↔ ∃ p ∈ S, P.φ p := by
   refine ⟨fun h => h, fun p q => Iff.rfl, fun S => ?_⟩
