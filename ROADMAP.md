@@ -46,6 +46,7 @@
 - [x] Package as a Mathlib `CategoryTheory.Equivalence` with `Sheaf` on the canonical topology (`WorldTopos.lean`: `World.equivSheaf`, `world_isGrothendieckTopos`)
 - [x] Badiou's category exactly as defined: a topos under the strict postulate, not under the existence reading (`StrictWorld.isGrothendieckTopos`, `LitWorld.not_isGrothendieckTopos`)
 - [x] Initial object and subobject classifier of a world; the "category of all the sheaves" of p. 295 is all of `Sh(T)` (`atomSheaves_isGrothendieckTopos`)
+- [x] Badiou's note on p. 548: sets indexed with and without the postulate form the same topos; the Kronecker tactic is an isomorphism there (`IndexedTopos.lean`)
 
 ## Milestone 9: Book VII (bodies) (done)
 - [x] Incorporation, body, compatibility, ε as envelope (formulas 1–7)
@@ -176,3 +177,9 @@
     under p. 251's reading (`LitWorld.not_isGrothendieckTopos`). The
     category of the atom sheaves themselves is all of `Sh(T)`
     (`atomSheaves_isGrothendieckTopos`).
+24. **The postulate of materialism does not change the topos** (note,
+    p. 548). Forgetting the postulate is an equivalence
+    `World T ≌ IndexedSet T` (`World.equivIndexed`); Badiou's Kronecker
+    tactic `A ↦ A*` adds one inexistent, which is an isomorphism in the topos
+    (`IndexedSet.kroneckerIso`), though only `A*` is materialist. So being
+    materialist is not invariant under isomorphism of the topos.

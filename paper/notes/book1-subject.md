@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 15 (Findings 26–31) and the correction in 14.3 (2026-12-15).*
+
 # Book I: the formal theory of the subject
 
 *Notes for the paper editor. Lean files: `LogicsOfWorlds/BookI/Matheme.lean`,
