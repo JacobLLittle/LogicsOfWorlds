@@ -1,7 +1,7 @@
 name = "LogicsOfWorlds"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["LogicsOfWorlds"]
+defaultTargets = ["LogicsOfWorlds", "BeingAndEvent"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -17,3 +17,6 @@ rev = "v4.37.0-rc2"
 
 [[lean_lib]]
 name = "LogicsOfWorlds"
+
+[[lean_lib]]
+name = "BeingAndEvent"
