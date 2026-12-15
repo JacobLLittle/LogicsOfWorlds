@@ -49,8 +49,9 @@ proof. Every result reported below compiles that way. The command
 | 8 | The sheaf structure Badiou attributes to objects exists for *every* `T`-set and needs no materialism. The postulate's real content is that every section comes from an element. | pp. 289–295 | Reframes the role of the postulate |
 | 9 | "The" proper inexistent is not unique, and Lemma 4 of the Book IV appendix infers uniqueness from "appear identical". Same element/atom conflation as Finding 1. | pp. 342, 349 | Recurring pattern |
 | 10 | P.8 ("a relation does not create difference") silently uses the postulate of materialism for the source object. | p. 338 | Hidden premise, within his assumptions |
+| 11 | "A world … is a Grothendieck topos" fails for his category of objects and relations: it has no initial object, in any world. | p. 295 | Real error in the book's culminating claim, as stated |
 
-Findings 1, 4, 6 and 9 share one root. Badiou repeatedly treats two
+Findings 1, 4, 6, 9 and 11 share one root. Badiou repeatedly treats two
 elements that prescribe the same atom as if they were the same element. He
 names this danger himself (the "ontological amphiboly", p. 258), but he does
 not carry the warning through the scholium or Book IV. Lean refuses to make
@@ -494,18 +495,71 @@ instance of the element/atom conflation.
 
 ---
 
-## 8. Next steps
+## 8. Is a world a Grothendieck topos?
 
-1. **Express the sheaf in Mathlib's category theory.** Make `Sec` a functor
-   `Tᵒᵖ ⥤ Type` and prove it is a sheaf for the canonical Grothendieck
-   topology on the frame `T`.
-2. **Test "a world is a Grothendieck topos."** With relations as morphisms,
-   the plausible precise claim is that the category of objects is equivalent
-   to sheaves on `T`. `materialist_iff_sections` and the universal-exposure
-   theorem are the main ingredients.
+**What Badiou claims.** The scholium ends:
+
+> "A world, as a site of being-there, is a Grothendieck topos." (p. 295)
+
+The natural precise reading is that the category whose objects are his
+objects (materialist `T`-sets) and whose morphisms are his relations (Book
+IV) is a Grothendieck topos.
+
+**What we proved** (`Topos.lean`, **Finding 11**). As defined, this
+category is not a topos, because it has no initial object. Every topos has
+one. The theorem `no_initial_object` holds for every transcendental `T`:
+for every object `I` there is an object `B` with two distinct relations
+`I → B`.
+
+**The argument.** By the postulate, `I` has an inexistent element `z`
+(Section 7.3). Let `B` be `I` with one extra inexistent point `∗` added
+(`withInexistent`); it still satisfies the postulate. The inclusion
+`I → B` is a relation. So is the map that agrees with the inclusion except
+that it sends `z` to `∗`. Both inexistents prescribe the same null atom, so
+no condition on relations can tell the two maps apart, yet they are
+different functions.
+
+**Interpretation.** This is the element/atom conflation once more, now at
+the level of the whole world. Appearing cannot distinguish two inexistents,
+but Badiou's morphisms are functions on elements, so they can. The repair is
+the one from Section 6: identify elements that prescribe the same atom.
+After that identification, objects correspond to sheaves of atoms, and the
+expected statement, that the category is equivalent to sheaves on `T`, is
+the classical Fourman–Scott theorem. Badiou's conclusion is right in spirit
+but false for the category he actually defines.
+
+---
+
+## 9. Interpretive choices and how much depends on them
+
+Lean checks that the proofs follow from the definitions. It cannot check
+that the definitions mean what Badiou means. This section lists every place
+where the translation needed a judgment call, the alternative readings, and
+which findings survive each.
+
+| Choice | Our reading | Alternative | Findings affected |
+|--------|-------------|-------------|-------------------|
+| Transcendental | A frame (complete Heyting algebra) | None; Badiou's four axioms are exactly the frame axioms | None |
+| "Real atom" (p. 250) | Prescribed by *some* element | Prescribed by a *unique* element, as worded | Under the alternative, almost no object satisfies the postulate, so Book III collapses. This is why we read it as existence (Finding 4). |
+| `b = a ⌠ p` (p. 254) and `ρ(a ⌠ p) = ρ(a) ⌠ p` (p. 337) | Statements about atoms: any element realizing the left atom is sent to one realizing the right | Badiou intends a *chosen* element `a ⌠ p` | Under the alternative one needs a choice function, which Badiou never specifies. Findings 1, 9 and 11 do not depend on this; Finding 10 does. |
+| "Element" in "only one element ε" (p. 294) and "the proper inexistent" | An element of the underlying set `A` | An atom, i.e. an element up to "appears identical" | Under the alternative, Findings 1 and 9 become correct statements; we then prove them (`complete_form`, `inexistent_atom`). But the alternative contradicts the text on p. 349, where Badiou explicitly argues from atom equality to element uniqueness. |
+| Morphisms of a world (p. 295) | Badiou's relations (Book IV) | Relations up to same-atom equivalence | Finding 11 holds for the literal reading. Under the alternative, the expected topos result should hold (Next steps). |
+| World (Book IV §3.1) | Transitive set closed under `⋃` and `P` | A model of ZFC, or a `V_κ` | Finding 7 holds for the stated conditions. Under the alternative, inaccessibility is the standard result, but Badiou does not assume it. |
+
+Findings 2, 3, 5, 6 and 7 do not depend on any choice in this table. The
+rest depend only on taking Badiou's word "element" to mean an element.
+
+---
+
+## 10. Next steps
+
+1. **Formalize the alternative readings** in the table above, so that Lean
+   checks both sides of each interpretive choice.
+2. **Prove the repaired topos claim.** Quotient by same atom and prove that
+   the resulting category is equivalent to sheaves on `T`, using Mathlib's
+   `CategoryTheory.Sites`.
 3. **Split the postulate.** Veilahti argues the postulate bundles two
-   assumptions. We can now state each half separately and see which results
-   need which.
+   assumptions. Test which results need which half.
 
 ---
 
@@ -541,3 +595,4 @@ instance of the element/atom conflation.
 | Relation, P.8–P.10 | 336–339 | `Relation`, `P8`, `P9`, `P10` |
 | Proper inexistent | 341–343 | `exists_inexistent`, `twoInexistents_spec` |
 | Universal exposure | 345–352 | `graphApp`, `graph_materialist`, `universal` |
+| World as topos | 295 | `no_initial_object` |

@@ -18,6 +18,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/Sheaf.lean` | Repair of the scholium: atoms form a sheaf on T; the postulate = every section comes from an element |
 | `LogicsOfWorlds/Relation.lean` | Book IV relations, P.8–P.10, the inexistent, universal exposure (second thesis of materialism) |
 | `LogicsOfWorlds/Worlds.lean` | Book IV ontology of worlds; counterexample to "inaccessible closure" |
+| `LogicsOfWorlds/Topos.lean` | "A world is a Grothendieck topos": his category has no initial object |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 

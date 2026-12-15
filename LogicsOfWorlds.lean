@@ -4,3 +4,4 @@ import LogicsOfWorlds.Functor
 import LogicsOfWorlds.Sheaf
 import LogicsOfWorlds.Relation
 import LogicsOfWorlds.Worlds
+import LogicsOfWorlds.Topos
