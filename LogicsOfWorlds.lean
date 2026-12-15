@@ -28,3 +28,4 @@ import LogicsOfWorlds.Audit
 import LogicsOfWorlds.FrameSite
 import LogicsOfWorlds.WorldTopos
 import LogicsOfWorlds.IndexedTopos
+import LogicsOfWorlds.Inaccessible

@@ -87,7 +87,7 @@
 - [x] "Inaccessible" in Badiou's own sense (strong limit): `V_(ω+ω)` qualifies, Finding 7 reclassified
 - [x] Formula 8 counterexample arises from a genuine event with a strict before-state
 - [x] p. 295 names the category of sheaves: Finding 11 reclassified; Badiou's Kronecker note (pp. 546–548) checked
-- [ ] Formalize the closed world `H` whose cardinality is not a strong limit (Statement 40 on Badiou's definition)
+- [x] Closed world `H` with ℶ_ω < |H| ≤ 2^ℶ_ω: Statement 40 false on Badiou's own definition (`Inaccessible.lean`), Finding 7 restored with a new witness
 
 ## Stretch
 - [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)

@@ -29,7 +29,8 @@ himself (dictionary, p. 581) as "cannot be obtained, on the basis of a smaller
 cardinal", by union or power set, and counts `ℵ₀` as inaccessible. That is
 an infinite strong limit cardinal, and `V_(ω+ω)` *does* meet it
 (`Audit.omega_omega_badiouInaccessible`). The counterexample below refutes
-only the standard reading.
+only the standard reading. The claim fails on Badiou's own reading too, with
+a different world: `Inaccessible.statement40_false`.
 -/
 
 namespace LogicsOfWorlds

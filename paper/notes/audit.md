@@ -58,24 +58,34 @@ infinite **strong limit** cardinal.
   establishes holds in every closed world. No element, no power set of an
   element and no union of an element reaches the cardinality of the world.
 
-**Is the dictionary claim then true?** Statement 40 says that every world's
-cardinality is inaccessible in this sense: no *smaller cardinal* reaches it.
-His proof only covers cardinalities of *elements* of the world. I believe
-the gap is real. The following argument is **not machine-checked**.
+**Is the dictionary claim then true? No, and this is now machine-checked**
+(`LogicsOfWorlds/Inaccessible.lean`, `statement40_false`). Statement 40
+says that every world's cardinality is inaccessible in Badiou's sense, i.e.
+that no *smaller cardinal* reaches it. His proof only covers the
+cardinalities of *elements* of the world. The gap is real.
 
-Let `H` be the set of all `z` such that, for every `y` in the transitive
-closure of `{z}` and every `k`, the `k`-fold union `⋃^k y` has cardinality
-`< ℶ_ω`. Then `H` is transitive and closed under union and power set, so it
-is a closed world. Its elements all have cardinality `< ℶ_ω`. But it
-contains `ℶ_ω^ℵ₀` distinct sets of the form `{w₀, w₁, …}`, where `w_n` is an
-`n`-fold singleton of a subset of `V_(ω+n)`. By König's theorem
-`ℶ_ω^ℵ₀ > ℶ_ω`, while `|H| ≤ 2^ℶ_ω`. So the smaller cardinal `ℶ_ω`
-reaches `|H|` by one power set, and `|H|` is not Badiou-inaccessible. If
-this is right, Statement 40 is false even on Badiou's own definition, but
-the witness is `H`, not `V_(ω+ω)`. The failure is subtle: a world can be
-much larger than everything in it. I suggest the paper state Finding 7 this
-way and flag the `H` argument as unverified. Formalizing it is listed in
-ROADMAP.
+- `H` is the set of all `z` of rank below `ω·3` all of whose iterated unions
+  `⋃^k z` have fewer than `ℶ_ω` elements. It is transitive and closed under
+  dissemination and totalization (`H_closed`), and every element of it has
+  fewer than `ℶ_ω` elements.
+- `|H| ≤ 2^ℶ_ω` (`card_H_le`), by induction on rank.
+- `|H| > ℶ_ω` (`κ_lt_card_H`), by König's theorem. Choose a subset `u_n` of
+  `V_(ω+n)` for every `n`, and bury `u_n` under `n` singletons. The set of
+  the results lies in `H`, because its `k`-fold union only reaches the
+  `u_n` with `n ≤ k`. There are `∏ₙ 2^ℶₙ > ℶ_ω` such sets.
+
+So `ℶ_ω < |H| ≤ 2^ℶ_ω`. The smaller cardinal `ℶ_ω` reaches `|H|` by a
+single totalization, and `|H|` is not inaccessible even in Badiou's weak
+sense.
+
+**Verdict on Finding 7.** The finding is **restored with a new witness**.
+On Badiou's own definition, "every world is measured by an inaccessible
+cardinal" is false. The witness is `H`, not `V_(ω+ω)`, which does satisfy
+his definition. What his demonstration on pp. 333–334 proves is the
+element-level statement (`closedWorld_element_bounds`). The step from "no
+being in the world reaches its size" to "no smaller cardinal does" is
+where it fails: a world can be strictly larger than all of its beings by
+more than one power-set step.
 
 ### 2.2 Finding 11 (topos) concerns a reading the text does not state
 
@@ -205,9 +215,9 @@ exposition" `A* = {∅} ∪ {{x} | x ∈ A}`.
 ## 7. Suggested changes to the paper
 
 1. Finding 7: rewrite as in §2.1. Badiou's own definition is the strong
-   limit one; `V_(ω+ω)` meets it; his proof establishes only the
-   element-level bound; the dictionary claim appears to fail via `H`
-   (unverified).
+   limit one, and `V_(ω+ω)` meets it. His proof establishes only the
+   element-level bound. The claim still fails on his definition, with the
+   machine-checked witness `H` (`Inaccessible.lean`).
 2. Finding 11: reclassify as in §2.2. In §2.2 and §17.1 of the paper,
    "Morphisms of a world: Badiou's relations" should read "sheaf
    morphisms, per p. 295".
