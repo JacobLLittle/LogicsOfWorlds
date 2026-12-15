@@ -29,7 +29,14 @@
 - [x] Relations, P.8–P.10, proper inexistent, universal exposure (second thesis of materialism)
 - [ ] Category of objects ≃ sheaves on T ("a world is a Grothendieck topos")
 
-Book V (change, events) is being handled on a separate branch.
+## Milestone 7: Book V, the four forms of change (done)
+- [x] Site: `A ∈ A` impossible in ZF (`ZFSet`), site modelled by a designated element
+- [x] Consequence, real affection, modification, fact, singularity, strong singularity
+- [x] Every line of the Table of the forms of change (p. 395); no strong singularity in one indexing
+- [x] Event as a passage between two indexings: absolutization of the inexistent, destruction theorem
+- [x] Counterexamples: an event with no death; an event where only the site dies
+- [ ] Partial sublation (facts raising the inexistent to degree p) as a graded notion
+- [ ] Events that change the transcendental itself, not only the indexing
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)
