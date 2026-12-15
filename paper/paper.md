@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–53; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–55; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -4139,6 +4139,140 @@ size. It is the same kind of fact that decided Finding 7 in Section 9.3,
 where `ℶ_ω`, approached by a countable sequence, could be outrun by a world
 built from countably many levels.
 
+### 24.1 Meditations 27–29: the constructible universe (Findings 54–55)
+
+*Lean:* `BeingAndEvent/Constructible.lean`, `ConstructibleReals.lean`, on the
+vendored constructible library `ZFCForcing/Constructible/` (Gödel's inner
+model theorem, `V = L` in `L`, `L ⊨ CH`; Chucheng Xiang's work, credited in
+Section 26 and Appendix B).
+
+**What Badiou says.** Meditation 27 names three orientations of thought about
+the excess of the state, and ties each to a doctrine: "To the first
+orientation corresponds the doctrine of constructible sets, created by Godel
+and refined by Jensen. To the second orientation corresponds the doctrine of
+generic sets, created by Cohen. The correspondence for the third is the
+doctrine of large cardinals" (p. 284). Meditation 28 is the philosophical
+portrait of the first, nominalism: "there is no place for an event to take
+place" (p. 289). Meditation 29 (pp. 295–314) is the mathematics. For a set
+`a`, `D(a)` is the set of parts of `a` definable by an explicit formula
+"whose field of application, parameters, and quantifiers are solely referred
+to a itself" (p. 297), so that "'there exists' is understood as 'there exists
+in a'" (p. 297). Then `L₀ = ∅`, `L_{S(α)} = D(L_α)`, unions at limits
+(p. 298), and a set is constructible if it belongs to some level. Badiou
+argues that the hypothesis that every set is constructible is irrefutable
+(p. 300), that it makes foundation and choice theorems (pp. 304–306), that it
+gives the generalized continuum hypothesis (pp. 307–309), and that large
+cardinals show how narrow `L` is (pp. 309–314). Appendix 4 (pp. 453–455)
+proves that every ordinal is constructible.
+
+**What checks out.** Almost all of it, and much of it by the vendored library,
+which proves all of ZFC in `L` and not only Badiou's seven axioms. The claim
+that the hypothesis is irrefutable is a theorem: if ZFC has a model, so does
+ZFC together with "every set is constructible" (`VeqL_consistent`), by the
+relativization argument Badiou gives on p. 300. His exercise on p. 299, that
+a constructible set first appears at a successor level, as a definable part
+of the level before, is proved (`birthL_succ`). Foundation from the levels
+(pp. 304–305) is his argument, formalized as written: if `y ∈ x` and `x` is
+constructible then `y` is born strictly earlier (`birthL_mem_lt`,
+`InL_not_mem_self`, `wellFounded_L_of_ordinals`). Union and "ordinal" are
+absolute for `L`, `val_sUnionM` being Badiou's own example (pp. 302–303), and
+every cardinal of the universe is a cardinal of `L`
+(`isCardinalM_L_of_isCardinalM`), the direction of p. 307 that is a theorem;
+the converse is, as he says, possible and never provable in ZFC. The global
+well-order and choice in `L` (`LModel_models_axChoice`) and `L ⊨ CH`
+(`LModel_models_CH`, for `α = 0`) are confirmed; the generalized hypothesis,
+Scott's and Rowbottom's theorems and the large cardinal definitions rest on
+the literature and are not formalized. Meditation 28's two small pieces of
+mathematics (ordinals as "transitive intrications", p. 286; the pure
+ultra-one indistinguishable from its singleton, pp. 289–290) are
+extensionality and are right.
+
+**Finding 54: "the classic sets of active mathematics … are all
+constructible" (p. 303) is not a theorem.** Badiou writes: "no mathematician
+could ever exhibit a non-constructible multiple. The classic sets of active
+mathematics (whole numbers, real and complex numbers, functional spaces,
+etc.) are all constructible" (p. 303). For the whole numbers this is true
+(`InL_of_ord`). For the real numbers it is false as a statement about ZFC, and
+much stronger than the continuum hypothesis: if every real of a model `N` of
+ZFC is constructible in `N`, then `N ⊨ CH` (`CH_of_reals_constructible`;
+likewise `CH_of_powerset_omega_constructible` for the set of reals). The proof
+is Gödel's argument relativized: `L ⊨ CH` gives a bijection between the reals
+of `L` and `ω₁^L`, it is still a bijection in `N`, the reals of `L` are those
+of `N` by hypothesis, and `ω₁^L ⊆ ω₁^N`. And in the Cohen extension `S(♀)` of
+Meditation 36, which satisfies `¬CH`, there is a non-constructible real and
+the set of reals is not constructible
+(`cohen_extension_has_nonconstructible_real`,
+`cohen_extension_powerset_not_constructible`). The remark thus contains, on
+p. 303 and as an observation, the result he derives on pp. 307–309 as a
+consequence: that the state of `ω₀` is as small as possible. If
+constructibility of the reals were an empirical given, so would be CH. What is
+true is what he says on p. 310: "Without the possibility of exhibiting at least
+one non-constructible set one cannot know to what degree constructivist thought
+deprives us of multiples". For the continuum the loss is calculable once the
+model is given: in the Cohen extension `L` thinks the continuum is `ω₁` while it
+is at least `ω₂`.
+
+The nominalist reason for irrefutability fails in the same way. Badiou says:
+"The nominalist is always justified in saying that this counter-example,
+because it has been isolated and described, is in fact an example" (p. 289),
+and "if you demonstrate that such a set is not constructible, it is because you
+were able to construct it" (pp. 299–300). This looks like a principle:
+whatever the language can pick out is constructible. It is not. The definition
+that builds the hierarchy is *immanent*: its quantifiers range over the level
+alone. But set theory also defines sets by formulas whose quantifiers range
+over everything, and "the set of all subsets of `ω`" is one, with no
+parameters; in the Cohen extension it is defined and not constructible. What
+is true is the weaker statement that ZFC cannot *prove* of any defined set that
+it is not constructible, because `V = L` is consistent. The reason is
+relativization, not that definition is construction. Badiou says what escapes
+it: the aporia of the indiscernible "can be circumvented … such is the entire
+point of the thought of the generic" (p. 300). The Lean theorem is such a
+circumvention for the reals: not exhibited, but guaranteed by `¬CH`.
+
+**Finding 55: four slips of exposition in Meditation 29, and one unstated
+axiom in Appendix 4.** None changes a conclusion.
+
+1. *p. 298.* "There is only one such part: {∅}" for the definable parts of
+   `∅`. The only definable part of `∅` is `∅`; `{∅}` is the set `D(∅)` of
+   definable parts (`defPow_empty`, `L_one`). Appendix 4 (p. 453) has it right.
+2. *p. 308, first.* "`|L_{S(ω_α)}| = ω_{S(α)}`" where `L_{ω_{S(α)}}` is meant.
+   For infinite `β`, `|L_β| = |β|`, so `|L_{S(ω_α)}| = ω_α`. The previous
+   sentence has the right index.
+3. *p. 308, second.* "`|pᴸ(ω_α)| < ω_{S(α)}`" where `≤` is needed. As
+   printed it contradicts Cantor's theorem together with the fact that no
+   cardinal lies between `ω_α` and its successor
+   (`not_cardLt_between`, `not_cardLt_powerset_succCardM`). The text says "at
+   the most equal" just before, so `≤` is the intent.
+4. *p. 311.* The first inaccessible is said to be "the πth inaccessible
+   cardinal". The first inaccessible has no inaccessible below it. The
+   property, `π` inaccessibles below `π`, belongs to a Mahlo cardinal, which
+   is the thing being introduced. A garbled sentence, perhaps in translation.
+5. *Appendix 4.* The proof that every ordinal is constructible takes "the
+   level `L_γ` as the maximum of the levels to which the elements of α
+   belong". That needs the image of `α` under "first level containing `β`" to
+   be a set, that is, Replacement, which is not said. The library proves
+   `α ⊆ L_α` by induction instead (`InL_of_ord`).
+
+**What it means.** The first orientation of Meditation 27 gives the minimal
+state: with constructibility, the excess of the state is normalized, "the
+state succeeds the situation" (p. 309). Findings 54 and 53 together show the
+price. Constructibility is not an empirical feature of mathematical practice
+but a decision about the real line, which Cohen's extension reverses without
+any large cardinal; and the argument that the nameable is all there is does
+not survive the difference between defining inside a level and defining over
+the universe. Foundation as a theorem (pp. 304–305) changes the status of the
+exclusion of the event, from decided to deduced, but not its content: the
+generic extension also satisfies foundation. In the paper's terms, Badiou's
+three orientations are three answers to one question, and what Lean adds is
+that the first answer is consistent, and also that it is a *choice*, not a
+description of what mathematicians meet.
+
+**Not done.** GCH in `L` for every `ω_α` (the library has `α = 0`); the
+absoluteness of the level function; Gödel's relative consistency of choice from
+ZF (the library takes choice in the ambient model); an explicit non-constructible
+real in `S(♀)` (the Cohen real itself); Scott, Rowbottom and the large
+cardinals, which are literature.
+
 ## 25. Conditions, the generic and its names (Meditations 33–34)
 
 ### 25.1 What Badiou says
@@ -4741,6 +4875,8 @@ construction need repairs, and both repairs are small.
 | 47 | Negation in forcing is modal | 415 | Observation: true for strong forcing only; for density-closed forcing `¬¬A` is forced exactly where `A` is | `Subject.forces_not_not_iff` |
 | 52 | The generic extension adds no ordinal | 384–386, 428, 475 | True; the proof on p. 385 only excludes the canonical name of a would-be new ordinal, and the rank bound for arbitrary names is the missing step | `Subject.ordinal_subset_nameRank`, `Subject.ordinals_exactly` |
 | 53 | Cohen's theorem for every cardinal `δ > ω₁` in Badiou's order (`δ` first, then the extension); every cardinal of `S(♀)` comes from `S` | 420–428 | **Confirmed**; two slips: the summary's "any given cardinal of that extension" (p. 428, k) reverses its quantifiers, and p. 424 prints `>` where the construction gives `≥` | `Subject.errancy_of_excess_any`, `cohenAt_maintains_cardinals`, `cardinals_of_extension`, `errancy_of_excess_surpass`, `no_extension_surpasses_every_cardinal` |
+| 54 | "The classic sets of active mathematics … are all constructible" is not a theorem; for the reals it is stronger than CH and false in Meditation 36's extension; the nominalist reason for the irrefutability of constructibility fails as a principle (irrefutability itself is right) | 289, 299–300, 303 | **False** as a claim about ZFC; true for whole numbers | `CH_of_reals_constructible`, `CH_of_powerset_omega_constructible`, `cohen_extension_has_nonconstructible_real`, `cohen_extension_powerset_not_constructible`, `VeqL_consistent` |
+| 55 | Meditation 29 otherwise checks out; four slips (p. 298 "only one such part: {∅}"; p. 308 `L_{S(ω_α)}` for `L_{ω_{S(α)}}`, and `<` for `≤`; p. 311 the first inaccessible as "the πth") and Appendix 4 uses Replacement unstated | 298, 308, 311, 453–455 | Slips of exposition; conclusions right | `defPow_empty`, `L_one`, `birthL_succ`, `birthL_mem_lt`, `not_cardLt_powerset_succCardM`, `InL_of_ord` |
 | — | The void, nature does not exist, infinity as a second decision, no event, the indiscernible exists and is not in `S`, names, nothing disappears, principle of inexistents, Appendices 8–10 | various | Verified as stated (Remarks R8, R9 for small slips) | Sections 21–27 |
 
 **What it means.** The mathematics of *Being and Event* is in better shape
@@ -4755,7 +4891,10 @@ continuum hypothesis are theorems (Finding 41). The one claim with real
 philosophical weight that fails is Meditation 35's "it is not possible to
 modify the established veracity of a statement" (Finding 43): a truth can
 change what is true in a situation, and Badiou's own doctrine of
-disqualification needs it to. Nothing like the amphiboly of Section 16
+disqualification needs it to. A second claim with weight is Meditation 29's
+remark that the classic sets of active mathematics are all constructible,
+which for the reals is stronger than CH and false in the generic extension
+(Finding 54); the rest of that meditation checks out (Finding 55). Nothing like the amphiboly of Section 16
 appears, and the reason is instructive: in pure set theory, identity is
 extensional, and there is no gap between appearing identical and being
 identical for an error to fall into. The amphiboly is a problem of the
@@ -4886,6 +5025,7 @@ appear in the worlds of the second (Section 19.1).
 | Appendices 9–12: Cohen's conditions, the collapse, antichains | 420–426, 471–479 | `TCond.incompatible_iff`, `TCond.exists_generic_parts`, `CCond.exists_generic_onto`, `CCond.appendix11_gap`, `card_le_mul_of_cover`, `TCond.antichain_countable`, `TCond.printed_antichain_slip`, `TCond.exists_infinite_antichain` | `CohenConditions.lean` |
 | The generic extension adds no ordinal; ordinals of `S(♀)` are the images of those of `S` | 384–386, 428, 475 | `Subject.ordinal_subset_nameRank`, `Subject.ordinals_exactly`, `Subject.exists_ordinal_embed`, `Subject.ordinals_persist` | `Ordinals.lean` |
 | Cohen's theorem for every cardinal; cardinals maintained and exactly those of `S`; strict version; no extension exceeds all its cardinals | 420–428 | `cohenPosetAt`, `cohenPosetAt_ccc`, `cohenAt_models_not_CH`, `errancy_of_excess_any`, `cohenAt_maintains_cardinals`, `cardinals_of_extension`, `errancy_of_excess_surpass`, `no_extension_surpasses_every_cardinal`, `exists_cardinal_not_le_parts` | `Subject.lean`, `ZFCForcing/Cohen/CohenForcing.lean` |
+| Constructible universe: `D(a)`, `L_α`, irrefutability of `V = L`, foundation and choice from the levels, absoluteness, `L ⊨ CH`; the reals and constructibility | 296–309, 453–455 | `defPow_empty`, `L_one`, `birthL_succ`, `birthL_mem_lt`, `InL_not_mem_self`, `wellFounded_L_of_ordinals`, `not_cardLt_between`, `not_cardLt_powerset_succCardM`, `VeqL_consistent`, `val_sUnionM`, `isCardinalM_L_of_isCardinalM`, `CH_of_reals_constructible`, `CH_of_powerset_omega_constructible`, `cohen_extension_has_nonconstructible_real`, `cohen_extension_powerset_not_constructible`; library: `L_M`, `InL_of_ord`, `LModel_models_ZFC`, `LModel_models_axChoice`, `LModel_models_CH` | `Constructible.lean`, `ConstructibleReals.lean`, `ZFCForcing/Constructible/` |
 | Forcing library (not ours): countable models of ZFC, Kunen's forcing, truth lemma, Cohen and `L` | — | `Forces`, `ForcingExt`, `ZFC_consistent` | `ZFCForcing/` (Chucheng Xiang, `zfc-forcing-lean`, Apache 2.0) |
 
 ## Appendix B. Checking the results yourself
