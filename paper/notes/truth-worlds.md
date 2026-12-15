@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 14.5 (Finding 51), with edits to Sections 2.2, 14.6, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: which worlds admit a truth
 
 File: `LogicsOfWorlds/BookI/TruthWorlds.lean`. It compiles with no `sorry`,
