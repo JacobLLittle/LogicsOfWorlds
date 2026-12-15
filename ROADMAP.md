@@ -105,7 +105,7 @@
 
 ## Stretch
 - [x] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott) (`WorldTopos.lean`)
-- [ ] Book VI points = points of the topos `Sh(T)`; atonic worlds are toposes without points
+- [x] Book VI points = points of the topos `Sh(T)`; enough points = Mathlib `HasEnoughPoints`; atonic worlds are toposes without points (`ToposPoints.lean`)
 - [ ] The subobject classifier of a world is the transcendental as an object, `p ↦ {q | q ≤ p}`
 - [ ] Split the postulate into Veilahti's two halves and see which proofs break
 
@@ -217,3 +217,10 @@
     exist; under foundation the excess is just `α ∉ α`
     (`point_of_excess`, `russellPart_eq_self`). The indiscernibility theorem
     of Meditations 33–34 is verified exactly as stated (`exists_indiscernible`).
+29. **Book VI's points are the points of Book III's topos** (pp. 295,
+    438–439). Fiber functors on the site of territories (Mathlib's
+    `GrothendieckTopology.Point`) are, up to isomorphism, exactly Badiou's
+    points (`SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`), and
+    the topos has enough points iff Badiou's points summarize the world
+    (`SitePoint.hasEnoughPoints_iff`). The explicit atonic world is a
+    Grothendieck topos without points (`Tree.site_isEmpty_point`).
