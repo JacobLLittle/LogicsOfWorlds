@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 11.9 (Finding 49), with a pointer from Section 10.6 and rows in Sections 2.1, 2.2, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: relations between different objects
 
 Files: `LogicsOfWorlds/WorldSorts.lean` (formulas over several objects) and
