@@ -103,7 +103,7 @@ which the Greater Logic rests. Its page numbers refer to that book.
 
 Two kinds of result are reported, and they are labelled differently.
 
-- **Findings** (numbered 1–55; 35–39 and 41–47 concern *Being and Event*)
+- **Findings** (numbered 1–60; 35–39 and 41–47 concern *Being and Event*)
   are machine-checked. A Lean file states the
   claim or its negation and proves it.
 - **Remarks** (R1, R2, …) come from close reading of the text. They point to
@@ -296,6 +296,11 @@ analysed in Section 16.
 | 20 | Points are said to "conserve the reverse"; they do not in any non-classical world. Harmless. | 439–440 | False remark | — |
 | 26 | The operations are counted as four, with negation named twice; the fifth is extinction. | 49 | Wording slip | — |
 | 31 | The amorous trace is `u ≤ m, f` in the text and `m, f ≤ u` in Table 1.1; these are not equivalent. | 74, 77 | Inconsistent wording | — |
+| 56 | Read as forcing, the Greater Logic's `⇒` gives a world of conditions whose statements are regular degrees, so a classical atonic world with no points, while the generic point lives in the world of conditions: a truth is a point of the information, never of the statements. The names form an object with no inexistent. This is our reading, not Badiou's text. | 69–72, 586 | Reading, machine-checked | Interpretive choice (17.1) |
+| 57 | "The event fixes the measure" (`ε ⇒ {St (A) = α}`): in Cohen's world every trace, even the empty condition, forces `¬CH`; the choice of conditions fixes the measure, and errancy lives between choices. | 72 | Imprecise | Which object fixes |
+| 58 | Errant needs an infinite `A` (for finite `A` the measure is `2ⁿ`); Cantor and König bound it, so it is never `ℵ_ω` for countable `A`; p. 549's "more or less arbitrary" holds only with its "more or less". | 69–70, 549 | Observation | — |
+| 59 | Resurrection: every point is carried along every change of world (eternity is cheap); the exact criterion for treatment is `resurrects_iff_coatom`; the new event, trace and body are irrelevant; nothing returns into a truthless world. | 65–67 | Observation | — |
+| 60 | "What suspends the consequences of a truth cannot simply amount to a change in the rules of appearing" (p. 66) fails: the change from a two-place to a three-place world alone suspends a truth, and the truth returns when the logic does. | 66 | False statement | Change of logic vs act |
 | 48 | Of the inexistent, "from the point of view of appearing x is absolutely non-identical to itself": under the literal clause for negation this makes "something is not identical to itself" `M` and the law of identity `µ` in every world. In the topos both are reversed; Badiou's self-correction in the same sentence ("it does not let any identity to another appear") matches the topos. | 247 | Inconsistent wording (self-corrected) | Elements vs. degrees of existence |
 | 4 | "Real atom" is defined by a *single* prescribing element, contradicting P.2 on the next page. | 250–252 | Inconsistent wording | Amphiboly |
 | 5 | Lemma Ψ cites P.5 for a step that needs P.6. | 264 | Citation slip | — |
@@ -3415,14 +3420,213 @@ equivalent.
 - **Resurrection**, the reactivation of a truth in a new world (Spartacus,
   Toussaint-Louverture, the Spartakists), needs a notion of truth as a
   generic subset and maps between worlds with different transcendentals.
-  Neither is formalized yet.
+  Both are supplied by our own reading, not by the text: truths as points of
+  the world of conditions and worlds related by frame homomorphisms
+  (Section 15.5, Findings 56 and 59–60).
 - **The political trace** `ε ⇒ (St(A) = α)` (p. 72) fixes "the errant
   superpower of the state", which in *Being and Event* is the undetermined
-  excess of `|P(A)|` over `|A|`. Formalizing it would need forcing.
+  excess of `|P(A)|` over `|A|`. With `⇒` read as forcing (Finding 56) it can
+  be stated and checked (Findings 57–58).
 - **The tables of affects and names** (pp. 77–78) are a classification, not a
   theory; there is nothing to prove.
 
-### 15.5 What it means
+### 15.5 Resurrection and the political trace, read with forcing (Findings 56–60)
+
+*Lean:* `BookI/PoliticalTrace.lean` and `BookI/Resurrection.lean`, the first
+files of the *Logics of Worlds* library to import the *Being and Event*
+library (Part IV).
+
+**What Badiou says: the political trace.** Book I sorts subjects by their
+truth. For politics, "the world exposes a variant of the gap between the
+state and the affirmative capacity of the mass of people, between A
+(presentation) and St (A) (representation)" (p. 72). The distance between the
+state and the mass possesses "the characteristic of being errant or without
+measure" (p. 69); the power of the state "is devoid of any fixed measure. It
+is like a superpower without a concept" (p. 70). If the event is political,
+what endures from its site "is a trace, a fixed measure of the power of the
+state, a halting-point (for thought) to the errant character of this power"
+(p. 70), and the typology states it in one line: "The superpower of St (A) is
+errant. The event fixes it: ε ⇒ {St (A) = α}" (p. 72). The mathematics behind
+"errant" is named elsewhere, never as forcing: "theorems of Gödel and Cohen"
+(p. 357), and, in the Notes, that for an infinite set the set of parts may
+have "a more or less arbitrary cardinality, in any case one that is as large
+as one wants" (p. 549). The dictionary adds that the consequences of the
+trace form "a generic set in the sense given to this word by the
+mathematician Paul Cohen" (p. 586).
+
+**What Badiou says: resurrection.** Production, denial and occultation have a
+fourth destination: "a resurrection presupposes a new world, which generates
+the context for a new event, a new trace, a new body—in short, a
+truth-procedure under whose rule the occulted fragment places itself after
+having been extracted from its occultation" (p. 65). Archimedes's writings
+"became unreadable, in a very precise sense: they were in discord with all
+the subjective formalisms" (p. 66) until Galileo, Pascal and Fermat. From
+this comes a principle and a definition:
+
+> "every truth is eternal; of no truth can it be said, under the pretext that
+> its historical world has disintegrated, that it is lost forever. That which
+> suspends the consequences of a truth cannot simply amount to a change in the
+> rules of appearing. An act is needed, of denial or occultation" (p. 66)
+
+> "every faithful subject can also reincorporate into the evental present the
+> fragment of truth whose bygone present had sunk under the bar of
+> occultation. It is this reincorporation that we call resurrection" (p. 66)
+
+The whole is "an empirical historicization of the eternity of truths"
+(p. 67). The book has no map between worlds; Books II to VII treat one world
+at a time.
+
+**Three choices that are ours, not Badiou's** (see Section 17.1). Neither
+passage can be checked without a model, and every verdict below depends on
+three decisions. (1) `⇒` is read as the forcing relation: the formula
+`ε ⇒ φ` uses the dependence of Book II (p. 171), and we take the conditions
+of a forcing poset, ordered by "says more" (Badiou's domination, p. 365), and
+the lower sets of that preorder as the transcendental, so that `ε ⇒ φ` is
+Kripke–Joyal implication, which is Kunen's weak forcing as the vendored
+library defines it. (The correspondence between forcing and Heyting-valued
+and sheaf semantics is classical, Scott–Solovay and Fourman–Scott; only the
+fit with the library's concrete relation is new.) (2) The trace is a condition,
+existing at exactly the conditions that extend it, which fits Book V's
+`Eε = µ` before the event and `M` after, at the generic point. (3) A change
+of world is a frame homomorphism `g : T₂ → T₁`, reading each new degree as an
+old one, which carries every old point `x` to the new point `x ∘ g`. This is
+the weakest notion giving "the same truth in another world" any content, and
+it is functorial.
+
+**Finding 56: the Greater Logic's `⇒` is forcing, and statements and truths
+live in different worlds.** The *world of conditions* is the lower sets of a
+forcing poset, a complete Heyting algebra, so a transcendental in Book II's
+sense. A statement gets as its degree the set of conditions that force it.
+Implication is dependence (`value_imp`), negation is the reverse
+(`value_not`), "for all" is the meet over names (`value_all`). An equation
+between names has a symmetric transitive value and every name exists to the
+maximal degree (`nameEq_self`), so the names form an object of the world
+(`namesAppearing`) with no proper inexistent; that is why the plain "for all"
+of p. 181, which fails in general (Finding 40), is harmless here. A point
+of this world is a filter of conditions (`filterPoint`), and a *generic*
+filter is a point that decides every sentence as the extension does
+(`filterPoint_value`, the truth lemma of Meditation 36). Then `⇒` is forcing
+on the nose: `(↓ε ⇨ value φ) = M` iff `ε ⊩ φ` (`trace_imp_eq_top_iff`), and
+after the event, if `ε` is in the generic part, `φ` holds in the extension
+(`veridical_of_trace`); with Book V's trace, `ε ⇒ X` is vacuously `M` before
+and worth `X` after (`trace_imp_before`, `trace_imp_after`). A statement is
+*errant* exactly when some condition forces it and some forces its negation
+(`errant_iff`), Badiou's aleatory third case (p. 414, in the corrected form
+of Finding 42). New structure: every value of a statement is a *regular*
+degree (`value_isRegular`), because forcing is dense. So statements live in
+the classical world of regular degrees, the Cohen algebra of
+`BookVI/Atonic.lean`, which under Badiou's principle of choice (every
+condition has two incompatible extensions, p. 365) is atonic and has no point
+at all (`split_of_choice`, `regular_world_atonic`), while the world of
+conditions has the generic point (`generic_point_not_a_statement_point`). **A
+truth is a point of the world of information, never of the world of
+statements.** One trace is never generic either: the filter generated by one
+condition misses the dense set of conditions that are stronger or
+incompatible (`principal_filter_not_generic`), and a generic part is never an
+element of the situation it is generic for (`generic_not_named`, the
+counterpart of Finding 41's `IsGeneric.notMem` for models of ZFC). This
+reading is ours; it fits Badiou's own dictionary entry (p. 586) and his
+saying that a truth is "constructed as the generic part of a world" (p. 63).
+
+**Finding 57: the event does not fix the measure; the choice of conditions
+does.** Badiou writes that the event fixes the power of the state
+(`ε ⇒ {St (A) = α}`, p. 72). In Cohen's own world the value of "the continuum
+hypothesis fails" is `M` and that of CH is `µ` (`cohen_value_not_CH`,
+`cohen_value_CH`; for conditions over any cardinal above `ω₁`,
+`cohenAt_value_not_CH`). So `ε ⇒ ¬CH` holds for *every* condition, even the
+empty one (`cohen_trace_fixes_measure`), and every generic point affirms it
+(`cohen_point_fixes_measure`): the trace selects nothing. What differs is the
+forcing notion, and over one situation there are several: a countable
+situation satisfying CH, the constructible universe of a countable model, over
+which Cohen's conditions force `¬CH` from the empty condition
+(`forcing_notions_differ`). Errancy lives *between* choices of conditions, and
+inside one world a statement is errant only if conditions on both sides can
+be reached. By the standard homogeneity of Cohen's poset (not formalized), no
+sentence about the ground situation with ground parameters is errant in a
+Cohen world; the errancy there belongs to statements about the generic. To
+make a trace decide a measure one needs a different poset, a sum of
+incompatible branches each forcing its own value, a legitimate site for a
+political event but not Cohen's. So Badiou's sentence is true of a suitably
+designed site and imprecise as a reading of Meditation 36: the design of the
+site fixes the measure, and the trace only says in which branch we are.
+
+**Finding 58: errant, but not lawless.** "Without measure" (pp. 69, 70, 549)
+means unbounded and undecided, not arbitrary. The state of a presentation
+always exceeds it (`state_exceeds`, Cantor), for a finite presentation the
+measure is `2ⁿ` in every situation, so there is nothing to fix
+(`finite_measure`), and for an infinite one it has cofinality above `#A`
+(`measure_cofinality`, König), so for a countable presentation it is never
+`ℵ_ω` or any cardinal of countable cofinality (`measure_ne_aleph_omega`).
+Errancy needs an infinite `A`, and p. 549's "more or less arbitrary" is right
+only with its "more or less". It is the same fact as Findings 37 and 53, seen
+from the Greater Logic.
+
+**Finding 59: resurrection, eternity is cheap, and the new event is
+irrelevant.** Along every translation every point goes to a point and carrying
+composes (`carry`, `carry_id`, `carry_comp`). In this sense "every truth is
+eternal" and "a circulation of the present" (p. 67) are both true, and cheap.
+What is not cheap is treatment. The old point is *resurrected*, that is, its
+image is treatable by a body of the new world, exactly when the non-maximal
+new degrees it affirms have a largest element, a degree just below the
+maximum (`resurrects_iff_coatom`, from Finding 51's `treatable_iff_coatom`).
+It is a condition on the new transcendental and the translation only. In
+particular a new event, trace and body, which p. 65 stresses, make no
+difference: two events over one transcendental reincorporate exactly the same
+old fragments, whatever their sites and traces (`reincorporates_iff`,
+`reincorporates_indep`). And into a world that admits no truth nothing comes
+back (`no_resurrection_of_truthless`, `no_resurrection_of_three_coatoms`,
+`no_resurrection_of_no_coatom`).
+
+**Finding 60: p. 66's "cannot simply amount to a change in the rules of
+appearing" fails.** Badiou says that what suspends the consequences of a
+truth is never merely a change of logic: an act of denial or occultation is
+needed. A change of transcendental alone can suffice. The two-place world
+`Opens Bool` has a treatable point, the place `true`
+(`twoPlace_treatable`). Along the translation induced by the inclusion of the
+two places into a three-place discrete world it becomes the place `0`, and no
+body of the new world can treat it, because that world has three coatoms
+(`no_resurrection_into_three_places`); the same holds in any `T₁` space with
+three or more places, the real line included (`t1_no_truth`). The cycle closes:
+the same point is treatable in the old world, untreatable in the three-place
+world, and treatable again in a later two-place world, as point and as body
+(`occultation_and_return`, `occultation_and_return_treats`). So the logic alone
+empties the present, and the Archimedes story needs no scholastic act to
+explain why his writings were unreadable for centuries, only a world whose
+logic admits no truth; the Renaissance is a world that admits it again.
+Badiou's insistence on an *act* may be an ethical thesis (someone is
+responsible for occultation), which the model cannot test, since acts have no
+semantics here (`BookI/Matheme.lean` has their syntax only). What the model
+does show is that acts are not needed to explain the suspension. The claim
+holds in the weak sense of Finding 59 (eternity) and fails in the strong one
+(only an act suspends).
+
+**What it means.** One logic, not two: the Heyting algebra of *Logics of
+Worlds* and the forcing relation of *Being and Event* are one structure seen
+from two sides. A degree is a set of conditions closed under weakening,
+dependence is forcing implication, "for all" is a meet over names, points are
+filters. Book VI's two themes, points and atonic worlds, and *Being and
+Event*'s two themes, the generic and the situation, are one distinction: a
+truth is a point of the information, never of the statements, which is why
+Badiou can say that a truth is constructed as the generic part of a world and
+that it is indiscernible from inside. A trace is not a truth: the date of a
+rising is one fact, the truth the open-ended sequence it initiates, which no
+state predicate can name. And the obscure subject, which invokes "a full and
+pure transcendent Body, an ahistorical or anti-evental body (City, God,
+Race...)" (pp. 59–60), a totality the situation can name, pulls the opposite
+way to a generic part, which no name of the situation reaches; this is an
+interpretive remark, not a theorem.
+
+**Not done.** The reading of `⇒` as forcing and the translations between
+worlds are ours, and if "change in the rules of appearing" means a change
+inside one transcendental the model has nothing to say. The atonic results
+are conditional on the principle of choice, a routine check for Cohen's poset
+that the library does not carry out. The exact value `|𝒫(ω)| = ℵ₂` in the
+Cohen extension and forcing CH (`Add(ω₁, 1)`) are not in the library, so no
+single world with an errant CH has been built (a sum of two posets would give
+one). Re-testing the present under Veilahti's split of the postulate
+(Section 19.1, item 4) is untouched.
+
+### 15.6 What it means
 
 The syntax of Book I is exact: every claim Badiou makes about how his
 formulas are built, what lies above and below their bars, and in what order
@@ -3635,6 +3839,7 @@ depend on the choice.
 | Point in Book VII (p. 487) | Any monotone map sending `M` to 1 (`PointLike`) | Book VI's points (frame homomorphisms) | Book VI points are such maps (`Point.toPointLike`), so every Book VII result applies to them. The counterexamples use the identity point, which is a Book VI point on `{0, 1}`. |
 | Present (pp. 52, 453, 592) | The set of points the body treats | The predicate `π = ε → ( )` of p. 453 | Under the alternative the present is just existence (Finding 27). Finding 29 concerns our reading. |
 | `⇒` and `¬` in the mathemes (Book I) | The Greater Logic's dependence and reverse; bar, erasure and extinction left arbitrary | Sui generis operations | Finding 28 holds for our reading and every choice of the other three operations. Badiou calls the mathemes "sui generis" (p. 389). |
+| `⇒`, the trace and "change of world" (pp. 65–72) | `⇒` is the forcing relation of the vendored library; the trace is a condition; a change of world is a frame homomorphism `T₂ → T₁` | Book V's trace picture alone; no map between worlds | Findings 56–60 are about this reading. The text names the mathematics (Gödel, Cohen, p. 357) but never forcing, and gives no map between worlds. |
 | Condition 3 for a truth (p. 491) | "Enough elements … incorporated" means some *existing* incorporated element other than `ε` | Any incorporated element other than `ε` | The alternative is empty, because every inexistent element is incorporated (Finding 32). Our reading is the charitable one. |
 | "To live" (p. 508) | To be an active element of the body for some point it treats (`Lives`) | No formal definition; the passage is not technical | Our definition paraphrases p. 508. The results in Section 14.6 are about this paraphrase, not about a definition Badiou gives. |
 
@@ -3820,9 +4025,12 @@ and repaired, in that light.
    assumptions; test which results need which half.
 5. **A graded theory of change.** Develop the two-parameter typology
    suggested by partial sublation (Section 12.4).
-6. **Resurrection and truths across worlds.** Book I's fourth destination
-   needs truths as generic subsets (*Being and Event*) and maps between
-   worlds with different transcendentals (Section 15.4).
+6. **Resurrection and truths across worlds.** Done on our own reading
+   (Section 15.5, Findings 56–60): truths as points of the world of
+   conditions, worlds related by frame homomorphisms. What stays open is
+   whether Badiou's text supports that reading, an ethics of acts that the
+   model cannot see, and the family of worlds on which "egalitarian
+   invariants" (p. 76) would be defined.
 7. **Which transcendentals admit a truth?** Done (Finding 51, Section
    14.5): a point is treatable iff its non-maximal affirmations lie under
    one affirmed coatom; no coatom or three coatoms rule out a truth in every
@@ -3869,7 +4077,7 @@ the main open question this formalization leaves for the philosophy.
 Greater Logic presupposes the ontology of the first volume: worlds are sets
 (Section 9), the site and the event are defined against the axiom of
 foundation (Section 12), and Book I's truths are, in the end, generic
-subsets (Section 15.4). We therefore also checked the mathematics of the
+subsets (Section 15.5). We therefore also checked the mathematics of the
 first volume. Page numbers in this part refer to Alain Badiou, *Being and
 Event*, trans. Oliver Feltham (London: Continuum, 2005). The Lean files are
 in the separate library `BeingAndEvent/` of the same repository. Mathlib's
@@ -4572,6 +4780,14 @@ classical universe. The non-classical negation of *Logics of Worlds*, the
 Heyting reverse (Sections 4 and 11.5), is a genuinely new element of the
 later book, not something already present in forcing.
 
+**Forcing in the Greater Logic.** The transcendental of Book II and the forcing
+relation of this section are one structure: with the lower sets of a poset of
+conditions as the transcendental, dependence is forcing implication, names form
+an object with no inexistent, and a generic filter is a point (Section 15.5,
+Findings 56–60). On that reading Book I's political trace `ε ⇒ {St (A) = α}`
+is a forcing statement, and its claim that the event fixes the measure is
+imprecise (Finding 57).
+
 ## 27. The appendices on forcing (Appendices 7–12)
 
 ### 27.1 Appendix 7: forcing equality for names of rank 0 (Finding 44)
@@ -5001,6 +5217,8 @@ appear in the worlds of the second (Section 19.1).
 | Conditions under the strict postulate | 491 | `consequential_iff_of_strict`, `active_iff_of_strict`, `organic_iff_of_strict` | `BookI/Conditions.lean` |
 | The argument for organs; "some truths are always possible" | 491 | `p491_first_step_false`, `p491_second_step_false`, `boolean_treatable_iff`, `linear_treatable_iff`, `ENat_no_truth` | `BookI/Conditions.lean` |
 | "What is it to live?" | 507–514 | `Lives`, `Lives.mem_body`, `Lives.ne_trace`, `Lives.exists`, `lives_iff_of_strict`, `life_possible_iff`, `classical_nobody_lives`, `chain_one_lives` | `BookI/Conditions.lean` |
+| `⇒` is forcing; the world of conditions; regular degrees and atonicity; a truth is a point of the information; one trace is not generic; the event does not fix the measure; errancy needs infinite `A` | 69–72, 586 | `value_imp`, `value_not`, `value_all`, `nameEq_self`, `namesAppearing`, `filterPoint`, `filterPoint_value`, `trace_imp_eq_top_iff`, `veridical_of_trace`, `trace_imp_before`, `trace_imp_after`, `errant_iff`, `value_isRegular`, `split_of_choice`, `regular_world_atonic`, `generic_point_not_a_statement_point`, `principal_filter_not_generic`, `generic_not_named`, `cohen_value_not_CH`, `cohen_value_CH`, `cohenAt_value_not_CH`, `cohen_trace_fixes_measure`, `cohen_point_fixes_measure`, `forcing_notions_differ`, `state_exceeds`, `finite_measure`, `measure_cofinality`, `measure_ne_aleph_omega` | `BookI/PoliticalTrace.lean` |
+| Resurrection: carrying a point along a change of world, the coatom criterion, the new event is irrelevant, the three-place counterexample and the cycle | 62–67 | `carry`, `carry_id`, `carry_comp`, `resurrects_iff_coatom`, `reincorporates_iff`, `reincorporates_indep`, `no_resurrection_of_truthless`, `no_resurrection_of_three_coatoms`, `no_resurrection_of_no_coatom`, `twoPlace_treatable`, `no_resurrection_into_three_places`, `occultation_and_return`, `occultation_and_return_treats`, `canonical_treats_iff`, `generic_not_named` | `BookI/Resurrection.lean` |
 | Which worlds admit a truth: the coatom criterion, the two obstructions, finite worlds, `T₁` spaces, the grid | 433, 488–491, 513–514 | `treatable_iff_coatom`, `not_treatable_of_no_coatom`, `not_treatable_of_three_coatoms`, `coatom_sup_eq_top`, `coatom_eq_of_affirmed`, `nobody_lives_of_three_coatoms`, `nobody_lives_of_no_coatom`, `treatable_of_isolated`, `treatable_of_two_coatoms`, `truth_iff_of_enoughPoints`, `exists_point_of_not_le`, `enoughPoints_of_wellFoundedLT`, `finite_truth_iff`, `finite_life_possible_iff`, `placePoint`, `isCoatom_coPlace`, `coPlace_injective`, `t1_no_truth`, `t1_truth_iff`, `Grid.treatable` | `BookI/TruthWorlds.lean` |
 
 **Being and Event** (pages of the Feltham translation; files in

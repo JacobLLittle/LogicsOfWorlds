@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 15.5 (Findings 56–60), with cross-references in Sections 15.4, 17.1, 19.1, 26 and Appendix A (2026-12-15).*
+
 # Book I: resurrection and the political trace (Logics of Worlds, pp. 62 to 76), read with forcing
 
 *Note for the paper (not yet folded in). Lean files: `LogicsOfWorlds/BookI/PoliticalTrace.lean` and
