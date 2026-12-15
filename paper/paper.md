@@ -533,6 +533,30 @@ expected statement, that the category is equivalent to sheaves on `T`, is
 the classical Fourman–Scott theorem. Badiou's conclusion is right in spirit
 but false for the category he actually defines.
 
+### 8.1 The repaired claim
+
+`Repair.lean` proves how much of the claim survives once two relations are
+identified whenever they agree up to atoms (`Relation.Equiv`).
+
+- Every relation induces a morphism between the sheaves of atoms of Section
+  6, preserving extent and localization (`toAtomMap`). This needs the fact
+  that relations respect "prescribes the same atom", which follows from
+  P.8 (`atom_congr`).
+- **Full:** every such morphism of sheaves comes from a relation
+  (`AtomMap.toRelation`).
+- **Faithful up to atoms:** the two constructions are inverse to each other
+  up to equivalence (`toRelation_toAtomMap`, `toAtomMap_toRelation`).
+- **Functorial:** composition of relations goes to composition of sheaf
+  morphisms (`toAtomMap_comp`).
+- **Initial object restored:** up to equivalence there is exactly one
+  relation from the one-point inexistent object to any object
+  (`point_initial_up_to_atoms`).
+
+So Badiou's category, taken up to atoms, embeds fully and faithfully into
+sheaves on `T`. The one missing piece for "equivalent to `Sh(T)`" is
+essential surjectivity: every sheaf on `T` should arise from some object.
+That is the Fourman–Scott completion theorem, and it is the next target.
+
 ---
 
 ## 9. Interpretive choices and how much depends on them
@@ -849,8 +873,8 @@ destruction may be nothing more than the vanishing of the site.
 
 1. **Formalize the remaining alternative readings** in the table above
    (the strict postulate is done; see §9.1).
-2. **Prove the repaired topos claim.** Quotient by same atom and prove that
-   the resulting category is equivalent to sheaves on `T`, using Mathlib's
+2. **Finish the repaired topos claim.** Full faithfulness is done (§8.1).
+   What remains is essential surjectivity, ideally stated with Mathlib's
    `CategoryTheory.Sites`.
 3. **Split the postulate.** Veilahti argues the postulate bundles two
    assumptions. Test which results need which half.
@@ -902,3 +926,4 @@ destruction may be nothing more than the vanishing of the site.
 | Event without death (counterexample) | — | `BookV.NoDeath.no_death` |
 | Only the site dies (example) | — | `BookV.Swap.only_site_dies` |
 | Destruction under the strict postulate | 395 | `IsEvent.destruction_of_strict` |
+| Repaired topos claim | — | `toAtomMap`, `AtomMap.toRelation`, `point_initial_up_to_atoms` |

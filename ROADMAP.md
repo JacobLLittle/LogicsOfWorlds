@@ -27,7 +27,8 @@
 ## Milestone 6: Book IV (done)
 - [x] Ontology of worlds: elements smaller than the world, worlds infinite, `V_(ω+ω)` counterexample to inaccessibility
 - [x] Relations, P.8–P.10, proper inexistent, universal exposure (second thesis of materialism)
-- [ ] Category of objects ≃ sheaves on T ("a world is a Grothendieck topos")
+- [x] "A world is a Grothendieck topos": false as defined, no initial object (`Topos.lean`)
+- [x] Strict reading of the postulate removes Findings 1, 9, 11 but contradicts p. 251 (`Strict.lean`)
 
 ## Milestone 7: Book V, the four forms of change (done)
 - [x] Site: `A ∈ A` impossible in ZF (`ZFSet`), site modelled by a designated element
@@ -38,6 +39,15 @@
 - [x] Destruction holds under the strict postulate; the swap survives it
 - [ ] Partial sublation (facts raising the inexistent to degree p) as a graded notion
 - [ ] Events that change the transcendental itself, not only the indexing
+## Milestone 8: The repaired topos claim
+- [x] Relations induce morphisms of atom sheaves; full and faithful up to atoms; functorial (`Repair.lean`)
+- [x] One-point inexistent object is initial up to atoms
+- [ ] Essential surjectivity: every sheaf on T comes from an object (Fourman–Scott completion)
+
+## Milestone 9: Book VII (bodies)
+- [ ] Read the formal sections and formalize bodies, organs, efficacy
+
+Book VI (points) and Book V follow-ups are handled by a separate thread.
 
 ## Stretch
 - [ ] T-sets over a frame ≃ sheaves on the frame (Higgs / Fourman–Scott)

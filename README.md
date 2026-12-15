@@ -23,6 +23,7 @@ arXiv:1301.1203) mechanically.
 | `LogicsOfWorlds/BookV/Site.lean` | Book V ontology of the site: no `A ∈ A` in ZF |
 | `LogicsOfWorlds/BookV/Change.lean` | Book V logic of change: consequence, real affection, fact, singularity, the table of the forms of change |
 | `LogicsOfWorlds/BookV/Event.lean` | Book V event as a passage between two indexings; destruction theorem and counterexamples |
+| `LogicsOfWorlds/Repair.lean` | Repaired topos claim: up to atoms, objects embed fully and faithfully into sheaves on T |
 | `paper/paper.md` | Write-up: Badiou's text, quotes, and what the formalization found |
 | `ROADMAP.md` | Milestones and findings so far |
 
