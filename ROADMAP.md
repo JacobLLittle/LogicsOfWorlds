@@ -103,7 +103,7 @@
 - [x] Appendix 7: forcing of equality for names of rank 0; the printed definition against the one the proof uses (`RankZero.lean`)
 - [x] Appendix 8: the extension is denumerable, transitive and closed under union; the separation step (`Extension.lean`)
 - [x] Appendices 9–12: Cohen's triplet conditions, `δ` distinct generic parts, the collapse, the antichain criterion (repaired by counting), every antichain is denumerable (`CohenConditions.lean`)
-- [ ] Cohen's theorem for an arbitrary cardinal `δ` of `S` inside the library (it has `δ = ω₂`)
+- [x] Cohen's theorem for an arbitrary cardinal `δ` of `S`, inside the library (`cohenPosetAt δ`), every cardinal of `S(♀)` comes from `S` and all from `ω₁` on are kept (`Subject.lean`, `ZFCForcing/Cohen/CohenForcing.lean`)
 - [x] The ordinals of `S(♀)` are exactly those of `S` (Meditation 34 §6, p. 385; used on pp. 428 and 475): `BeingAndEvent/Ordinals.lean`; Badiou's proof has a gap, the claim is true
 
 ## Fidelity audit (`paper/notes/audit.md`, `Audit.lean`)
@@ -447,3 +447,19 @@
     nominal rank containing `β`). With it, for any model `S ⊨ ZFC`, an element
     of `S(♀)` is an ordinal iff it is the image of an ordinal of `S`
     (`Subject.ordinals_exactly`); minimality of `α` is not needed.
+46. **Cohen's theorem holds for every cardinal `δ > ω₁`, the extension keeps the
+    cardinals of `S` and adds none, and Meditation 36's summary has two slips**
+    (pp. 420–428). Badiou's goal is to make `|p(ω₀)|` exceed "an absolutely
+    indeterminate cardinal δ given in advance" (p. 420), with `δ` kept a cardinal
+    (p. 426). Inside the extension Lean proves: some generic part of Cohen's
+    conditions over `δ` keeps `δ` a cardinal, injects it into the parts of `ω₀`
+    and falsifies CH (`Subject.errancy_of_excess_any`, from the vendored file
+    parametrized by `δ`); every cardinal of `S` from `ω₁` on is kept
+    (`cohenAt_maintains_cardinals`); every cardinal of the extension comes from
+    `S` (`cardinals_of_extension`, using finding 45). The summary's "surpass any
+    given cardinal of that extension" (p. 428, item k) has its quantifiers the
+    wrong way round: no extension has `|p(ω₀)|` above all of its own cardinals
+    (`no_extension_surpasses_every_cardinal`); "given in advance" (p. 420) is the
+    right order. P. 424 prints `|p(ω₀)| > |δ|` where the construction proves `≥`;
+    the strict form follows from the next cardinal (`errancy_of_excess_surpass`).
+    Note `paper/notes/forcing-cohen-any-cardinal.md`.
