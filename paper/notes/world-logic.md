@@ -1,3 +1,5 @@
+*Folded into paper.md, Section 11.5, with edits to Sections 4.4, 10.6, 19.1 and Appendix A (2026-12-15).*
+
 # Note for the editor: the connectives of a world are Badiou's transcendental operations
 
 File: `LogicsOfWorlds/WorldLogic.lean`, building on `TruthValues.lean`

@@ -451,7 +451,10 @@ Book II is correct. It is standard lattice and Heyting-algebra theory,
 presented accurately and with Badiou's own names. Philosophically, the
 formalization confirms his claim that the transcendental is a logic: a frame
 *is* the algebra of truth values of intuitionistic logic, and classical logic
-is the special case where it is Boolean. Badiou's thesis that "logic" and
+is the special case where it is Boolean. This holds for the whole world,
+not just its algebra: a world's logic satisfies excluded middle for every
+property of every object exactly when its transcendental is Boolean
+(`excludedMiddle_iff`, Section 11.5). Badiou's thesis that "logic" and
 "appearing" are one and the same thing (p. 101) has a precise mathematical
 content: each world comes with its own algebra of truth values, and the
 logic of that world is the logic of its algebra. Badiou says so in so many
@@ -1145,7 +1148,10 @@ being where the object touches nothingness. What the formalism gives is a
 single *atom* of nothingness, which any number of beings can occupy. As we
 will see in Section 12, the difference matters when the inexistent is asked
 to do work: in the theory of the event, Badiou needs exactly one element to
-rise from nothing, and something else to take its place.
+rise from nothing, and something else to take its place. The world's own
+logic adds a further precision (Section 11.5): of an inexistent element,
+every statement and its negation both take the value `µ`, so nothing at
+all can be said of it (`chiMap_val_of_bot`).
 
 ---
 
@@ -1514,10 +1520,65 @@ p. 176 assign `M` to a true `P(a)` without mentioning the existence of `a`;
 the formal theory makes the bound explicit, in agreement with Badiou's own
 Ax. α.2 (p. 249).
 
-Only conjunction among the connectives is formalized. That union,
-dependence, reverse and envelope are the internal "or", "implies", "not"
-and "there exists" of the topos is standard topos theory for sheaves on a
-frame, but it is not yet proved here.
+**All four connectives** (`WorldLogic.lean`). Badiou justifies each
+assignment of p. 175 in turn: "(transcendental) dependence interprets
+(logical) implication" (p. 177), negation is interpreted "using the reverse
+of the value of P(a)" (p. 177), and "the value of 'P(a) or P(b)' is
+Σ{p, q}" (p. 178). Inside the topos, a property of the elements of an object
+`G` is a subobject of `G`, and the connectives are operations on subobjects,
+defined by pullbacks, images and universal properties that never mention
+the transcendental. The table of p. 175 therefore becomes a precise claim:
+the characteristic map `χ` turns the categorical connectives into
+conjunction, union, dependence and reverse. It does.
+
+- *Subobjects are ordered exactly like their truth maps*
+  (`subobjectOrderIso`): `A ⊆ B` holds exactly when `χ_A(x) ≤ χ_B(x)` for
+  every element `x`. The truth maps on `G` form a Heyting algebra
+  (`TruthMap`). Conjunction and union are computed degree by degree
+  (`inf_val`, `sup_val`); dependence and reverse are computed **inside the
+  region of the element**, `(φ(x) ⇒ ψ(x)) ∩ p` and `¬φ(x) ∩ p` for an
+  element existing to degree `p` (`himp_val`, `compl_val`).
+- Since each connective is determined by the order, everything follows: the
+  intersection of subobjects has the conjunction of the truth values
+  (`chiMap_inf`), the union has their union (`chiMap_sup`), the implication
+  of subobjects, the largest subobject whose meet with `A` lies in `B`, has
+  the dependence (`le_subobjectHImp_iff`, `chiMap_subobjectHImp`), and the
+  negation, the largest subobject disjoint from `A`, has the reverse
+  (`le_subobjectCompl_iff`, `chiMap_subobjectCompl`). `connectives_val`
+  collects the four rules.
+- **At an inexistent, truth and falsity coincide** (`chiMap_val_of_bot`):
+  if `x` inexists, every subobject gives it the value `µ`, so every
+  statement about it and its negation both have the value `µ`, which in its
+  region is both the minimum and the maximum.
+- **Classical worlds are exactly the Boolean toposes**
+  (`excludedMiddle_iff`): `A ∪ ¬A = G` holds for every subobject of every
+  object exactly when `p ∪ ¬p = M` for every degree. This is Badiou's remark
+  that "the equation p ∪ ¬ p = M is not a transcendental law. … This is
+  only the case for classical worlds" (p. 178), now a theorem in both
+  directions. Even in a classical world, "`P(x)` or not `P(x)`" has the
+  value `p` for an element existing to degree `p`, not `M`
+  (`excludedMiddle_val`).
+
+**What the connectives add.** The table of p. 175 is right, with one
+precision: implication and negation are taken inside the region where the
+element exists. For an element that exists maximally this is exactly
+Badiou's rule. For one that exists only to degree `p`, "true" means `p`.
+Badiou's rules on pp. 176–178 assign values in all of `T` to statements
+about an apparent `a` without mentioning how far `a` exists, and the topos
+refines them by measuring truth relative to existence. Ex falso is an
+example: if `P(a) = µ`, Badiou's rule gives "`P(a)` implies `Q(a)`" the
+value `M` (p. 177), while the world's own logic gives it `Ea`, the most
+that anything can be true of `a`. The case of the inexistent is the
+sharpest. Under the rules of p. 177, if every `P(a)` has value `µ`, every
+negative statement "not `P(a)`" comes out maximally true. In the world's own
+logic, every statement about an inexistent and its negation both take the
+value `µ`. This gives a precise sense to the nullity of the inexistent of
+Book IV: in the logic of the world nothing at all can be said of it, neither
+its properties nor their negations.
+
+Only the quantifiers remain unformalized. "There exists" as the envelope
+(p. 175) is the image of a subobject along a projection, and "for all" is
+its dual; both are standard topos theory for sheaves on a frame.
 
 ---
 
@@ -2979,10 +3040,9 @@ and repaired, in that light.
 2. **The internal logic of the topos.** The equivalence of Section 11.3 is
    a Mathlib equivalence of categories, the points of the topos are Book
    VI's points (Section 13.5), and the subobject classifier is the
-   transcendental, with "and" as conjunction (Section 11.5). Still to
-   formalize are the other connectives and the quantifiers as internal
-   operations, and the order isomorphism between subobjects of `1` and
-   `T`.
+   transcendental, with conjunction, union, dependence and reverse as the
+   connectives (Section 11.5). Still to formalize are the quantifiers as
+   internal operations (envelope as "there exists").
 3. **The set-theoretic half of universal exposure.** Determine whether the
    graph `F_ρ` of a relation belongs to every world satisfying Badiou's
    closure conditions, or whether binary union and separation must be added
@@ -3502,6 +3562,7 @@ appear in the worlds of the second (Section 19.1).
 | Efficacious part, organ | 488–490 | `efficacious`, `organ_mem_efficacious`, `organ_ill_defined`, `TreatsPoint`, `treatsPoint_iff_forall` | `Body.lean` |
 | Atonic worlds exist; classicization | 420, 444–446 | `regularCBA`, `regular_atonic`, `Tree.atonic`, `atonic_iff_no_isolate`, `Tree.classicization_kills_points` | `BookVI/Atonic.lean` |
 | Enough points; classical point spaces | 414–415, 441 | `enoughPoints_iff`, `enoughPoints_iff_atomic`, `classical_Int_eq`, `classicalRepr`, `Tree.not_discrete` | `BookVI/Spatial.lean` |
+| The connectives are conjunction, union, dependence and reverse; classical worlds are Boolean toposes; nothing can be said of an inexistent | 175–178 | `TruthMap`, `subobjectOrderIso`, `himp_val`, `compl_val`, `chiMap_inf`, `chiMap_sup`, `chiMap_subobjectHImp`, `chiMap_subobjectCompl`, `connectives_val`, `chiMap_val_of_bot`, `excludedMiddle_iff`, `excludedMiddle_val` | `WorldLogic.lean` |
 | The world's object of truth values is its transcendental | 171–176, 537 | `transcendentalSheaf`, `closedSieveEquiv`, `transcendentalIso`, `omegaIso`, `truth_comp_omegaIso`, `transcendentalClassifier`, `le_χ_iff`, `χ_eq_top_iff`, `χ_inter`, `globalTruthValues`, `World.truthValues`, `transcendentalSheaf_Id`, `dependenceAppearing_not_materialist` | `TruthValues.lean` |
 | Points of the topos are Book VI's points; enough points | 416, 438–439, 444 | `SitePoint.toPoint`, `SitePoint.ofPoint`, `SitePoint.toPoint_ofPoint`, `SitePoint.ofPointToPointIso`, `SitePoint.isEmpty_iff`, `SitePoint.hasEnoughPoints_iff`, `Tree.site_isEmpty_point`, `Tree.world_not_hasEnoughPoints`, `chain_hasEnoughPoints`, `classical_hasEnoughPoints_iff` | `ToposPoints.lean` |
 | Book VI points in Book VII; "the world must not be atonic" | 474 | `Point.toPointLike`, `no_treatment_of_atonic` | `BookVI/Bodies.lean` |
